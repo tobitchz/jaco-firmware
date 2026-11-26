@@ -1,0 +1,61 @@
+[
+  {
+    "address": "00001864",
+    "bytes": "4885d2",
+    "text": "TEST RDX,RDX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00001867"
+  },
+  {
+    "address": "00001867",
+    "bytes": "740c",
+    "text": "JZ 0x00001875",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "00001875"
+    ],
+    "fallthrough": "00001869"
+  },
+  {
+    "address": "00001869",
+    "bytes": "448801",
+    "text": "MOV byte ptr [RCX],R8B",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000186c"
+  },
+  {
+    "address": "0000186c",
+    "bytes": "48ffc1",
+    "text": "INC RCX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000186f"
+  },
+  {
+    "address": "0000186f",
+    "bytes": "4883ea01",
+    "text": "SUB RDX,0x1",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00001873"
+  },
+  {
+    "address": "00001873",
+    "bytes": "75f4",
+    "text": "JNZ 0x00001869",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "00001869"
+    ],
+    "fallthrough": "00001875"
+  },
+  {
+    "address": "00001875",
+    "bytes": "f3c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

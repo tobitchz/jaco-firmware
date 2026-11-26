@@ -1,0 +1,207 @@
+[
+  {
+    "address": "0000309c",
+    "bytes": "48895c2408",
+    "text": "MOV qword ptr [RSP + 0x8],RBX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030a1"
+  },
+  {
+    "address": "000030a1",
+    "bytes": "57",
+    "text": "PUSH RDI",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030a2"
+  },
+  {
+    "address": "000030a2",
+    "bytes": "4883ec50",
+    "text": "SUB RSP,0x50",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030a6"
+  },
+  {
+    "address": "000030a6",
+    "bytes": "b8ffff0000",
+    "text": "MOV EAX,0xffff",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030ab"
+  },
+  {
+    "address": "000030ab",
+    "bytes": "488bda",
+    "text": "MOV RBX,RDX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030ae"
+  },
+  {
+    "address": "000030ae",
+    "bytes": "488bf9",
+    "text": "MOV RDI,RCX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030b1"
+  },
+  {
+    "address": "000030b1",
+    "bytes": "66394240",
+    "text": "CMP word ptr [RDX + 0x40],AX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030b5"
+  },
+  {
+    "address": "000030b5",
+    "bytes": "7438",
+    "text": "JZ 0x000030ef",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "000030ef"
+    ],
+    "fallthrough": "000030b7"
+  },
+  {
+    "address": "000030b7",
+    "bytes": "440fb74240",
+    "text": "MOVZX R8D,word ptr [RDX + 0x40]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030bc"
+  },
+  {
+    "address": "000030bc",
+    "bytes": "488d4c2430",
+    "text": "LEA RCX,[RSP + 0x30]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030c1"
+  },
+  {
+    "address": "000030c1",
+    "bytes": "488d15482f0100",
+    "text": "LEA RDX,[0x16010]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030c8"
+  },
+  {
+    "address": "000030c8",
+    "bytes": "e8433c0000",
+    "text": "CALL 0x00006d10",
+    "flow_type": "UNCONDITIONAL_CALL",
+    "flows": [
+      "00006d10"
+    ],
+    "fallthrough": "000030cd"
+  },
+  {
+    "address": "000030cd",
+    "bytes": "488b05dc470100",
+    "text": "MOV RAX,qword ptr [0x000178b0]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030d4"
+  },
+  {
+    "address": "000030d4",
+    "bytes": "488364242000",
+    "text": "AND qword ptr [RSP + 0x20],0x0",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030da"
+  },
+  {
+    "address": "000030da",
+    "bytes": "488d155f2b0100",
+    "text": "LEA RDX,[0x15c40]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030e1"
+  },
+  {
+    "address": "000030e1",
+    "bytes": "488d4c2430",
+    "text": "LEA RCX,[RSP + 0x30]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030e6"
+  },
+  {
+    "address": "000030e6",
+    "bytes": "4533c9",
+    "text": "XOR R9D,R9D",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030e9"
+  },
+  {
+    "address": "000030e9",
+    "bytes": "4533c0",
+    "text": "XOR R8D,R8D",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030ec"
+  },
+  {
+    "address": "000030ec",
+    "bytes": "ff5058",
+    "text": "CALL qword ptr [RAX + 0x58]",
+    "flow_type": "COMPUTED_CALL",
+    "flows": [],
+    "fallthrough": "000030ef"
+  },
+  {
+    "address": "000030ef",
+    "bytes": "488bd3",
+    "text": "MOV RDX,RBX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030f2"
+  },
+  {
+    "address": "000030f2",
+    "bytes": "488bcf",
+    "text": "MOV RCX,RDI",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030f5"
+  },
+  {
+    "address": "000030f5",
+    "bytes": "488b5c2460",
+    "text": "MOV RBX,qword ptr [RSP + 0x60]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030fa"
+  },
+  {
+    "address": "000030fa",
+    "bytes": "4883c450",
+    "text": "ADD RSP,0x50",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030fe"
+  },
+  {
+    "address": "000030fe",
+    "bytes": "5f",
+    "text": "POP RDI",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000030ff"
+  },
+  {
+    "address": "000030ff",
+    "bytes": "e980060000",
+    "text": "JMP 0x00003784",
+    "flow_type": "CALL_TERMINATOR",
+    "flows": [
+      "00003784"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+ffe33f85 55 PUSH EBP
+ffe33f86 8bec MOV EBP,ESP
+ffe33f88 83ec24 SUB ESP,0x24
+ffe33f8b ba80000000 MOV EDX,0x80
+ffe33f90 b8170b0000 MOV EAX,0xb17
+ffe33f95 ef OUT DX,EAX
+ffe33f96 6a10 PUSH 0x10
+ffe33f98 8d45f0 LEA EAX,[EBP + -0x10]
+ffe33f9b 68d857e4ff PUSH 0xffe457d8
+ffe33fa0 50 PUSH EAX
+ffe33fa1 e8b20a0100 CALL 0xffe44a58
+ffe33fa6 8d45dc LEA EAX,[EBP + -0x24]
+ffe33fa9 e825800000 CALL 0xffe3bfd3
+ffe33fae e8907e0000 CALL 0xffe3be43
+ffe33fb3 8b00 MOV EAX,dword ptr [EAX]
+ffe33fb5 8d4ddc LEA ECX,[EBP + -0x24]
+ffe33fb8 51 PUSH ECX
+ffe33fb9 6a24 PUSH 0x24
+ffe33fbb 6a00 PUSH 0x0
+ffe33fbd 6a03 PUSH 0x3
+ffe33fbf ff9080000000 CALL dword ptr [EAX + 0x80]
+ffe33fc5 83c41c ADD ESP,0x1c
+ffe33fc8 c9 LEAVE
+ffe33fc9 c3 RET

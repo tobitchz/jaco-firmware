@@ -1,0 +1,2 @@
+0000a994 488d0df1fdffff LEA RCX,[0xa78c]
+0000a99b e900ffffff JMP 0x0000a8a0

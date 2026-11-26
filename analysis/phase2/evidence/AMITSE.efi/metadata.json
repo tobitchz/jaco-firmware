@@ -1,0 +1,1912 @@
+{
+  "program": "AMITSE.efi",
+  "image_base": "00000000",
+  "language": "x86:LE:64:default",
+  "compiler_spec": "windows",
+  "executable_sha256": "2c74ddf4ff7d549aa043e0d256aa095b888802bad0c3014fd7bb2830413c1c2a",
+  "executable_path": "analysis/work/fv_00490000/B1DA0ADF/AMITSE.efi",
+  "selected_functions": [
+    {
+      "query": "300",
+      "function": "00000300",
+      "name": "entry",
+      "refs": [
+        {
+          "from": "00000108",
+          "type": "DATA"
+        },
+        {
+          "from": "0000010c",
+          "type": "DATA"
+        },
+        {
+          "from": "000001f4",
+          "type": "DATA"
+        },
+        {
+          "from": "Entry Point",
+          "type": "EXTERNAL"
+        }
+      ]
+    },
+    {
+      "query": "34c",
+      "function": "0000034c",
+      "name": "FUN_0000034c",
+      "refs": [
+        {
+          "from": "00000315",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000300",
+          "name": "entry"
+        }
+      ]
+    },
+    {
+      "query": "3a84",
+      "function": "00003a84",
+      "name": "FUN_00003a84",
+      "refs": [
+        {
+          "from": "00000320",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000300",
+          "name": "entry"
+        }
+      ]
+    },
+    {
+      "query": "4a1a0",
+      "function": "0004a1a0",
+      "name": "AcquireMsiGraphics_inferred",
+      "refs": [
+        {
+          "from": "0000fc0a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "0007ccd7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007cc1c",
+          "name": "FUN_0007cc1c"
+        },
+        {
+          "from": "0008052a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00080444",
+          "name": "FUN_00080444"
+        },
+        {
+          "from": "00012a1f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000127cc",
+          "name": "FUN_000127cc"
+        },
+        {
+          "from": "00063b15",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00063aec",
+          "name": "FUN_00063aec"
+        },
+        {
+          "from": "00015764",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000156d0",
+          "name": "FUN_000156d0"
+        },
+        {
+          "from": "0003faa3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        }
+      ]
+    },
+    {
+      "query": "49fe8",
+      "function": "00049fe8",
+      "name": "LoadFirmwareFile_inferred",
+      "refs": [
+        {
+          "from": "0004aa55",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004a1a0",
+          "name": "AcquireMsiGraphics_inferred"
+        },
+        {
+          "from": "0004ab0a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004a1a0",
+          "name": "AcquireMsiGraphics_inferred"
+        },
+        {
+          "from": "0003fb20",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        }
+      ]
+    },
+    {
+      "query": "546bc",
+      "function": "000546bc",
+      "name": "FUN_000546bc",
+      "refs": [
+        {
+          "from": "0002002d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001ffa4",
+          "name": "FUN_0001ffa4"
+        },
+        {
+          "from": "00020076",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001ffa4",
+          "name": "FUN_0001ffa4"
+        },
+        {
+          "from": "00020aa0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000209a4",
+          "name": "FUN_000209a4"
+        },
+        {
+          "from": "00020ae9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000209a4",
+          "name": "FUN_000209a4"
+        },
+        {
+          "from": "00024585",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000244e8",
+          "name": "FUN_000244e8"
+        },
+        {
+          "from": "00052acb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00052750",
+          "name": "FUN_00052750"
+        },
+        {
+          "from": "0006b4dd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0006ac40",
+          "name": "FUN_0006ac40"
+        },
+        {
+          "from": "0004bb0b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004b500",
+          "name": "FUN_0004b500"
+        },
+        {
+          "from": "0004bc74",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004b500",
+          "name": "FUN_0004b500"
+        },
+        {
+          "from": "0001bb02",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001baa8",
+          "name": "FUN_0001baa8"
+        },
+        {
+          "from": "00066f2e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00066b34",
+          "name": "FUN_00066b34"
+        },
+        {
+          "from": "0006706d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00066b34",
+          "name": "FUN_00066b34"
+        },
+        {
+          "from": "00004d4e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004c8c",
+          "name": "FUN_00004c8c"
+        },
+        {
+          "from": "00019416",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00019194",
+          "name": "FUN_00019194"
+        },
+        {
+          "from": "00019e2e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00019dc0",
+          "name": "FUN_00019dc0"
+        },
+        {
+          "from": "00019e85",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00019dc0",
+          "name": "FUN_00019dc0"
+        },
+        {
+          "from": "0001b68e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001b1f4",
+          "name": "FUN_0001b1f4"
+        },
+        {
+          "from": "0001e40a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001e3b0",
+          "name": "FUN_0001e3b0"
+        },
+        {
+          "from": "00049df4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00049cb4",
+          "name": "FUN_00049cb4"
+        },
+        {
+          "from": "0004d4e0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004d290",
+          "name": "FUN_0004d290"
+        },
+        {
+          "from": "0004d8ab",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004d290",
+          "name": "FUN_0004d290"
+        },
+        {
+          "from": "0004da69",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004d290",
+          "name": "FUN_0004d290"
+        },
+        {
+          "from": "00053978",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000538e0",
+          "name": "FUN_000538e0"
+        },
+        {
+          "from": "00053f21",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00053d10",
+          "name": "FUN_00053d10"
+        },
+        {
+          "from": "00053f3b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00053d10",
+          "name": "FUN_00053d10"
+        },
+        {
+          "from": "0005a710",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005a64c",
+          "name": "FUN_0005a64c"
+        },
+        {
+          "from": "0005a7c0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005a64c",
+          "name": "FUN_0005a64c"
+        },
+        {
+          "from": "0005a96e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005a64c",
+          "name": "FUN_0005a64c"
+        },
+        {
+          "from": "0005a9ed",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005a64c",
+          "name": "FUN_0005a64c"
+        },
+        {
+          "from": "0005c340",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005c178",
+          "name": "FUN_0005c178"
+        },
+        {
+          "from": "0005c42e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005c178",
+          "name": "FUN_0005c178"
+        },
+        {
+          "from": "0005b61b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005b5d8",
+          "name": "FUN_0005b5d8"
+        },
+        {
+          "from": "0005be7f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005bde0",
+          "name": "FUN_0005bde0"
+        },
+        {
+          "from": "0005bf0c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005bde0",
+          "name": "FUN_0005bde0"
+        },
+        {
+          "from": "0005cab3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005ca4c",
+          "name": "FUN_0005ca4c"
+        },
+        {
+          "from": "0005cbe9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005ca4c",
+          "name": "FUN_0005ca4c"
+        },
+        {
+          "from": "0005cc14",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005ca4c",
+          "name": "FUN_0005ca4c"
+        },
+        {
+          "from": "0005ad3e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005ab60",
+          "name": "FUN_0005ab60"
+        },
+        {
+          "from": "0005ae58",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005ab60",
+          "name": "FUN_0005ab60"
+        },
+        {
+          "from": "0005b1a8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005ab60",
+          "name": "FUN_0005ab60"
+        },
+        {
+          "from": "0005c5ca",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005c450",
+          "name": "FUN_0005c450"
+        },
+        {
+          "from": "0005c681",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005c450",
+          "name": "FUN_0005c450"
+        },
+        {
+          "from": "0005c6ae",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005c450",
+          "name": "FUN_0005c450"
+        },
+        {
+          "from": "0005c727",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005c450",
+          "name": "FUN_0005c450"
+        },
+        {
+          "from": "0005c876",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005c450",
+          "name": "FUN_0005c450"
+        },
+        {
+          "from": "0005cd39",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005cc24",
+          "name": "FUN_0005cc24"
+        },
+        {
+          "from": "0005cde7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005cc24",
+          "name": "FUN_0005cc24"
+        },
+        {
+          "from": "0005ce4c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005cc24",
+          "name": "FUN_0005cc24"
+        },
+        {
+          "from": "0005cece",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005cc24",
+          "name": "FUN_0005cc24"
+        },
+        {
+          "from": "0000fc11",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "000cad29",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000ca7bc",
+          "name": "FUN_000ca7bc"
+        },
+        {
+          "from": "000cb0bb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000cad88",
+          "name": "FUN_000cad88"
+        },
+        {
+          "from": "000cb936",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000cb49c",
+          "name": "FUN_000cb49c"
+        },
+        {
+          "from": "000ccfda",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000ccf6c",
+          "name": "FUN_000ccf6c"
+        },
+        {
+          "from": "000cd9bd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000cd55c",
+          "name": "FUN_000cd55c"
+        },
+        {
+          "from": "000ce5ed",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000ce508",
+          "name": "FUN_000ce508"
+        },
+        {
+          "from": "000ce9ba",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000ce668",
+          "name": "FUN_000ce668"
+        },
+        {
+          "from": "000ce4b8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000cde48",
+          "name": "FUN_000cde48"
+        },
+        {
+          "from": "0001f6f3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001f628",
+          "name": "FUN_0001f628"
+        },
+        {
+          "from": "000263b0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0002635c",
+          "name": "FUN_0002635c"
+        },
+        {
+          "from": "0001ae07",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001a9a4",
+          "name": "FUN_0001a9a4"
+        },
+        {
+          "from": "00026faa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00026aec",
+          "name": "FUN_00026aec"
+        },
+        {
+          "from": "00027115",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00026fd0",
+          "name": "FUN_00026fd0"
+        },
+        {
+          "from": "0001edbb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001e560",
+          "name": "FUN_0001e560"
+        },
+        {
+          "from": "0001a58b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001a1d4",
+          "name": "FUN_0001a1d4"
+        },
+        {
+          "from": "0001a0ff",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001a0ac",
+          "name": "FUN_0001a0ac"
+        },
+        {
+          "from": "000d11a1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000d0948",
+          "name": "FUN_000d0948"
+        },
+        {
+          "from": "00026ac2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00026620",
+          "name": "FUN_00026620"
+        },
+        {
+          "from": "0002921b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00029000",
+          "name": "FUN_00029000"
+        },
+        {
+          "from": "00029738",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00029000",
+          "name": "FUN_00029000"
+        },
+        {
+          "from": "00040791",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "000407d9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "00040814",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "00040a84",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "00040adb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "00040cc9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "00040f4a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "000413cb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "000418ed",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "00042ea9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00042094",
+          "name": "FUN_00042094"
+        },
+        {
+          "from": "00042eec",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00042094",
+          "name": "FUN_00042094"
+        },
+        {
+          "from": "00043272",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00042094",
+          "name": "FUN_00042094"
+        },
+        {
+          "from": "000432b7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00042094",
+          "name": "FUN_00042094"
+        },
+        {
+          "from": "00043311",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000432d4",
+          "name": "FUN_000432d4"
+        },
+        {
+          "from": "00044324",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "000444a8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "0004454d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00044592",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00044767",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "000449e8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00044ae4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00044b28",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00044bf2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00044e71",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00044ed3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "000451f2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "000453aa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "000453e6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "0004544e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "000454a3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "00045552",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "000455a7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "00045612",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "00045c66",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044fec",
+          "name": "FUN_00044fec"
+        },
+        {
+          "from": "0004608a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00045f14",
+          "name": "FUN_00045f14"
+        },
+        {
+          "from": "00044215",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00043fac",
+          "name": "FUN_00043fac"
+        },
+        {
+          "from": "000525e3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00052360",
+          "name": "FUN_00052360"
+        },
+        {
+          "from": "0005da73",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005cef4",
+          "name": "FUN_0005cef4"
+        },
+        {
+          "from": "0005fc3d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005f8c4",
+          "name": "FUN_0005f8c4"
+        },
+        {
+          "from": "0005fd4f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005f8c4",
+          "name": "FUN_0005f8c4"
+        },
+        {
+          "from": "0005ff19",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0005f8c4",
+          "name": "FUN_0005f8c4"
+        },
+        {
+          "from": "000650fa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000649d8",
+          "name": "FUN_000649d8"
+        },
+        {
+          "from": "0007b17e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007a90c",
+          "name": "FUN_0007a90c"
+        },
+        {
+          "from": "0007b1a8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007a90c",
+          "name": "FUN_0007a90c"
+        },
+        {
+          "from": "0007b1c5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007a90c",
+          "name": "FUN_0007a90c"
+        },
+        {
+          "from": "0007b457",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007a90c",
+          "name": "FUN_0007a90c"
+        },
+        {
+          "from": "0007dee0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007da28",
+          "name": "FUN_0007da28"
+        },
+        {
+          "from": "0007df7e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007da28",
+          "name": "FUN_0007da28"
+        },
+        {
+          "from": "000501b2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "00050229",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "00050728",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "00050a4d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "00050b01",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "00050bcb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "00012cd8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000127cc",
+          "name": "FUN_000127cc"
+        },
+        {
+          "from": "00012720",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000125c8",
+          "name": "FUN_000125c8"
+        },
+        {
+          "from": "00054eb0",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000cfd3c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000cf780",
+          "name": "FUN_000cf780"
+        },
+        {
+          "from": "0004e1d6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004e4af",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004e5b8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004e622",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004e87c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004ece7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004ed59",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004ee9a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004ef8a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004f1a1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004f612",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0004ce55",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004cc60",
+          "name": "FUN_0004cc60"
+        },
+        {
+          "from": "0004cefb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004cc60",
+          "name": "FUN_0004cc60"
+        },
+        {
+          "from": "0004fb42",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "0004fef3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004f6a4",
+          "name": "FUN_0004f6a4"
+        },
+        {
+          "from": "00052de5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00052ae4",
+          "name": "FUN_00052ae4"
+        },
+        {
+          "from": "000218ce",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00021428",
+          "name": "FUN_00021428"
+        },
+        {
+          "from": "000222ed",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00021428",
+          "name": "FUN_00021428"
+        },
+        {
+          "from": "00022434",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00021428",
+          "name": "FUN_00021428"
+        },
+        {
+          "from": "0002277d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00021428",
+          "name": "FUN_00021428"
+        },
+        {
+          "from": "00021249",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00021084",
+          "name": "FUN_00021084"
+        },
+        {
+          "from": "00019606",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00019570",
+          "name": "FUN_00019570"
+        },
+        {
+          "from": "0001994e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00019570",
+          "name": "FUN_00019570"
+        },
+        {
+          "from": "000c8f4e",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000cf3c7",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000536b6",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000536ff",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000538bb",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00053c9a",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00053a6e",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000cc3fb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000cc100",
+          "name": "FUN_000cc100"
+        },
+        {
+          "from": "0006c072",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0006bbe0",
+          "name": "FUN_0006bbe0"
+        }
+      ]
+    },
+    {
+      "query": "fc0a",
+      "function": "0000ef44",
+      "name": "FUN_0000ef44",
+      "refs": [
+        {
+          "from": "0000dc9d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000db70",
+          "name": "FUN_0000db70"
+        },
+        {
+          "from": "0000e688",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e648",
+          "name": "FUN_0000e648"
+        },
+        {
+          "from": "0000e47c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e1e4",
+          "name": "FUN_0000e1e4"
+        },
+        {
+          "from": "0000e615",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4c8",
+          "name": "FUN_0000e4c8"
+        },
+        {
+          "from": "0000aad3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        }
+      ]
+    },
+    {
+      "query": "12a1f",
+      "function": "000127cc",
+      "name": "FUN_000127cc",
+      "refs": [
+        {
+          "from": "00071795",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000a422",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        }
+      ]
+    },
+    {
+      "query": "15764",
+      "function": "000156d0",
+      "name": "FUN_000156d0",
+      "refs": [
+        {
+          "from": "001164d8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "3faa3",
+      "function": "0003f974",
+      "name": "FUN_0003f974",
+      "refs": [
+        {
+          "from": "0000a810",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        }
+      ]
+    },
+    {
+      "query": "63b15",
+      "function": "00063aec",
+      "name": "FUN_00063aec",
+      "refs": [
+        {
+          "from": "001163c0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "7ccd7",
+      "function": "0007cc1c",
+      "name": "FUN_0007cc1c",
+      "refs": [
+        {
+          "from": "0007d6bc",
+          "type": "DATA",
+          "function": "0007d68c",
+          "name": "FUN_0007d68c"
+        }
+      ]
+    },
+    {
+      "query": "8052a",
+      "function": "00080444",
+      "name": "FUN_00080444",
+      "refs": [
+        {
+          "from": "0004431d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "0004e1cf",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0004e15c",
+          "name": "FUN_0004e15c"
+        },
+        {
+          "from": "0008042a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000802f8",
+          "name": "FUN_000802f8"
+        }
+      ]
+    },
+    {
+      "query": "8344",
+      "function": "00008344",
+      "name": "FUN_00008344",
+      "refs": [
+        {
+          "from": "00007a58",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007a54",
+          "name": "FUN_00007a54"
+        },
+        {
+          "from": "00008fc3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008fac",
+          "name": "FUN_00008fac"
+        },
+        {
+          "from": "0000ae84",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ae20",
+          "name": "FUN_0000ae20"
+        },
+        {
+          "from": "0000c57e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c52c",
+          "name": "FUN_0000c52c"
+        },
+        {
+          "from": "00071f43",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000b22c",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00033206",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "6984c",
+      "function": "0006984c",
+      "name": "FUN_0006984c",
+      "refs": [
+        {
+          "from": "00062394",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0006224c",
+          "name": "FUN_0006224c"
+        }
+      ]
+    },
+    {
+      "query": "69978",
+      "function": "00069978",
+      "name": "FUN_00069978",
+      "refs": [
+        {
+          "from": "00062408",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0006224c",
+          "name": "FUN_0006224c"
+        }
+      ]
+    },
+    {
+      "query": "9da4",
+      "function": "00009da4",
+      "name": "FUN_00009da4",
+      "refs": [
+        {
+          "from": "00125950",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "4124",
+      "function": "00004124",
+      "name": "FUN_00004124",
+      "refs": [
+        {
+          "from": "000041bd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000041a0",
+          "name": "FUN_000041a0"
+        },
+        {
+          "from": "0000492f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000490c",
+          "name": "FUN_0000490c"
+        },
+        {
+          "from": "00004217",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000041ec",
+          "name": "FUN_000041ec"
+        },
+        {
+          "from": "00004307",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000042e0",
+          "name": "FUN_000042e0"
+        },
+        {
+          "from": "000043ef",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000043b4",
+          "name": "FUN_000043b4"
+        },
+        {
+          "from": "00004846",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000481c",
+          "name": "FUN_0000481c"
+        },
+        {
+          "from": "00004a08",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000049cc",
+          "name": "FUN_000049cc"
+        },
+        {
+          "from": "000045ba",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004578",
+          "name": "FUN_00004578"
+        },
+        {
+          "from": "00004987",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "3f480",
+      "function": "0003f480",
+      "name": "FUN_0003f480",
+      "refs": [
+        {
+          "from": "001161f0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "71b44",
+      "function": "00071b44",
+      "name": "FUN_00071b44",
+      "refs": [
+        {
+          "from": "00003c53",
+          "type": "DATA",
+          "function": "00003a84",
+          "name": "FUN_00003a84"
+        },
+        {
+          "from": "001161e0",
+          "type": "DATA"
+        },
+        {
+          "from": "0000438c",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "7d68c",
+      "function": "0007d68c",
+      "name": "FUN_0007d68c",
+      "refs": [
+        {
+          "from": "0003fbe9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        }
+      ]
+    },
+    {
+      "query": "41a0",
+      "function": "000041a0",
+      "name": "FUN_000041a0",
+      "refs": [
+        {
+          "from": "00003c5f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a84",
+          "name": "FUN_00003a84"
+        },
+        {
+          "from": "000186a7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000182e8",
+          "name": "FUN_000182e8"
+        },
+        {
+          "from": "0001ccd4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001c9cc",
+          "name": "FUN_0001c9cc"
+        },
+        {
+          "from": "0001d22c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001c9cc",
+          "name": "FUN_0001c9cc"
+        },
+        {
+          "from": "0001bdaf",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001bcf4",
+          "name": "FUN_0001bcf4"
+        },
+        {
+          "from": "00004044",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003fbc",
+          "name": "FUN_00003fbc"
+        },
+        {
+          "from": "000092df",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009198",
+          "name": "FUN_00009198"
+        },
+        {
+          "from": "0000913c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009054",
+          "name": "FUN_00009054"
+        },
+        {
+          "from": "000137aa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000135a4",
+          "name": "FUN_000135a4"
+        },
+        {
+          "from": "000137c1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000135a4",
+          "name": "FUN_000135a4"
+        },
+        {
+          "from": "00018041",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00017de8",
+          "name": "FUN_00017de8"
+        },
+        {
+          "from": "0001c2d8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001c128",
+          "name": "FUN_0001c128"
+        },
+        {
+          "from": "00062e1b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00062a68",
+          "name": "FUN_00062a68"
+        },
+        {
+          "from": "000634bd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00062ea4",
+          "name": "FUN_00062ea4"
+        },
+        {
+          "from": "00070576",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007055c",
+          "name": "FUN_0007055c"
+        },
+        {
+          "from": "0000f45b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "0000f478",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "0000f5ec",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "0000f63a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "0000ff78",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "000100ee",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "0001025a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ef44",
+          "name": "FUN_0000ef44"
+        },
+        {
+          "from": "0007cccb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007cc1c",
+          "name": "FUN_0007cc1c"
+        },
+        {
+          "from": "000c0dcd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000c0bf0",
+          "name": "FUN_000c0bf0"
+        },
+        {
+          "from": "0000e219",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e1e4",
+          "name": "FUN_0000e1e4"
+        },
+        {
+          "from": "0001ae3d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001a9a4",
+          "name": "FUN_0001a9a4"
+        },
+        {
+          "from": "00003f87",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00003f98",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00008134",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007d9c",
+          "name": "FUN_00007d9c"
+        },
+        {
+          "from": "00040eac",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "000410e1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "00041926",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "0004194f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "0007b5cd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0007b52c",
+          "name": "FUN_0007b52c"
+        },
+        {
+          "from": "00071f59",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0001c909",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000042d8",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00004384",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00033733",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0001518a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00015064",
+          "name": "FUN_00015064"
+        },
+        {
+          "from": "0001537d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00015064",
+          "name": "FUN_00015064"
+        },
+        {
+          "from": "00015665",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00015064",
+          "name": "FUN_00015064"
+        },
+        {
+          "from": "00015699",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00015064",
+          "name": "FUN_00015064"
+        },
+        {
+          "from": "000044f4",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00004784",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00004398",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000043ac",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000048c4",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000044a4",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000044b8",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000044e0",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00063be4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00063aec",
+          "name": "FUN_00063aec"
+        },
+        {
+          "from": "00004770",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00004798",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000047ac",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000047c0",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00015ab8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000156d0",
+          "name": "FUN_000156d0"
+        },
+        {
+          "from": "00015bc8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000156d0",
+          "name": "FUN_000156d0"
+        },
+        {
+          "from": "000047d4",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000047e8",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00004814",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000489c",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000048b0",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00004904",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00004a70",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0003fa97",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003f974",
+          "name": "FUN_0003f974"
+        },
+        {
+          "from": "0000a2b5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        },
+        {
+          "from": "0000a4f8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        },
+        {
+          "from": "0000a6e5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        },
+        {
+          "from": "0000a8a5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        }
+      ]
+    },
+    {
+      "query": "7a88",
+      "function": "00007a88",
+      "name": "FUN_00007a88",
+      "refs": [
+        {
+          "from": "00003c71",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a84",
+          "name": "FUN_00003a84"
+        }
+      ]
+    },
+    {
+      "query": "9c04",
+      "function": "00009c04",
+      "name": "FUN_00009c04",
+      "refs": [
+        {
+          "from": "00003c6c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a84",
+          "name": "FUN_00003a84"
+        }
+      ]
+    },
+    {
+      "query": "6f938",
+      "function": "0006f938",
+      "name": "FUN_0006f938",
+      "refs": [
+        {
+          "from": "00003bce",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a84",
+          "name": "FUN_00003a84"
+        },
+        {
+          "from": "0002b7d2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0002b7a8",
+          "name": "FUN_0002b7a8"
+        },
+        {
+          "from": "0006e529",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0006e51c",
+          "name": "FUN_0006e51c"
+        },
+        {
+          "from": "0006e660",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0006e630",
+          "name": "FUN_0006e630"
+        },
+        {
+          "from": "0006fa31",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0006f9fc",
+          "name": "FUN_0006f9fc"
+        },
+        {
+          "from": "000300a2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0003008c",
+          "name": "FUN_0003008c"
+        },
+        {
+          "from": "0000b231",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00033eb7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00033d70",
+          "name": "FUN_00033d70"
+        }
+      ]
+    },
+    {
+      "query": "b64",
+      "function": "00000b64",
+      "name": "FUN_00000b64",
+      "refs": [
+        {
+          "from": "000003c5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000034c",
+          "name": "FUN_0000034c"
+        }
+      ]
+    },
+    {
+      "query": "62650",
+      "function": "00062650",
+      "name": "FUN_00062650",
+      "refs": [
+        {
+          "from": "0004216b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00042094",
+          "name": "FUN_00042094"
+        },
+        {
+          "from": "00044293",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00044238",
+          "name": "FUN_00044238"
+        },
+        {
+          "from": "00080107",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000800a0",
+          "name": "FUN_000800a0"
+        },
+        {
+          "from": "00063afb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00063aec",
+          "name": "FUN_00063aec"
+        },
+        {
+          "from": "0000a4c1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009da4",
+          "name": "FUN_00009da4"
+        }
+      ]
+    },
+    {
+      "query": "490c",
+      "function": "0000490c",
+      "name": "FUN_0000490c",
+      "refs": [
+        {
+          "from": "00003b3a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a84",
+          "name": "FUN_00003a84"
+        }
+      ]
+    }
+  ]
+}

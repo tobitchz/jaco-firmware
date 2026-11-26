@@ -1,0 +1,36 @@
+   197c0:	48 89 5c 24 08       	mov    QWORD PTR [rsp+0x8],rbx
+   197c5:	48 89 7c 24 18       	mov    QWORD PTR [rsp+0x18],rdi
+   197ca:	55                   	push   rbp
+   197cb:	48 8b ec             	mov    rbp,rsp
+   197ce:	48 83 ec 60          	sub    rsp,0x60
+   197d2:	4c 8b 4a 60          	mov    r9,QWORD PTR [rdx+0x60]
+   197d6:	48 8b 42 58          	mov    rax,QWORD PTR [rdx+0x58]
+   197da:	48 8b f9             	mov    rdi,rcx
+   197dd:	48 89 15 24 b2 01 00 	mov    QWORD PTR [rip+0x1b224],rdx        # 0x34a08
+   197e4:	4c 8d 05 3d b2 01 00 	lea    r8,[rip+0x1b23d]        # 0x34a28
+   197eb:	48 8d 0d 1e 6b fe ff 	lea    rcx,[rip+0xfffffffffffe6b1e]        # 0x310
+   197f2:	33 d2                	xor    edx,edx
+   197f4:	4c 89 0d 15 b2 01 00 	mov    QWORD PTR [rip+0x1b215],r9        # 0x34a10
+   197fb:	48 89 05 2e b2 01 00 	mov    QWORD PTR [rip+0x1b22e],rax        # 0x34a30
+   19802:	41 ff 91 40 01 00 00 	call   QWORD PTR [r9+0x140]
+   19809:	48 8b d8             	mov    rbx,rax
+   1980c:	48 85 c0             	test   rax,rax
+   1980f:	74 22                	je     0x19833
+   19811:	b0 40                	mov    al,0x40
+   19813:	ba 80 00 00 00       	mov    edx,0x80
+   19818:	ee                   	out    dx,al
+   19819:	48 8b 15 f0 b1 01 00 	mov    rdx,QWORD PTR [rip+0x1b1f0]        # 0x34a10
+   19820:	b9 60 e3 16 00       	mov    ecx,0x16e360
+   19825:	ff 92 f8 00 00 00    	call   QWORD PTR [rdx+0xf8]
+   1982b:	48 8b c3             	mov    rax,rbx
+   1982e:	e9 62 04 00 00       	jmp    0x19c95
+   19833:	48 8b 05 d6 b1 01 00 	mov    rax,QWORD PTR [rip+0x1b1d6]        # 0x34a10
+   1983a:	4c 8d 05 d7 b1 01 00 	lea    r8,[rip+0x1b1d7]        # 0x34a18
+   19841:	48 8d 0d d8 6a fe ff 	lea    rcx,[rip+0xfffffffffffe6ad8]        # 0x320
+   19848:	33 d2                	xor    edx,edx
+   1984a:	ff 90 40 01 00 00    	call   QWORD PTR [rax+0x140]
+   19850:	48 8b d8             	mov    rbx,rax
+   19853:	48 85 c0             	test   rax,rax
+   19856:	74 04                	je     0x1985c
+   19858:	b0 41                	mov    al,0x41
+   1985a:	eb b7                	jmp    0x19813

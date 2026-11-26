@@ -1,0 +1,70 @@
+[
+  {
+    "address": "00002050",
+    "bytes": "4883ec28",
+    "text": "SUB RSP,0x28",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002054"
+  },
+  {
+    "address": "00002054",
+    "bytes": "4885d2",
+    "text": "TEST RDX,RDX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002057"
+  },
+  {
+    "address": "00002057",
+    "bytes": "7505",
+    "text": "JNZ 0x0000205e",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "0000205e"
+    ],
+    "fallthrough": "00002059"
+  },
+  {
+    "address": "00002059",
+    "bytes": "488bc1",
+    "text": "MOV RAX,RCX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000205c"
+  },
+  {
+    "address": "0000205c",
+    "bytes": "eb05",
+    "text": "JMP 0x00002063",
+    "flow_type": "UNCONDITIONAL_JUMP",
+    "flows": [
+      "00002063"
+    ]
+  },
+  {
+    "address": "0000205e",
+    "bytes": "e87d5b0000",
+    "text": "CALL 0x00007be0",
+    "flow_type": "UNCONDITIONAL_CALL",
+    "flows": [
+      "00007be0"
+    ],
+    "fallthrough": "00002063"
+  },
+  {
+    "address": "00002063",
+    "bytes": "4883c428",
+    "text": "ADD RSP,0x28",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002067"
+  },
+  {
+    "address": "00002067",
+    "bytes": "c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

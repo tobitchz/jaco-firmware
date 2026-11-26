@@ -1,0 +1,125 @@
+
+analysis/work/fv_00490000/B1DA0ADF/AMITSE.efi:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000000049fe8 <.text+0x49ce8>:
+   49fe8:	40 53                	rex push rbx
+   49fea:	55                   	push   rbp
+   49feb:	56                   	push   rsi
+   49fec:	57                   	push   rdi
+   49fed:	41 54                	push   r12
+   49fef:	41 55                	push   r13
+   49ff1:	41 56                	push   r14
+   49ff3:	48 83 ec 60          	sub    rsp,0x60
+   49ff7:	33 db                	xor    ebx,ebx
+   49ff9:	45 33 ed             	xor    r13d,r13d
+   49ffc:	4c 8b f1             	mov    r14,rcx
+   49fff:	45 33 e4             	xor    r12d,r12d
+   4a002:	48 8d 84 24 b0 00 00 	lea    rax,[rsp+0xb0]
+   4a009:	00 
+   4a00a:	45 33 c0             	xor    r8d,r8d
+   4a00d:	4c 8d 8c 24 a8 00 00 	lea    r9,[rsp+0xa8]
+   4a014:	00 
+   4a015:	48 89 44 24 20       	mov    QWORD PTR [rsp+0x20],rax
+   4a01a:	48 8b 05 cf f4 0e 00 	mov    rax,QWORD PTR [rip+0xef4cf]        # 0x1394f0
+   4a021:	48 8d 15 a0 02 0a 00 	lea    rdx,[rip+0xa02a0]        # 0xea2c8
+   4a028:	41 8d 48 02          	lea    ecx,[r8+0x2]
+   4a02c:	ff 90 38 01 00 00    	call   QWORD PTR [rax+0x138]
+   4a032:	48 8b f0             	mov    rsi,rax
+   4a035:	48 85 c0             	test   rax,rax
+   4a038:	79 21                	jns    0x4a05b
+   4a03a:	48 8d 8c 24 b0 00 00 	lea    rcx,[rsp+0xb0]
+   4a041:	00 
+   4a042:	83 cb ff             	or     ebx,0xffffffff
+   4a045:	49 83 cc ff          	or     r12,0xffffffffffffffff
+   4a049:	4c 89 ac 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],r13
+   4a050:	00 
+   4a051:	e8 ce f5 fb ff       	call   0x9624
+   4a056:	e9 18 01 00 00       	jmp    0x4a173
+   4a05b:	48 8b 84 24 a8 00 00 	mov    rax,QWORD PTR [rsp+0xa8]
+   4a062:	00 
+   4a063:	8b fb                	mov    edi,ebx
+   4a065:	49 8b ec             	mov    rbp,r12
+   4a068:	3b d8                	cmp    ebx,eax
+   4a06a:	0f 83 98 00 00 00    	jae    0x4a108
+   4a070:	48 8b 8c 24 b0 00 00 	mov    rcx,QWORD PTR [rsp+0xb0]
+   4a077:	00 
+   4a078:	48 8b 05 71 f4 0e 00 	mov    rax,QWORD PTR [rip+0xef471]        # 0x1394f0
+   4a07f:	4c 8d 44 24 30       	lea    r8,[rsp+0x30]
+   4a084:	48 8b 0c e9          	mov    rcx,QWORD PTR [rcx+rbp*8]
+   4a088:	48 8d 15 a9 03 0a 00 	lea    rdx,[rip+0xa03a9]        # 0xea438
+   4a08f:	ff 90 98 00 00 00    	call   QWORD PTR [rax+0x98]
+   4a095:	48 8b f0             	mov    rsi,rax
+   4a098:	48 85 c0             	test   rax,rax
+   4a09b:	78 46                	js     0x4a0e3
+   4a09d:	48 8b 05 4c f4 0e 00 	mov    rax,QWORD PTR [rip+0xef44c]        # 0x1394f0
+   4a0a4:	48 8d 4c 24 44       	lea    rcx,[rsp+0x44]
+   4a0a9:	41 b8 10 00 00 00    	mov    r8d,0x10
+   4a0af:	49 8b d6             	mov    rdx,r14
+   4a0b2:	c6 44 24 40 04       	mov    BYTE PTR [rsp+0x40],0x4
+   4a0b7:	c6 44 24 41 06       	mov    BYTE PTR [rsp+0x41],0x6
+   4a0bc:	c6 44 24 42 14       	mov    BYTE PTR [rsp+0x42],0x14
+   4a0c1:	c6 44 24 43 00       	mov    BYTE PTR [rsp+0x43],0x0
+   4a0c6:	ff 90 60 01 00 00    	call   QWORD PTR [rax+0x160]
+   4a0cc:	48 8b 4c 24 30       	mov    rcx,QWORD PTR [rsp+0x30]
+   4a0d1:	48 8d 54 24 40       	lea    rdx,[rsp+0x40]
+   4a0d6:	e8 bd c6 06 00       	call   0xb6798
+   4a0db:	4c 8b e8             	mov    r13,rax
+   4a0de:	48 85 c0             	test   rax,rax
+   4a0e1:	75 16                	jne    0x4a0f9
+   4a0e3:	48 8b 84 24 a8 00 00 	mov    rax,QWORD PTR [rsp+0xa8]
+   4a0ea:	00 
+   4a0eb:	ff c7                	inc    edi
+   4a0ed:	48 ff c5             	inc    rbp
+   4a0f0:	3b f8                	cmp    edi,eax
+   4a0f2:	73 16                	jae    0x4a10a
+   4a0f4:	e9 77 ff ff ff       	jmp    0x4a070
+   4a0f9:	48 8b 84 24 a8 00 00 	mov    rax,QWORD PTR [rsp+0xa8]
+   4a100:	00 
+   4a101:	8d 5f 01             	lea    ebx,[rdi+0x1]
+   4a104:	4c 8d 65 01          	lea    r12,[rbp+0x1]
+   4a108:	3b f8                	cmp    edi,eax
+   4a10a:	75 07                	jne    0x4a113
+   4a10c:	83 cb ff             	or     ebx,0xffffffff
+   4a10f:	49 83 cc ff          	or     r12,0xffffffffffffffff
+   4a113:	48 8d 8c 24 b0 00 00 	lea    rcx,[rsp+0xb0]
+   4a11a:	00 
+   4a11b:	e8 04 f5 fb ff       	call   0x9624
+   4a120:	4c 89 ac 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],r13
+   4a127:	00 
+   4a128:	83 fb ff             	cmp    ebx,0xffffffff
+   4a12b:	74 46                	je     0x4a173
+   4a12d:	48 8b 15 ac f3 0e 00 	mov    rdx,QWORD PTR [rip+0xef3ac]        # 0x1394e0
+   4a134:	48 8d 44 24 38       	lea    rax,[rsp+0x38]
+   4a139:	45 33 c9             	xor    r9d,r9d
+   4a13c:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+   4a141:	48 8b 05 a8 f3 0e 00 	mov    rax,QWORD PTR [rip+0xef3a8]        # 0x1394f0
+   4a148:	48 83 64 24 20 00    	and    QWORD PTR [rsp+0x20],0x0
+   4a14e:	4d 8b c5             	mov    r8,r13
+   4a151:	33 c9                	xor    ecx,ecx
+   4a153:	ff 90 c8 00 00 00    	call   QWORD PTR [rax+0xc8]
+   4a159:	48 8b 05 90 f3 0e 00 	mov    rax,QWORD PTR [rip+0xef390]        # 0x1394f0
+   4a160:	48 8b 4c 24 38       	mov    rcx,QWORD PTR [rsp+0x38]
+   4a165:	45 33 c0             	xor    r8d,r8d
+   4a168:	33 d2                	xor    edx,edx
+   4a16a:	ff 90 d0 00 00 00    	call   QWORD PTR [rax+0xd0]
+   4a170:	48 8b f0             	mov    rsi,rax
+   4a173:	48 8d 8c 24 b8 00 00 	lea    rcx,[rsp+0xb8]
+   4a17a:	00 
+   4a17b:	e8 a4 f4 fb ff       	call   0x9624
+   4a180:	48 85 f6             	test   rsi,rsi
+   4a183:	79 09                	jns    0x4a18e
+   4a185:	83 fb ff             	cmp    ebx,0xffffffff
+   4a188:	0f 85 74 fe ff ff    	jne    0x4a002
+   4a18e:	48 8b c6             	mov    rax,rsi
+   4a191:	48 83 c4 60          	add    rsp,0x60
+   4a195:	41 5e                	pop    r14
+   4a197:	41 5d                	pop    r13
+   4a199:	41 5c                	pop    r12
+   4a19b:	5f                   	pop    rdi
+   4a19c:	5e                   	pop    rsi
+   4a19d:	5d                   	pop    rbp
+   4a19e:	5b                   	pop    rbx
+   4a19f:	c3                   	ret

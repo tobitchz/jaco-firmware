@@ -1,0 +1,13 @@
+fff381fc 56 PUSH ESI
+fff381fd c605608ef8ff01 MOV byte ptr [0xfff88e60],0x1
+fff38204 e851ffffff CALL 0xfff3815a
+fff38209 668bd0 MOV DX,AX
+fff3820c ed IN EAX,DX
+fff3820d 8bf0 MOV ESI,EAX
+fff3820f e846ffffff CALL 0xfff3815a
+fff38214 8bd0 MOV EDX,EAX
+fff38216 8bc6 MOV EAX,ESI
+fff38218 25ff7fbfff AND EAX,0xffbf7fff
+fff3821d ef OUT DX,EAX
+fff3821e 5e POP ESI
+fff3821f c3 RET

@@ -1,0 +1,38 @@
+fff7f77f 55 PUSH EBP
+fff7f780 8bec MOV EBP,ESP
+fff7f782 83c4e8 ADD ESP,-0x18
+fff7f785 669c PUSHF
+fff7f787 fa CLI
+fff7f788 60 PUSHAD
+fff7f789 66e580 IN AX,0x80
+fff7f78c b4a4 MOV AH,0xa4
+fff7f78e 66e780 OUT 0x80,AX
+fff7f791 0f20e0 MOV EAX,CR4
+fff7f794 50 PUSH EAX
+fff7f795 0f20c0 MOV EAX,CR0
+fff7f798 50 PUSH EAX
+fff7f799 1e PUSH DS
+fff7f79a 06 PUSH ES
+fff7f79b 0fa8 PUSH GS
+fff7f79d 0fa0 PUSH FS
+fff7f79f 2bc0 SUB EAX,EAX
+fff7f7a1 668cc8 MOV AX,CS
+fff7f7a4 8945ec MOV dword ptr [EBP + -0x14],EAX
+fff7f7a7 668cd0 MOV AX,SS
+fff7f7aa 8945f4 MOV dword ptr [EBP + -0xc],EAX
+fff7f7ad 8965f0 MOV dword ptr [EBP + -0x10],ESP
+fff7f7b0 0f20d8 MOV EAX,CR3
+fff7f7b3 8945e8 MOV dword ptr [EBP + -0x18],EAX
+fff7f7b6 0f0145f8 SGDT dword ptr [EBP + -0x8]
+fff7f7ba 0f6ee5 MOVD MM4,EBP
+fff7f7bd 0f20e0 MOV EAX,CR4
+fff7f7c0 0d08420000 OR EAX,0x4208
+fff7f7c5 0f22e0 MOV CR4,EAX
+fff7f7c8 8b7508 MOV ESI,dword ptr [EBP + 0x8]
+fff7f7cb bf01000000 MOV EDI,0x1
+fff7f7d0 bcecf7f7ff MOV ESP,0xfff7f7ec
+fff7f7d5 660f73fc04 PSLLDQ XMM4,0x4
+fff7f7da 660fc4e400 PINSRW XMM4,ESP,0x0
+fff7f7df c1c410 ROL ESP,0x10
+fff7f7e2 660fc4e401 PINSRW XMM4,ESP,0x1
+fff7f7e7 e949f9ffff JMP 0xfff7f135

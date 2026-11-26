@@ -1,0 +1,2 @@
+0000206c 488b01 MOV RAX,qword ptr [RCX]
+0000206f c3 RET

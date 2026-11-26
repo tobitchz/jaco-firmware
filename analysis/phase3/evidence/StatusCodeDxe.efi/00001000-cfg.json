@@ -1,0 +1,39 @@
+[
+  {
+    "start": "00001000",
+    "end": "00001099",
+    "destinations": [
+      {
+        "to": "00001ae0",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "0000108d"
+      },
+      {
+        "to": "000010bc",
+        "type": "CONDITIONAL_JUMP",
+        "from": "00001098"
+      },
+      {
+        "to": "0000109a",
+        "type": "FALL_THROUGH",
+        "from": "00001098"
+      }
+    ]
+  },
+  {
+    "start": "0000109a",
+    "end": "000010bb",
+    "destinations": [
+      {
+        "to": "000010bc",
+        "type": "FALL_THROUGH",
+        "from": "000010b9"
+      }
+    ]
+  },
+  {
+    "start": "000010bc",
+    "end": "000010c9",
+    "destinations": []
+  }
+]

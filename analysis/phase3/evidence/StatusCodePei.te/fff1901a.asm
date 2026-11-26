@@ -1,0 +1,3 @@
+fff1901a 8a442408 MOV AL,byte ptr [ESP + 0x8]
+fff1901e e680 OUT 0x80,AL
+fff19020 c3 RET

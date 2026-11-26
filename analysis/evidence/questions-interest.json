@@ -1,0 +1,1957 @@
+[
+  {
+    "offset": "0x52467",
+    "package_relative": "0xc1f3",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "05912c202d208028010042121410000100",
+    "parents": [
+      "0x46278",
+      "0x5243b",
+      "0x52453",
+      "0x5245b"
+    ],
+    "prompt": 8236,
+    "help": 8237,
+    "question_id": 10368,
+    "store_id": 1,
+    "var_offset": 4674,
+    "flags": 20,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "CSM Support",
+    "help_text": "Enable/Disable CSM Support.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x5243b",
+        "package_relative": "0xc1c7",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01868128541c",
+        "form_id": 10369,
+        "title": 7252,
+        "title_text": "CSM Configuration"
+      },
+      {
+        "offset": "0x52453",
+        "package_relative": "0xc1df",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      },
+      {
+        "offset": "0x5245b",
+        "package_relative": "0xc1e7",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x52453",
+        "expression": [
+          {
+            "offset": "0x52455",
+            "package_relative": "0xc1e1",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "12065c0f0100",
+            "question_ref": 3932,
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x5245b",
+        "expression": [
+          {
+            "offset": "0x5245d",
+            "package_relative": "0xc1e9",
+            "op": 69,
+            "name": "UINT64",
+            "scope": false,
+            "raw": "450a0100000000000000",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x52478",
+        "package_relative": "0xc204",
+        "op": 91,
+        "name": "DEFAULT",
+        "scope": false,
+        "raw": "5b0600000001",
+        "default_id": 0,
+        "value_type": 0,
+        "value": 1
+      },
+      {
+        "offset": "0x5247e",
+        "package_relative": "0xc20a",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09070400000000",
+        "text_id": 4,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Disabled"
+      },
+      {
+        "offset": "0x52485",
+        "package_relative": "0xc211",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09070300200001",
+        "text_id": 3,
+        "option_flags": 32,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "Enabled"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x538d8",
+    "package_relative": "0xd664",
+    "op": 15,
+    "name": "REF",
+    "scope": false,
+    "raw": "0f0fbf0cc00cf6030000ffff004427",
+    "parents": [
+      "0x46278",
+      "0x53898"
+    ],
+    "prompt": 3263,
+    "help": 3264,
+    "question_id": 1014,
+    "store_id": 0,
+    "var_offset": 65535,
+    "flags": 0,
+    "ref_form_id": 10052,
+    "prompt_text": "Graphics Configuration",
+    "help_text": "Graphics Configuration",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x53898",
+        "package_relative": "0xd624",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01864327100b",
+        "form_id": 10051,
+        "title": 2832,
+        "title_text": "System Agent (SA) Configuration"
+      }
+    ],
+    "conditions": [],
+    "options": [],
+    "store": null
+  },
+  {
+    "offset": "0x53b5b",
+    "package_relative": "0xd8e7",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "0591b90cba0c05040100b3081010000100",
+    "parents": [
+      "0x46278",
+      "0x53af6"
+    ],
+    "prompt": 3257,
+    "help": 3258,
+    "question_id": 1029,
+    "store_id": 1,
+    "var_offset": 2227,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Initiate Graphic Adapter",
+    "help_text": "Selects a graphics device as the primary boot device.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x53af6",
+        "package_relative": "0xd882",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01864427c10c",
+        "form_id": 10052,
+        "title": 3265,
+        "title_text": "Graphics Configuration"
+      }
+    ],
+    "conditions": [],
+    "options": [
+      {
+        "offset": "0x53b6c",
+        "package_relative": "0xd8f8",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907bc0c300001",
+        "text_id": 3260,
+        "option_flags": 48,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "PEG"
+      },
+      {
+        "offset": "0x53b73",
+        "package_relative": "0xd8ff",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907bb0c000000",
+        "text_id": 3259,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "IGD"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x53cca",
+    "package_relative": "0xda56",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "0591d90cda0c0d040100bf081010000200",
+    "parents": [
+      "0x46278",
+      "0x53af6",
+      "0x53cc2"
+    ],
+    "prompt": 3289,
+    "help": 3290,
+    "question_id": 1037,
+    "store_id": 1,
+    "var_offset": 2239,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Internal Graphics",
+    "help_text": "Keep IGFX enabled based on the setup options.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x53af6",
+        "package_relative": "0xd882",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01864427c10c",
+        "form_id": 10052,
+        "title": 3265,
+        "title_text": "Graphics Configuration"
+      },
+      {
+        "offset": "0x53cc2",
+        "package_relative": "0xda4e",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x53cc2",
+        "expression": [
+          {
+            "offset": "0x53cc4",
+            "package_relative": "0xda50",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206660f2000",
+            "question_ref": 3942,
+            "equals": 32
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x53cdb",
+        "package_relative": "0xda67",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09077707300002",
+        "text_id": 1911,
+        "option_flags": 48,
+        "value_type": 0,
+        "value": 2,
+        "text_id_text": "Auto"
+      },
+      {
+        "offset": "0x53ce2",
+        "package_relative": "0xda6e",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09077907000000",
+        "text_id": 1913,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Disabled"
+      },
+      {
+        "offset": "0x53ce9",
+        "package_relative": "0xda75",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09077807000001",
+        "text_id": 1912,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "Enabled"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x53d7e",
+    "package_relative": "0xdb0a",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "05918b0d8c0d10040100f3071010000100",
+    "parents": [
+      "0x46278",
+      "0x53af6",
+      "0x53d7a"
+    ],
+    "prompt": 3467,
+    "help": 3468,
+    "question_id": 1040,
+    "store_id": 1,
+    "var_offset": 2035,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Intel Graphics Pei Display Peim",
+    "help_text": "Enable/Disable Pei (Early) Display",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x53af6",
+        "package_relative": "0xd882",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01864427c10c",
+        "form_id": 10052,
+        "title": 3265,
+        "title_text": "Graphics Configuration"
+      },
+      {
+        "offset": "0x53d7a",
+        "package_relative": "0xdb06",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x53d7a",
+        "expression": [
+          {
+            "offset": "0x53d7c",
+            "package_relative": "0xdb08",
+            "op": 70,
+            "name": "TRUE",
+            "scope": false,
+            "raw": "4602"
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x53d8f",
+        "package_relative": "0xdb1b",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09077807000001",
+        "text_id": 1912,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "Enabled"
+      },
+      {
+        "offset": "0x53d96",
+        "package_relative": "0xdb22",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09077907300000",
+        "text_id": 1913,
+        "option_flags": 48,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Disabled"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x690a3",
+    "package_relative": "0x22e2f",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "059124002500300c010006101010000100",
+    "parents": [
+      "0x46278",
+      "0x69027"
+    ],
+    "prompt": 36,
+    "help": 37,
+    "question_id": 3120,
+    "store_id": 1,
+    "var_offset": 4102,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Fast Boot",
+    "help_text": "Enables or disables the Windows 8 Fast Boot feature. This item will only be available when \"MSI Fast Boot\" is disabled.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x69027",
+        "package_relative": "0x22db3",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "018615272100",
+        "form_id": 10005,
+        "title": 33,
+        "title_text": "Boot"
+      }
+    ],
+    "conditions": [],
+    "options": [
+      {
+        "offset": "0x690b4",
+        "package_relative": "0x22e40",
+        "op": 91,
+        "name": "DEFAULT",
+        "scope": false,
+        "raw": "5b0600000000",
+        "default_id": 0,
+        "value_type": 0,
+        "value": 0
+      },
+      {
+        "offset": "0x690ba",
+        "package_relative": "0x22e46",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907681b200000",
+        "text_id": 7016,
+        "option_flags": 32,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Disabled"
+      },
+      {
+        "offset": "0x690c1",
+        "package_relative": "0x22e4d",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09074c20000001",
+        "text_id": 8268,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "Enabled"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x69127",
+    "package_relative": "0x22eb3",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "059148204920320c010008101010000100",
+    "parents": [
+      "0x46278",
+      "0x69027",
+      "0x69113",
+      "0x6911b"
+    ],
+    "prompt": 8264,
+    "help": 8265,
+    "question_id": 3122,
+    "store_id": 1,
+    "var_offset": 4104,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": " VGA Support",
+    "help_text": "If Auto, only install Legacy OpRom with Legacy OS and logo would NOT be shown during post. Efi driver will still be installed with EFI OS.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x69027",
+        "package_relative": "0x22db3",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "018615272100",
+        "form_id": 10005,
+        "title": 33,
+        "title_text": "Boot"
+      },
+      {
+        "offset": "0x69113",
+        "package_relative": "0x22e9f",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      },
+      {
+        "offset": "0x6911b",
+        "package_relative": "0x22ea7",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x69113",
+        "expression": [
+          {
+            "offset": "0x69115",
+            "package_relative": "0x22ea1",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206300c0000",
+            "question_ref": 3120,
+            "equals": 0
+          }
+        ]
+      },
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x6911b",
+        "expression": [
+          {
+            "offset": "0x6911d",
+            "package_relative": "0x22ea9",
+            "op": 69,
+            "name": "UINT64",
+            "scope": false,
+            "raw": "450a0100000000000000",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x69138",
+        "package_relative": "0x22ec4",
+        "op": 91,
+        "name": "DEFAULT",
+        "scope": false,
+        "raw": "5b0600000001",
+        "default_id": 0,
+        "value_type": 0,
+        "value": 1
+      },
+      {
+        "offset": "0x6913e",
+        "package_relative": "0x22eca",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09070500000000",
+        "text_id": 5,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Auto"
+      },
+      {
+        "offset": "0x69145",
+        "package_relative": "0x22ed1",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09074f20200001",
+        "text_id": 8271,
+        "option_flags": 32,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "EFI Driver"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x6b25e",
+    "package_relative": "0x24fea",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "0591882689265728010007121410000100",
+    "parents": [
+      "0x46278",
+      "0x6b250",
+      "0x6b256"
+    ],
+    "prompt": 9864,
+    "help": 9865,
+    "question_id": 10327,
+    "store_id": 1,
+    "var_offset": 4615,
+    "flags": 20,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Windows 10 WHQL Support",
+    "help_text": "Select CSM or UEFI for running specify operating system support.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x6b250",
+        "package_relative": "0x24fdc",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "018656288626",
+        "form_id": 10326,
+        "title": 9862,
+        "title_text": "Windows OS Configuration"
+      },
+      {
+        "offset": "0x6b256",
+        "package_relative": "0x24fe2",
+        "op": 25,
+        "name": "GRAY_OUT_IF",
+        "scope": true,
+        "raw": "1982"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "GRAY_OUT_IF",
+        "offset": "0x6b256",
+        "expression": [
+          {
+            "offset": "0x6b258",
+            "package_relative": "0x24fe4",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206030f0100",
+            "question_ref": 3843,
+            "equals": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x6b26f",
+        "package_relative": "0x24ffb",
+        "op": 91,
+        "name": "DEFAULT",
+        "scope": false,
+        "raw": "5b0600000000",
+        "default_id": 0,
+        "value_type": 0,
+        "value": 0
+      },
+      {
+        "offset": "0x6b275",
+        "package_relative": "0x25001",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09078b26000000",
+        "text_id": 9867,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "CSM"
+      },
+      {
+        "offset": "0x6b27c",
+        "package_relative": "0x25008",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09078a26000001",
+        "text_id": 9866,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "UEFI"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x6b2c9",
+    "package_relative": "0x25055",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "0591bf00c00013280100ad101410000100",
+    "parents": [
+      "0x46278",
+      "0x6b250",
+      "0x6b2c1"
+    ],
+    "prompt": 191,
+    "help": 192,
+    "question_id": 10259,
+    "store_id": 1,
+    "var_offset": 4269,
+    "flags": 20,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "MSI Fast Boot",
+    "help_text": "MSI Fast Boot is the fastest way to boot the system. When enabled, the USB, PS2 and SATA devices will not be detected while booting.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x6b250",
+        "package_relative": "0x24fdc",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "018656288626",
+        "form_id": 10326,
+        "title": 9862,
+        "title_text": "Windows OS Configuration"
+      },
+      {
+        "offset": "0x6b2c1",
+        "package_relative": "0x2504d",
+        "op": 25,
+        "name": "GRAY_OUT_IF",
+        "scope": true,
+        "raw": "1982"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "GRAY_OUT_IF",
+        "offset": "0x6b2c1",
+        "expression": [
+          {
+            "offset": "0x6b2c3",
+            "package_relative": "0x2504f",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206030f0100",
+            "question_ref": 3843,
+            "equals": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x6b2da",
+        "package_relative": "0x25066",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907681b300000",
+        "text_id": 7016,
+        "option_flags": 48,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Disabled"
+      },
+      {
+        "offset": "0x6b2e1",
+        "package_relative": "0x2506d",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09074c20000001",
+        "text_id": 8268,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "Enabled"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x6b2fc",
+    "package_relative": "0x25088",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "059124002500650c010006101010000100",
+    "parents": [
+      "0x46278",
+      "0x6b250",
+      "0x6b2ec",
+      "0x6b2f4"
+    ],
+    "prompt": 36,
+    "help": 37,
+    "question_id": 3173,
+    "store_id": 1,
+    "var_offset": 4102,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Fast Boot",
+    "help_text": "Enables or disables the Windows 8 Fast Boot feature. This item will only be available when \"MSI Fast Boot\" is disabled.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x6b250",
+        "package_relative": "0x24fdc",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "018656288626",
+        "form_id": 10326,
+        "title": 9862,
+        "title_text": "Windows OS Configuration"
+      },
+      {
+        "offset": "0x6b2ec",
+        "package_relative": "0x25078",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      },
+      {
+        "offset": "0x6b2f4",
+        "package_relative": "0x25080",
+        "op": 25,
+        "name": "GRAY_OUT_IF",
+        "scope": true,
+        "raw": "1982"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x6b2ec",
+        "expression": [
+          {
+            "offset": "0x6b2ee",
+            "package_relative": "0x2507a",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "120613280100",
+            "question_ref": 10259,
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "kind": "GRAY_OUT_IF",
+        "offset": "0x6b2f4",
+        "expression": [
+          {
+            "offset": "0x6b2f6",
+            "package_relative": "0x25082",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206030f0100",
+            "question_ref": 3843,
+            "equals": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x6b30d",
+        "package_relative": "0x25099",
+        "op": 91,
+        "name": "DEFAULT",
+        "scope": false,
+        "raw": "5b0600000000",
+        "default_id": 0,
+        "value_type": 0,
+        "value": 0
+      },
+      {
+        "offset": "0x6b313",
+        "package_relative": "0x2509f",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907681b200000",
+        "text_id": 7016,
+        "option_flags": 32,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Disabled"
+      },
+      {
+        "offset": "0x6b31a",
+        "package_relative": "0x250a6",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09074c20000001",
+        "text_id": 8268,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "Enabled"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x6c61e",
+    "package_relative": "0x263aa",
+    "op": 15,
+    "name": "REF",
+    "scope": false,
+    "raw": "0f0f68006900910c0000ffff00092a",
+    "parents": [
+      "0x46278",
+      "0x6c5e3",
+      "0x6c616"
+    ],
+    "prompt": 104,
+    "help": 105,
+    "question_id": 3217,
+    "store_id": 0,
+    "var_offset": 65535,
+    "flags": 0,
+    "ref_form_id": 10761,
+    "prompt_text": "Integrated Graphics Configuration",
+    "help_text": "Adjusts integrated graphics settings for optimizing the system.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x6c5e3",
+        "package_relative": "0x2636f",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "0186022a1e00",
+        "form_id": 10754,
+        "title": 30,
+        "title_text": "Advanced"
+      },
+      {
+        "offset": "0x6c616",
+        "package_relative": "0x263a2",
+        "op": 10,
+        "name": "SUPPRESS_IF",
+        "scope": true,
+        "raw": "0a82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "SUPPRESS_IF",
+        "offset": "0x6c616",
+        "expression": [
+          {
+            "offset": "0x6c618",
+            "package_relative": "0x263a4",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206530f0000",
+            "question_ref": 3923,
+            "equals": 0
+          }
+        ]
+      }
+    ],
+    "options": [],
+    "store": null
+  },
+  {
+    "offset": "0x6c766",
+    "package_relative": "0x264f2",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "0591b922ba229c0c0100af141010000100",
+    "parents": [
+      "0x46278",
+      "0x6c6cd",
+      "0x6c75e"
+    ],
+    "prompt": 8889,
+    "help": 8890,
+    "question_id": 3228,
+    "store_id": 1,
+    "var_offset": 5295,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "POST Beep",
+    "help_text": "Enabled for allowing beep during system POST.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x6c6cd",
+        "package_relative": "0x26459",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "0186032a4922",
+        "form_id": 10755,
+        "title": 8777,
+        "title_text": "Boot"
+      },
+      {
+        "offset": "0x6c75e",
+        "package_relative": "0x264ea",
+        "op": 25,
+        "name": "GRAY_OUT_IF",
+        "scope": true,
+        "raw": "1982"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "GRAY_OUT_IF",
+        "offset": "0x6c75e",
+        "expression": [
+          {
+            "offset": "0x6c760",
+            "package_relative": "0x264ec",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206030f0100",
+            "question_ref": 3843,
+            "equals": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x6c777",
+        "package_relative": "0x26503",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09070300000001",
+        "text_id": 3,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "Enabled"
+      },
+      {
+        "offset": "0x6c77e",
+        "package_relative": "0x2650a",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "09070400300000",
+        "text_id": 4,
+        "option_flags": 48,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "Disabled"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x6c889",
+    "package_relative": "0x26615",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "0591a021a121a20c01004c121010010200",
+    "parents": [
+      "0x46278",
+      "0x6c6cd",
+      "0x6c879",
+      "0x6c881"
+    ],
+    "prompt": 8608,
+    "help": 8609,
+    "question_id": 3234,
+    "store_id": 1,
+    "var_offset": 4684,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Boot mode select",
+    "help_text": "Sets the system boot mode from legacy or UEFI architecture depending on OS installation requirement.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x6c6cd",
+        "package_relative": "0x26459",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "0186032a4922",
+        "form_id": 10755,
+        "title": 8777,
+        "title_text": "Boot"
+      },
+      {
+        "offset": "0x6c879",
+        "package_relative": "0x26605",
+        "op": 25,
+        "name": "GRAY_OUT_IF",
+        "scope": true,
+        "raw": "1982"
+      },
+      {
+        "offset": "0x6c881",
+        "package_relative": "0x2660d",
+        "op": 25,
+        "name": "GRAY_OUT_IF",
+        "scope": true,
+        "raw": "1982"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "GRAY_OUT_IF",
+        "offset": "0x6c879",
+        "expression": [
+          {
+            "offset": "0x6c87b",
+            "package_relative": "0x26607",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206030f0100",
+            "question_ref": 3843,
+            "equals": 1
+          }
+        ]
+      },
+      {
+        "kind": "GRAY_OUT_IF",
+        "offset": "0x6c881",
+        "expression": [
+          {
+            "offset": "0x6c883",
+            "package_relative": "0x2660f",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "120657280100",
+            "question_ref": 10327,
+            "equals": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x6c89a",
+        "package_relative": "0x26626",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907a321000001",
+        "text_id": 8611,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "UEFI"
+      },
+      {
+        "offset": "0x6c8a1",
+        "package_relative": "0x2662d",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907a421300002",
+        "text_id": 8612,
+        "option_flags": 48,
+        "value_type": 0,
+        "value": 2,
+        "text_id_text": "LEGACY+UEFI"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x6e1b2",
+    "package_relative": "0x27f3e",
+    "op": 5,
+    "name": "ONE_OF",
+    "scope": true,
+    "raw": "0591b90cba0cd80c0100b3081010000100",
+    "parents": [
+      "0x46278",
+      "0x6e19b",
+      "0x6e1aa"
+    ],
+    "prompt": 3257,
+    "help": 3258,
+    "question_id": 3288,
+    "store_id": 1,
+    "var_offset": 2227,
+    "flags": 16,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "Initiate Graphic Adapter",
+    "help_text": "Selects a graphics device as the primary boot device.",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x6e19b",
+        "package_relative": "0x27f27",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "0186092a6800",
+        "form_id": 10761,
+        "title": 104,
+        "title_text": "Integrated Graphics Configuration"
+      },
+      {
+        "offset": "0x6e1aa",
+        "package_relative": "0x27f36",
+        "op": 25,
+        "name": "GRAY_OUT_IF",
+        "scope": true,
+        "raw": "1982"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "GRAY_OUT_IF",
+        "offset": "0x6e1aa",
+        "expression": [
+          {
+            "offset": "0x6e1ac",
+            "package_relative": "0x27f38",
+            "op": 18,
+            "name": "EQ_ID_VAL",
+            "scope": false,
+            "raw": "1206030f0100",
+            "question_ref": 3843,
+            "equals": 1
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "offset": "0x6e1c3",
+        "package_relative": "0x27f4f",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907bc0c300001",
+        "text_id": 3260,
+        "option_flags": 48,
+        "value_type": 0,
+        "value": 1,
+        "text_id_text": "PEG"
+      },
+      {
+        "offset": "0x6e1ca",
+        "package_relative": "0x27f56",
+        "op": 9,
+        "name": "ONE_OF_OPTION",
+        "scope": false,
+        "raw": "0907bb0c000000",
+        "text_id": 3259,
+        "option_flags": 0,
+        "value_type": 0,
+        "value": 0,
+        "text_id_text": "IGD"
+      }
+    ],
+    "store": {
+      "offset": "0x462d5",
+      "package_relative": "0x61",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100b114536574757000",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 1,
+      "size": 5297,
+      "variable": "Setup"
+    }
+  },
+  {
+    "offset": "0x771c1",
+    "package_relative": "0x30f4d",
+    "op": 7,
+    "name": "NUMERIC",
+    "scope": true,
+    "raw": "079100000000030f04000000001000ff00",
+    "parents": [
+      "0x46278",
+      "0x77144",
+      "0x77194"
+    ],
+    "prompt": 0,
+    "help": 0,
+    "question_id": 3843,
+    "store_id": 4,
+    "var_offset": 0,
+    "flags": 0,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "<string 0x0>",
+    "help_text": "<string 0x0>",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x77144",
+        "package_relative": "0x30ed0",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01861d277e00",
+        "form_id": 10013,
+        "title": 126,
+        "title_text": "ECO"
+      },
+      {
+        "offset": "0x77194",
+        "package_relative": "0x30f20",
+        "op": 30,
+        "name": "DISABLE_IF",
+        "scope": true,
+        "raw": "1e82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "DISABLE_IF",
+        "offset": "0x77194",
+        "expression": [
+          {
+            "offset": "0x77196",
+            "package_relative": "0x30f22",
+            "op": 70,
+            "name": "TRUE",
+            "scope": false,
+            "raw": "4602"
+          }
+        ]
+      }
+    ],
+    "options": [],
+    "store": {
+      "offset": "0x4633c",
+      "package_relative": "0xc8",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "242369bb70e7b4bc044d9e9723ff9456feac0400010053797374656d41636365737300",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "e770bb69-bcb4-4d04-9e97-23ff9456feac",
+      "store_id": 4,
+      "size": 1,
+      "variable": "SystemAccess"
+    }
+  },
+  {
+    "offset": "0x777bd",
+    "package_relative": "0x31549",
+    "op": 7,
+    "name": "NUMERIC",
+    "scope": true,
+    "raw": "079100000000530f32000300001000ff00",
+    "parents": [
+      "0x46278",
+      "0x77144",
+      "0x77194"
+    ],
+    "prompt": 0,
+    "help": 0,
+    "question_id": 3923,
+    "store_id": 50,
+    "var_offset": 3,
+    "flags": 0,
+    "numeric_flags": 16,
+    "width": 1,
+    "prompt_text": "<string 0x0>",
+    "help_text": "<string 0x0>",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x77144",
+        "package_relative": "0x30ed0",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01861d277e00",
+        "form_id": 10013,
+        "title": 126,
+        "title_text": "ECO"
+      },
+      {
+        "offset": "0x77194",
+        "package_relative": "0x30f20",
+        "op": 30,
+        "name": "DISABLE_IF",
+        "scope": true,
+        "raw": "1e82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "DISABLE_IF",
+        "offset": "0x77194",
+        "expression": [
+          {
+            "offset": "0x77196",
+            "package_relative": "0x30f22",
+            "op": 70,
+            "name": "TRUE",
+            "scope": false,
+            "raw": "4602"
+          }
+        ]
+      }
+    ],
+    "options": [],
+    "store": {
+      "offset": "0x469a5",
+      "package_relative": "0x731",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "242543d687eca4ebb54ba1e53f3e36b20da9320012004e42506c6174666f726d4461746100",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 50,
+      "size": 18,
+      "variable": "NBPlatformData"
+    }
+  },
+  {
+    "offset": "0x7792c",
+    "package_relative": "0x316b8",
+    "op": 7,
+    "name": "NUMERIC",
+    "scope": true,
+    "raw": "079400000000660f4900020000110000ffff0000",
+    "parents": [
+      "0x46278",
+      "0x77144",
+      "0x77194"
+    ],
+    "prompt": 0,
+    "help": 0,
+    "question_id": 3942,
+    "store_id": 73,
+    "var_offset": 2,
+    "flags": 0,
+    "numeric_flags": 17,
+    "width": 2,
+    "prompt_text": "<string 0x0>",
+    "help_text": "<string 0x0>",
+    "path": "analysis/work/fv_00490000/899407D7/Setup.efi",
+    "package": "0x46274",
+    "ancestors": [
+      {
+        "offset": "0x46278",
+        "package_relative": "0x4",
+        "op": 14,
+        "name": "FORM_SET",
+        "scope": true,
+        "raw": "0ea74a10597b0dc0584187fff04d6396a9150600070001719903934585044bb45e32eb8326040e",
+        "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "title": 6,
+        "help": 7,
+        "help_text": "Setup",
+        "title_text": "Setup"
+      },
+      {
+        "offset": "0x77144",
+        "package_relative": "0x30ed0",
+        "op": 1,
+        "name": "FORM",
+        "scope": true,
+        "raw": "01861d277e00",
+        "form_id": 10013,
+        "title": 126,
+        "title_text": "ECO"
+      },
+      {
+        "offset": "0x77194",
+        "package_relative": "0x30f20",
+        "op": 30,
+        "name": "DISABLE_IF",
+        "scope": true,
+        "raw": "1e82"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "DISABLE_IF",
+        "offset": "0x77194",
+        "expression": [
+          {
+            "offset": "0x77196",
+            "package_relative": "0x30f22",
+            "op": 70,
+            "name": "TRUE",
+            "scope": false,
+            "raw": "4602"
+          }
+        ]
+      }
+    ],
+    "options": [],
+    "store": {
+      "offset": "0x46cec",
+      "package_relative": "0xa78",
+      "op": 36,
+      "name": "VARSTORE",
+      "scope": false,
+      "raw": "242843d687eca4ebb54ba1e53f3e36b20da949007d005365747570566f6c6174696c654461746100",
+      "parents": [
+        "0x46278"
+      ],
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "store_id": 73,
+      "size": 125,
+      "variable": "SetupVolatileData"
+    }
+  }
+]

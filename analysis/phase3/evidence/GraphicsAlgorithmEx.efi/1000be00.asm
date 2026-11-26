@@ -1,0 +1,5 @@
+1000be00 4889542410 MOV qword ptr [RSP + 0x10],RDX
+1000be05 48894c2408 MOV qword ptr [RSP + 0x8],RCX
+1000be0a 488b442408 MOV RAX,qword ptr [RSP + 0x8]
+1000be0f 480faf442410 IMUL RAX,qword ptr [RSP + 0x10]
+1000be15 c3 RET

@@ -1,0 +1,56 @@
+[
+  {
+    "start": "00005cfc",
+    "end": "00005d1b",
+    "destinations": [
+      {
+        "to": "00005d23",
+        "type": "UNCONDITIONAL_JUMP",
+        "from": "00005d1a"
+      }
+    ]
+  },
+  {
+    "start": "00005d1c",
+    "end": "00005d22",
+    "destinations": [
+      {
+        "to": "00005d23",
+        "type": "FALL_THROUGH",
+        "from": "00005d20"
+      }
+    ]
+  },
+  {
+    "start": "00005d23",
+    "end": "00005d27",
+    "destinations": [
+      {
+        "to": "00005d1c",
+        "type": "CONDITIONAL_JUMP",
+        "from": "00005d26"
+      },
+      {
+        "to": "00005d28",
+        "type": "FALL_THROUGH",
+        "from": "00005d26"
+      }
+    ]
+  },
+  {
+    "start": "00005d28",
+    "end": "00005d76",
+    "destinations": [
+      {
+        "to": "00014110",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "00005d45"
+      },
+      {
+        "to": "00014110",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "00005d5a"
+      }
+    ]
+  }
+]

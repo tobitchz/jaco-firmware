@@ -1,0 +1,21 @@
+fff31adc 55 PUSH EBP
+fff31add 8bec MOV EBP,ESP
+fff31adf 83e4f8 AND ESP,0xfffffff8
+fff31ae2 51 PUSH ECX
+fff31ae3 51 PUSH ECX
+fff31ae4 33c0 XOR EAX,EAX
+fff31ae6 50 PUSH EAX
+fff31ae7 8d4c2408 LEA ECX,[ESP + 0x8]
+fff31aeb 51 PUSH ECX
+fff31aec 50 PUSH EAX
+fff31aed 50 PUSH EAX
+fff31aee 6a01 PUSH 0x1
+fff31af0 e8fd2e0000 CALL 0xfff349f2
+fff31af5 e8f7180000 CALL 0xfff333f1
+fff31afa 68c049f8ff PUSH 0xfff849c0
+fff31aff e8b1000000 CALL 0xfff31bb5
+fff31b04 83c418 ADD ESP,0x18
+fff31b07 33c0 XOR EAX,EAX
+fff31b09 8be5 MOV ESP,EBP
+fff31b0b 5d POP EBP
+fff31b0c c3 RET

@@ -1,0 +1,18 @@
+ffe111b8 55 PUSH EBP
+ffe111b9 8bec MOV EBP,ESP
+ffe111bb 51 PUSH ECX
+ffe111bc 33c0 XOR EAX,EAX
+ffe111be 50 PUSH EAX
+ffe111bf 8d4dfc LEA ECX,[EBP + -0x4]
+ffe111c2 51 PUSH ECX
+ffe111c3 50 PUSH EAX
+ffe111c4 50 PUSH EAX
+ffe111c5 6a01 PUSH 0x1
+ffe111c7 e81b4c0000 CALL 0xffe15de7
+ffe111cc ff750c PUSH dword ptr [EBP + 0xc]
+ffe111cf ff7508 PUSH dword ptr [EBP + 0x8]
+ffe111d2 e801e00000 CALL 0xffe1f1d8
+ffe111d7 83c41c ADD ESP,0x1c
+ffe111da e874090000 CALL 0xffe11b53
+ffe111df c9 LEAVE
+ffe111e0 c3 RET

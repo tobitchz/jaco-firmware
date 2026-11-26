@@ -1,0 +1,6441 @@
+{
+  "program": "Bds.efi",
+  "image_base": "00000000",
+  "language": "x86:LE:64:default",
+  "compiler_spec": "windows",
+  "executable_sha256": "d8f9c3815db61776c60cba600ed68eeb1a836bbac09edc68957ff5a09ec1bce7",
+  "executable_path": "analysis/work/fv_00490000/8F4B8F82/Bds.efi",
+  "selected_functions": [
+    {
+      "query": "2c0",
+      "function": "000002c0",
+      "name": "entry",
+      "refs": [
+        {
+          "from": "000000f0",
+          "type": "DATA"
+        },
+        {
+          "from": "000000f4",
+          "type": "DATA"
+        },
+        {
+          "from": "000001dc",
+          "type": "DATA"
+        },
+        {
+          "from": "Entry Point",
+          "type": "EXTERNAL"
+        }
+      ]
+    },
+    {
+      "query": "30c",
+      "function": "0000030c",
+      "name": "FUN_0000030c",
+      "refs": [
+        {
+          "from": "000002d5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000002c0",
+          "name": "entry"
+        }
+      ]
+    },
+    {
+      "query": "4b0",
+      "function": "000004b0",
+      "name": "FUN_000004b0",
+      "refs": [
+        {
+          "from": "000002f3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000002c0",
+          "name": "entry"
+        }
+      ]
+    },
+    {
+      "query": "514",
+      "function": "00000514",
+      "name": "FUN_00000514",
+      "refs": [
+        {
+          "from": "000002e0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000002c0",
+          "name": "entry"
+        }
+      ]
+    },
+    {
+      "query": "610",
+      "function": "00000610",
+      "name": "FUN_00000610",
+      "refs": [
+        {
+          "from": "0000192d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000018e8",
+          "name": "FUN_000018e8"
+        },
+        {
+          "from": "0000885d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008818",
+          "name": "Bds_ConnectAmiGopPolicyConOut"
+        },
+        {
+          "from": "000018cc",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000178c",
+          "name": "Bds_ConnectVgaConOut"
+        },
+        {
+          "from": "0000bc08",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bb4c",
+          "name": "FUN_0000bb4c"
+        },
+        {
+          "from": "00001ae2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001a10",
+          "name": "Bds_ConnectPs2ConIn"
+        },
+        {
+          "from": "00001b09",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001a10",
+          "name": "Bds_ConnectPs2ConIn"
+        },
+        {
+          "from": "0000bde3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        },
+        {
+          "from": "0000ccdb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "0000d302",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d20c",
+          "name": "FUN_0000d20c"
+        }
+      ]
+    },
+    {
+      "query": "724",
+      "function": "00000724",
+      "name": "FUN_00000724",
+      "refs": [
+        {
+          "from": "0000187f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000178c",
+          "name": "Bds_ConnectVgaConOut"
+        },
+        {
+          "from": "00001891",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000178c",
+          "name": "Bds_ConnectVgaConOut"
+        },
+        {
+          "from": "000018bc",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000178c",
+          "name": "Bds_ConnectVgaConOut"
+        }
+      ]
+    },
+    {
+      "query": "770",
+      "function": "00000770",
+      "name": "FUN_00000770",
+      "refs": [
+        {
+          "from": "00001a2c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001a10",
+          "name": "Bds_ConnectPs2ConIn"
+        },
+        {
+          "from": "00001b7f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001b60",
+          "name": "FUN_00001b60"
+        },
+        {
+          "from": "00011c2f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011b68",
+          "name": "Bds_IdeConnectControllerAfterConnectEverthing"
+        }
+      ]
+    },
+    {
+      "query": "8ac",
+      "function": "000008ac",
+      "name": "FUN_000008ac",
+      "refs": [
+        {
+          "from": "00001fd2",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000209f",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "94c",
+      "function": "0000094c",
+      "name": "Bds_ConnectEverything",
+      "refs": [
+        {
+          "from": "000027ab",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000275c",
+          "name": "FUN_0000275c"
+        },
+        {
+          "from": "00013de0",
+          "type": "DATA"
+        },
+        {
+          "from": "00001093",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000e70",
+          "name": "Bds_RunDrivers"
+        },
+        {
+          "from": "000029f8",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "a88",
+      "function": "00000a88",
+      "name": "Bds_ShadowAllLegacyOptionRoms",
+      "refs": [
+        {
+          "from": "00013e08",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "abc",
+      "function": "00000abc",
+      "name": "FUN_00000abc",
+      "refs": [
+        {
+          "from": "00000e39",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000cb0",
+          "name": "FUN_00000cb0"
+        },
+        {
+          "from": "0000d114",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cf48",
+          "name": "FUN_0000cf48"
+        },
+        {
+          "from": "0000d41b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d3c4",
+          "name": "FUN_0000d3c4"
+        },
+        {
+          "from": "00000c7a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000b5c",
+          "name": "FUN_00000b5c"
+        }
+      ]
+    },
+    {
+      "query": "b5c",
+      "function": "00000b5c",
+      "name": "FUN_00000b5c",
+      "refs": [
+        {
+          "from": "0000258a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002440",
+          "name": "Bds_ReadBootOptionAndBoot"
+        }
+      ]
+    },
+    {
+      "query": "cb0",
+      "function": "00000cb0",
+      "name": "FUN_00000cb0",
+      "refs": [
+        {
+          "from": "00002583",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002440",
+          "name": "Bds_ReadBootOptionAndBoot"
+        }
+      ]
+    },
+    {
+      "query": "e70",
+      "function": "00000e70",
+      "name": "Bds_RunDrivers",
+      "refs": [
+        {
+          "from": "00013de8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "10a8",
+      "function": "000010a8",
+      "name": "Bds_RunSysPrepApps",
+      "refs": [
+        {
+          "from": "00013e00",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1260",
+      "function": "00001260",
+      "name": "FUN_00001260",
+      "refs": [
+        {
+          "from": "00000d1f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000cb0",
+          "name": "FUN_00000cb0"
+        },
+        {
+          "from": "0000da2f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        }
+      ]
+    },
+    {
+      "query": "14a4",
+      "function": "000014a4",
+      "name": "FUN_000014a4",
+      "refs": [
+        {
+          "from": "000015fa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000015a8",
+          "name": "Bds_SignalConnectDriversEvent"
+        },
+        {
+          "from": "0000165f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000015a8",
+          "name": "Bds_SignalConnectDriversEvent"
+        },
+        {
+          "from": "0000229b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002294",
+          "name": "Bds_SignalAllDriversConnectedEvent"
+        }
+      ]
+    },
+    {
+      "query": "14ec",
+      "function": "000014ec",
+      "name": "FUN_000014ec",
+      "refs": [
+        {
+          "from": "000023d5",
+          "type": "DATA",
+          "function": "0000235c",
+          "name": "FUN_0000235c"
+        }
+      ]
+    },
+    {
+      "query": "15a8",
+      "function": "000015a8",
+      "name": "Bds_SignalConnectDriversEvent",
+      "refs": [
+        {
+          "from": "00013d58",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "16ac",
+      "function": "000016ac",
+      "name": "Bds_ConnectRootBridgeHandles",
+      "refs": [
+        {
+          "from": "00013d68",
+          "type": "DATA"
+        },
+        {
+          "from": "00001760",
+          "type": "UNCONDITIONAL_JUMP",
+          "function": "00001760",
+          "name": "Bds_ConnectRootBridgeHandlesBeforeEndOfDxe"
+        }
+      ]
+    },
+    {
+      "query": "1760",
+      "function": "00001760",
+      "name": "Bds_ConnectRootBridgeHandlesBeforeEndOfDxe",
+      "refs": [
+        {
+          "from": "0000242e",
+          "type": "DATA",
+          "function": "0000235c",
+          "name": "FUN_0000235c"
+        },
+        {
+          "from": "00013d48",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1768",
+      "function": "00001768",
+      "name": "Bds_ReportConnectConOutProgressCode",
+      "refs": [
+        {
+          "from": "00013d80",
+          "type": "DATA"
+        },
+        {
+          "from": "0000bc3a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        }
+      ]
+    },
+    {
+      "query": "178c",
+      "function": "0000178c",
+      "name": "Bds_ConnectVgaConOut",
+      "refs": [
+        {
+          "from": "0000ba56",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b9b8",
+          "name": "FUN_0000b9b8"
+        },
+        {
+          "from": "00013d98",
+          "type": "DATA"
+        },
+        {
+          "from": "0000bc59",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        }
+      ]
+    },
+    {
+      "query": "18e8",
+      "function": "000018e8",
+      "name": "FUN_000018e8",
+      "refs": [
+        {
+          "from": "000019d3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000019cc",
+          "name": "Bds_ConnectConOutVariable"
+        },
+        {
+          "from": "00001bef",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001be8",
+          "name": "Bds_ConnectConInVariable"
+        },
+        {
+          "from": "000029ae",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000029ba",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "1948",
+      "function": "00001948",
+      "name": "FUN_00001948",
+      "refs": [
+        {
+          "from": "00001c2b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001c08",
+          "name": "Bds_InitConVars"
+        },
+        {
+          "from": "00001c39",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001c08",
+          "name": "Bds_InitConVars"
+        },
+        {
+          "from": "00008482",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000019e6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000019d8",
+          "name": "Bds_InstallConOutStartedProtocol"
+        },
+        {
+          "from": "00001c02",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001bf4",
+          "name": "Bds_InstallConInStartedProtocol"
+        },
+        {
+          "from": "00008496",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000bc6c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        },
+        {
+          "from": "0000be23",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        }
+      ]
+    },
+    {
+      "query": "19cc",
+      "function": "000019cc",
+      "name": "Bds_ConnectConOutVariable",
+      "refs": [
+        {
+          "from": "00013da0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "19d8",
+      "function": "000019d8",
+      "name": "Bds_InstallConOutStartedProtocol",
+      "refs": [
+        {
+          "from": "00013da8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "19ec",
+      "function": "000019ec",
+      "name": "Bds_ReportConnectConInProgressCode",
+      "refs": [
+        {
+          "from": "00013db0",
+          "type": "DATA"
+        },
+        {
+          "from": "0000bc71",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        }
+      ]
+    },
+    {
+      "query": "1a10",
+      "function": "00001a10",
+      "name": "Bds_ConnectPs2ConIn",
+      "refs": [
+        {
+          "from": "00013db8",
+          "type": "DATA"
+        },
+        {
+          "from": "0000bd68",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        }
+      ]
+    },
+    {
+      "query": "1b60",
+      "function": "00001b60",
+      "name": "FUN_00001b60",
+      "refs": [
+        {
+          "from": "0000bd63",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        },
+        {
+          "from": "00001bda",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001bd8",
+          "name": "Bds_StartUsbControllers"
+        },
+        {
+          "from": "00001be2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001be0",
+          "name": "Bds_ConnectUsbConIn"
+        }
+      ]
+    },
+    {
+      "query": "1bd8",
+      "function": "00001bd8",
+      "name": "Bds_StartUsbControllers",
+      "refs": [
+        {
+          "from": "00013d50",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1be0",
+      "function": "00001be0",
+      "name": "Bds_ConnectUsbConIn",
+      "refs": [
+        {
+          "from": "00013dc0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1be8",
+      "function": "00001be8",
+      "name": "Bds_ConnectConInVariable",
+      "refs": [
+        {
+          "from": "00013dc8",
+          "type": "DATA"
+        },
+        {
+          "from": "00012eb8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1bf4",
+      "function": "00001bf4",
+      "name": "Bds_InstallConInStartedProtocol",
+      "refs": [
+        {
+          "from": "00013dd0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1c08",
+      "function": "00001c08",
+      "name": "Bds_InitConVars",
+      "refs": [
+        {
+          "from": "00013df0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1d80",
+      "function": "00001d80",
+      "name": "FUN_00001d80",
+      "refs": [
+        {
+          "from": "0000204e",
+          "type": "COMPUTED_CALL"
+        },
+        {
+          "from": "000141d8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "2170",
+      "function": "00002170",
+      "name": "Bds_RegisterMemoryTypeInformationUpdateCallback",
+      "refs": [
+        {
+          "from": "00013d70",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "2260",
+      "function": "00002260",
+      "name": "Bds_CallTheDispatcher",
+      "refs": [
+        {
+          "from": "00013f48",
+          "type": "DATA"
+        },
+        {
+          "from": "0000c438",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c434",
+          "name": "FUN_0000c434"
+        }
+      ]
+    },
+    {
+      "query": "2294",
+      "function": "00002294",
+      "name": "Bds_SignalAllDriversConnectedEvent",
+      "refs": [
+        {
+          "from": "00013e18",
+          "type": "DATA"
+        },
+        {
+          "from": "00012ee8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "22a0",
+      "function": "000022a0",
+      "name": "Bds_HandoffToTse",
+      "refs": [
+        {
+          "from": "00013f68",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "235c",
+      "function": "0000235c",
+      "name": "FUN_0000235c",
+      "refs": [
+        {
+          "from": "00014240",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "2440",
+      "function": "00002440",
+      "name": "Bds_ReadBootOptionAndBoot",
+      "refs": [
+        {
+          "from": "00013f70",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "25d0",
+      "function": "000025d0",
+      "name": "Bds_RecoverTheMemoryAbove4Gb",
+      "refs": [
+        {
+          "from": "00013f60",
+          "type": "DATA"
+        },
+        {
+          "from": "0000c448",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c444",
+          "name": "FUN_0000c444"
+        }
+      ]
+    },
+    {
+      "query": "26ac",
+      "function": "000026ac",
+      "name": "Bds_PerformCapsuleVariableCleanup",
+      "refs": [
+        {
+          "from": "00013f50",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "2728",
+      "function": "00002728",
+      "name": "Bds_UpdateEsrtFmpEntries",
+      "refs": [
+        {
+          "from": "00013f58",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "275c",
+      "function": "0000275c",
+      "name": "FUN_0000275c",
+      "refs": [
+        {
+          "from": "00014270",
+          "type": "DATA"
+        },
+        {
+          "from": "00002917",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000284c",
+          "name": "FUN_0000284c"
+        }
+      ]
+    },
+    {
+      "query": "284c",
+      "function": "0000284c",
+      "name": "FUN_0000284c",
+      "refs": [
+        {
+          "from": "000029da",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "2a14",
+      "function": "00002a14",
+      "name": "FUN_00002a14",
+      "refs": [
+        {
+          "from": "00002ad2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002a9c",
+          "name": "FUN_00002a9c"
+        },
+        {
+          "from": "00002bdf",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002ba4",
+          "name": "FUN_00002ba4"
+        }
+      ]
+    },
+    {
+      "query": "2a9c",
+      "function": "00002a9c",
+      "name": "FUN_00002a9c",
+      "refs": [
+        {
+          "from": "00002a39",
+          "type": "PARAM",
+          "function": "00002a14",
+          "name": "FUN_00002a14"
+        },
+        {
+          "from": "00002a62",
+          "type": "PARAM",
+          "function": "00002a14",
+          "name": "FUN_00002a14"
+        },
+        {
+          "from": "00002a75",
+          "type": "PARAM",
+          "function": "00002a14",
+          "name": "FUN_00002a14"
+        },
+        {
+          "from": "00014298",
+          "type": "DATA"
+        },
+        {
+          "from": "00002d8c",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "2ba4",
+      "function": "00002ba4",
+      "name": "FUN_00002ba4",
+      "refs": [
+        {
+          "from": "000142a0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "2ca4",
+      "function": "00002ca4",
+      "name": "FUN_00002ca4",
+      "refs": [
+        {
+          "from": "000142a8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "2e40",
+      "function": "00002e40",
+      "name": "FUN_00002e40",
+      "refs": [
+        {
+          "from": "00010c32",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010ba0",
+          "name": "Bds_FBO_SetBootOptionTags"
+        },
+        {
+          "from": "00002f30",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002e94",
+          "name": "FUN_00002e94"
+        }
+      ]
+    },
+    {
+      "query": "2e94",
+      "function": "00002e94",
+      "name": "FUN_00002e94",
+      "refs": [
+        {
+          "from": "00010bbe",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010ba0",
+          "name": "Bds_FBO_SetBootOptionTags"
+        }
+      ]
+    },
+    {
+      "query": "2fb4",
+      "function": "00002fb4",
+      "name": "Bds_SetBootOptionPriorities",
+      "refs": [
+        {
+          "from": "00013ee0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "3094",
+      "function": "00003094",
+      "name": "FUN_00003094",
+      "refs": [
+        {
+          "from": "00003132",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000030fc",
+          "name": "Bds_PreProcessBootOptions"
+        },
+        {
+          "from": "0000319d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003144",
+          "name": "Bds_PostProcessBootOptions"
+        }
+      ]
+    },
+    {
+      "query": "30fc",
+      "function": "000030fc",
+      "name": "Bds_PreProcessBootOptions",
+      "refs": [
+        {
+          "from": "00013ed0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "3144",
+      "function": "00003144",
+      "name": "Bds_PostProcessBootOptions",
+      "refs": [
+        {
+          "from": "00013ef0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "327c",
+      "function": "0000327c",
+      "name": "FUN_0000327c",
+      "refs": [
+        {
+          "from": "000052e5",
+          "type": "COMPUTED_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "00013d28",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "32ec",
+      "function": "000032ec",
+      "name": "FUN_000032ec",
+      "refs": [
+        {
+          "from": "000053a9",
+          "type": "COMPUTED_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "00013d30",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "33cc",
+      "function": "000033cc",
+      "name": "Bds_FastBootHook",
+      "refs": [
+        {
+          "from": "00013d78",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "34fc",
+      "function": "000034fc",
+      "name": "FUN_000034fc",
+      "refs": [
+        {
+          "from": "0000ec6e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ec04",
+          "name": "Bds_FBO_SetDefaultUEFIDevOrder"
+        },
+        {
+          "from": "00003026",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002fb4",
+          "name": "Bds_SetBootOptionPriorities"
+        },
+        {
+          "from": "00003166",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003144",
+          "name": "Bds_PostProcessBootOptions"
+        },
+        {
+          "from": "00003ecb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003ea4",
+          "name": "Bds_MaskOrphanDevices"
+        },
+        {
+          "from": "00005d9f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "0000ea65",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e9e8",
+          "name": "FUN_0000e9e8"
+        },
+        {
+          "from": "000104ee",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        },
+        {
+          "from": "00010704",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        }
+      ]
+    },
+    {
+      "query": "3718",
+      "function": "00003718",
+      "name": "FUN_00003718",
+      "refs": [
+        {
+          "from": "00003203",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003144",
+          "name": "Bds_PostProcessBootOptions"
+        },
+        {
+          "from": "000038e2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        },
+        {
+          "from": "00005c8d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005c68",
+          "name": "Bds_CreateBootOptionsForNewBootDevices"
+        },
+        {
+          "from": "00008ff8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        }
+      ]
+    },
+    {
+      "query": "377c",
+      "function": "0000377c",
+      "name": "FUN_0000377c",
+      "refs": [
+        {
+          "from": "00005f16",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "00005f91",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "000030f7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003094",
+          "name": "FUN_00003094"
+        }
+      ]
+    },
+    {
+      "query": "3808",
+      "function": "00003808",
+      "name": "FUN_00003808",
+      "refs": [
+        {
+          "from": "000040c3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003fc8",
+          "name": "Bds_CollectBootDevices"
+        },
+        {
+          "from": "00003f9b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003f68",
+          "name": "FUN_00003f68"
+        },
+        {
+          "from": "000103dd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000102e8",
+          "name": "Bds_FboAdjustEthernetDefaultPriority"
+        },
+        {
+          "from": "000104a8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000102e8",
+          "name": "Bds_FboAdjustEthernetDefaultPriority"
+        }
+      ]
+    },
+    {
+      "query": "3884",
+      "function": "00003884",
+      "name": "FUN_00003884",
+      "refs": [
+        {
+          "from": "0000413e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000040e0",
+          "name": "Bds_FilterBootDeviceList"
+        },
+        {
+          "from": "00004af9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004a90",
+          "name": "Bds_DeleteUnmatchedUefiHddBootDevices"
+        },
+        {
+          "from": "00004a6a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004884",
+          "name": "Bds_MatchBootOptionsToDevices"
+        },
+        {
+          "from": "00005cb7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005c68",
+          "name": "Bds_CreateBootOptionsForNewBootDevices"
+        },
+        {
+          "from": "00010391",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000102e8",
+          "name": "Bds_FboAdjustEthernetDefaultPriority"
+        },
+        {
+          "from": "0001045f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000102e8",
+          "name": "Bds_FboAdjustEthernetDefaultPriority"
+        }
+      ]
+    },
+    {
+      "query": "38c8",
+      "function": "000038c8",
+      "name": "FUN_000038c8",
+      "refs": [
+        {
+          "from": "00003c8b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        },
+        {
+          "from": "000039ed",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        }
+      ]
+    },
+    {
+      "query": "3a48",
+      "function": "00003a48",
+      "name": "Bds_ReadBootOptions",
+      "refs": [
+        {
+          "from": "00013e40",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "3ca0",
+      "function": "00003ca0",
+      "name": "FUN_00003ca0",
+      "refs": [
+        {
+          "from": "00003f0e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003ea4",
+          "name": "Bds_MaskOrphanDevices"
+        },
+        {
+          "from": "00003f27",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003ea4",
+          "name": "Bds_MaskOrphanDevices"
+        },
+        {
+          "from": "00003f4c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003ea4",
+          "name": "Bds_MaskOrphanDevices"
+        }
+      ]
+    },
+    {
+      "query": "3d0c",
+      "function": "00003d0c",
+      "name": "Bds_UnmaskOrphanDevices",
+      "refs": [
+        {
+          "from": "00013e60",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "3db0",
+      "function": "00003db0",
+      "name": "FUN_00003db0",
+      "refs": [
+        {
+          "from": "0000aca4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000abf4",
+          "name": "Bds_SetDefaultTseBootOrder"
+        },
+        {
+          "from": "0000ea74",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e9e8",
+          "name": "FUN_0000e9e8"
+        },
+        {
+          "from": "000104fd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        },
+        {
+          "from": "00010713",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        }
+      ]
+    },
+    {
+      "query": "3ea4",
+      "function": "00003ea4",
+      "name": "Bds_MaskOrphanDevices",
+      "refs": [
+        {
+          "from": "00013ef8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "3f68",
+      "function": "00003f68",
+      "name": "FUN_00003f68",
+      "refs": [
+        {
+          "from": "00004009",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003fc8",
+          "name": "Bds_CollectBootDevices"
+        },
+        {
+          "from": "00004047",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003fc8",
+          "name": "Bds_CollectBootDevices"
+        }
+      ]
+    },
+    {
+      "query": "3fc8",
+      "function": "00003fc8",
+      "name": "Bds_CollectBootDevices",
+      "refs": [
+        {
+          "from": "00013e70",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "40e0",
+      "function": "000040e0",
+      "name": "Bds_FilterBootDeviceList",
+      "refs": [
+        {
+          "from": "00013e78",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "4160",
+      "function": "00004160",
+      "name": "FUN_00004160",
+      "refs": [
+        {
+          "from": "00004972",
+          "type": "COMPUTED_CALL",
+          "function": "00004884",
+          "name": "Bds_MatchBootOptionsToDevices"
+        },
+        {
+          "from": "00013c60",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "41dc",
+      "function": "000041dc",
+      "name": "FUN_000041dc",
+      "refs": [
+        {
+          "from": "00004972",
+          "type": "COMPUTED_CALL",
+          "function": "00004884",
+          "name": "Bds_MatchBootOptionsToDevices"
+        },
+        {
+          "from": "00013c68",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "42ac",
+      "function": "000042ac",
+      "name": "FUN_000042ac",
+      "refs": [
+        {
+          "from": "0000564b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000055f4",
+          "name": "FUN_000055f4"
+        },
+        {
+          "from": "000043b0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004320",
+          "name": "FUN_00004320"
+        },
+        {
+          "from": "000043d1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004320",
+          "name": "FUN_00004320"
+        }
+      ]
+    },
+    {
+      "query": "42e8",
+      "function": "000042e8",
+      "name": "FUN_000042e8",
+      "refs": [
+        {
+          "from": "0000455e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004540",
+          "name": "FUN_00004540"
+        },
+        {
+          "from": "000045ac",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004540",
+          "name": "FUN_00004540"
+        },
+        {
+          "from": "000043ea",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004320",
+          "name": "FUN_00004320"
+        },
+        {
+          "from": "000043f7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004320",
+          "name": "FUN_00004320"
+        }
+      ]
+    },
+    {
+      "query": "4320",
+      "function": "00004320",
+      "name": "FUN_00004320",
+      "refs": [
+        {
+          "from": "00013c98",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "445c",
+      "function": "0000445c",
+      "name": "FUN_0000445c",
+      "refs": [
+        {
+          "from": "000044fe",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000044b8",
+          "name": "FUN_000044b8"
+        },
+        {
+          "from": "00010e2b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010d74",
+          "name": "FUN_00010d74"
+        }
+      ]
+    },
+    {
+      "query": "44b8",
+      "function": "000044b8",
+      "name": "FUN_000044b8",
+      "refs": [
+        {
+          "from": "00013c70",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "4540",
+      "function": "00004540",
+      "name": "FUN_00004540",
+      "refs": [
+        {
+          "from": "00013c78",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "46ac",
+      "function": "000046ac",
+      "name": "FUN_000046ac",
+      "refs": [
+        {
+          "from": "00013c80",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "46e8",
+      "function": "000046e8",
+      "name": "FUN_000046e8",
+      "refs": [
+        {
+          "from": "00005b0e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005a70",
+          "name": "FUN_00005a70"
+        },
+        {
+          "from": "0000482a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000047a8",
+          "name": "FUN_000047a8"
+        }
+      ]
+    },
+    {
+      "query": "47a8",
+      "function": "000047a8",
+      "name": "FUN_000047a8",
+      "refs": [
+        {
+          "from": "00013c88",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "4850",
+      "function": "00004850",
+      "name": "FUN_00004850",
+      "refs": [
+        {
+          "from": "000049f0",
+          "type": "COMPUTED_CALL",
+          "function": "00004884",
+          "name": "Bds_MatchBootOptionsToDevices"
+        },
+        {
+          "from": "00013ca8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "4884",
+      "function": "00004884",
+      "name": "Bds_MatchBootOptionsToDevices",
+      "refs": [
+        {
+          "from": "00013e88",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "4a90",
+      "function": "00004a90",
+      "name": "Bds_DeleteUnmatchedUefiHddBootDevices",
+      "refs": [
+        {
+          "from": "00013e90",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "4b10",
+      "function": "00004b10",
+      "name": "FUN_00004b10",
+      "refs": [
+        {
+          "from": "0000542c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005404",
+          "name": "FUN_00005404"
+        },
+        {
+          "from": "00005539",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005500",
+          "name": "FUN_00005500"
+        },
+        {
+          "from": "00010f0f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010e3c",
+          "name": "FUN_00010e3c"
+        },
+        {
+          "from": "00010fc5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010e3c",
+          "name": "FUN_00010e3c"
+        },
+        {
+          "from": "00010d2a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010cb4",
+          "name": "FUN_00010cb4"
+        },
+        {
+          "from": "00004e9f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "00008e4b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        }
+      ]
+    },
+    {
+      "query": "4c8c",
+      "function": "00004c8c",
+      "name": "FUN_00004c8c",
+      "refs": [
+        {
+          "from": "00004eec",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        }
+      ]
+    },
+    {
+      "query": "4e34",
+      "function": "00004e34",
+      "name": "FUN_00004e34",
+      "refs": [
+        {
+          "from": "00005321",
+          "type": "COMPUTED_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "00013cd8",
+          "type": "DATA"
+        },
+        {
+          "from": "00013ac8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "5034",
+      "function": "00005034",
+      "name": "FUN_00005034",
+      "refs": [
+        {
+          "from": "00013ad0",
+          "type": "DATA"
+        },
+        {
+          "from": "00013ce0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "50a8",
+      "function": "000050a8",
+      "name": "FUN_000050a8",
+      "refs": [
+        {
+          "from": "0000528a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005248",
+          "name": "FUN_00005248"
+        },
+        {
+          "from": "000052b1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000052a0",
+          "name": "FUN_000052a0"
+        }
+      ]
+    },
+    {
+      "query": "5248",
+      "function": "00005248",
+      "name": "FUN_00005248",
+      "refs": [
+        {
+          "from": "00013ce8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "52a0",
+      "function": "000052a0",
+      "name": "FUN_000052a0",
+      "refs": [
+        {
+          "from": "00013cf0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "52bc",
+      "function": "000052bc",
+      "name": "FUN_000052bc",
+      "refs": [
+        {
+          "from": "00003257",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003144",
+          "name": "Bds_PostProcessBootOptions"
+        },
+        {
+          "from": "00005cc3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005c68",
+          "name": "Bds_CreateBootOptionsForNewBootDevices"
+        },
+        {
+          "from": "00009fc6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009ecc",
+          "name": "Bds_EfiOsName_NormalizeBootOptions"
+        }
+      ]
+    },
+    {
+      "query": "5404",
+      "function": "00005404",
+      "name": "FUN_00005404",
+      "refs": [
+        {
+          "from": "000057f4",
+          "type": "COMPUTED_CALL",
+          "function": "000057b4",
+          "name": "FUN_000057b4"
+        },
+        {
+          "from": "00013ab0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "5500",
+      "function": "00005500",
+      "name": "FUN_00005500",
+      "refs": [
+        {
+          "from": "000057f4",
+          "type": "COMPUTED_CALL",
+          "function": "000057b4",
+          "name": "FUN_000057b4"
+        },
+        {
+          "from": "00013ab8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "55f4",
+      "function": "000055f4",
+      "name": "FUN_000055f4",
+      "refs": [
+        {
+          "from": "00013ac0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "57b4",
+      "function": "000057b4",
+      "name": "FUN_000057b4",
+      "refs": [
+        {
+          "from": "000058a4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005828",
+          "name": "FUN_00005828"
+        },
+        {
+          "from": "00005b58",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005b38",
+          "name": "FUN_00005b38"
+        }
+      ]
+    },
+    {
+      "query": "5828",
+      "function": "00005828",
+      "name": "FUN_00005828",
+      "refs": [
+        {
+          "from": "00013c90",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "58fc",
+      "function": "000058fc",
+      "name": "FUN_000058fc",
+      "refs": [
+        {
+          "from": "00005b24",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005a70",
+          "name": "FUN_00005a70"
+        },
+        {
+          "from": "00005bf1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005b38",
+          "name": "FUN_00005b38"
+        }
+      ]
+    },
+    {
+      "query": "59a8",
+      "function": "000059a8",
+      "name": "FUN_000059a8",
+      "refs": [
+        {
+          "from": "00013d08",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "5a20",
+      "function": "00005a20",
+      "name": "FUN_00005a20",
+      "refs": [
+        {
+          "from": "00005c3e",
+          "type": "COMPUTED_CALL",
+          "function": "00005c1c",
+          "name": "FUN_00005c1c"
+        },
+        {
+          "from": "00013d00",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "5a70",
+      "function": "00005a70",
+      "name": "FUN_00005a70",
+      "refs": [
+        {
+          "from": "00013d10",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "5b38",
+      "function": "00005b38",
+      "name": "FUN_00005b38",
+      "refs": [
+        {
+          "from": "00013d18",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "5c1c",
+      "function": "00005c1c",
+      "name": "FUN_00005c1c",
+      "refs": [
+        {
+          "from": "00005ccb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005c68",
+          "name": "Bds_CreateBootOptionsForNewBootDevices"
+        },
+        {
+          "from": "00009f92",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009ecc",
+          "name": "Bds_EfiOsName_NormalizeBootOptions"
+        }
+      ]
+    },
+    {
+      "query": "5c68",
+      "function": "00005c68",
+      "name": "Bds_CreateBootOptionsForNewBootDevices",
+      "refs": [
+        {
+          "from": "00013eb0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "5cf4",
+      "function": "00005cf4",
+      "name": "FUN_00005cf4",
+      "refs": [
+        {
+          "from": "00005e7f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "00005edb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        }
+      ]
+    },
+    {
+      "query": "5d70",
+      "function": "00005d70",
+      "name": "Bds_SaveBootOptions",
+      "refs": [
+        {
+          "from": "00013f38",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "6008",
+      "function": "00006008",
+      "name": "Bds_UpdateBootOptionVariables",
+      "refs": [
+        {
+          "from": "00013e28",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "6054",
+      "function": "00006054",
+      "name": "FUN_00006054",
+      "refs": [
+        {
+          "from": "000020ad",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "6090",
+      "function": "00006090",
+      "name": "FUN_00006090",
+      "refs": [
+        {
+          "from": "00001f1a",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00001f3a",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "612c",
+      "function": "0000612c",
+      "name": "FUN_0000612c",
+      "refs": [
+        {
+          "from": "00006a0f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000069ec",
+          "name": "FUN_000069ec"
+        },
+        {
+          "from": "00002184",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002170",
+          "name": "Bds_RegisterMemoryTypeInformationUpdateCallback"
+        },
+        {
+          "from": "0000de30",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000de04",
+          "name": "FUN_0000de04"
+        },
+        {
+          "from": "00001ef0",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00001fe1",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "618c",
+      "function": "0000618c",
+      "name": "FUN_0000618c",
+      "refs": [
+        {
+          "from": "00006256",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006210",
+          "name": "FUN_00006210"
+        }
+      ]
+    },
+    {
+      "query": "6210",
+      "function": "00006210",
+      "name": "FUN_00006210",
+      "refs": [
+        {
+          "from": "00001781",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001768",
+          "name": "Bds_ReportConnectConOutProgressCode"
+        },
+        {
+          "from": "000015c1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000015a8",
+          "name": "Bds_SignalConnectDriversEvent"
+        },
+        {
+          "from": "00001a05",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000019ec",
+          "name": "Bds_ReportConnectConInProgressCode"
+        }
+      ]
+    },
+    {
+      "query": "6284",
+      "function": "00006284",
+      "name": "FUN_00006284",
+      "refs": [
+        {
+          "from": "000064ee",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000064c0",
+          "name": "FUN_000064c0"
+        },
+        {
+          "from": "00006592",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000064c0",
+          "name": "FUN_000064c0"
+        }
+      ]
+    },
+    {
+      "query": "64c0",
+      "function": "000064c0",
+      "name": "FUN_000064c0",
+      "refs": [
+        {
+          "from": "00004fc5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "00008e5e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        }
+      ]
+    },
+    {
+      "query": "65d0",
+      "function": "000065d0",
+      "name": "FUN_000065d0",
+      "refs": [
+        {
+          "from": "00006748",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000066e8",
+          "name": "FUN_000066e8"
+        },
+        {
+          "from": "00006875",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006858",
+          "name": "FUN_00006858"
+        },
+        {
+          "from": "00006943",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000068d4",
+          "name": "FUN_000068d4"
+        },
+        {
+          "from": "00002c32",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002ba4",
+          "name": "FUN_00002ba4"
+        },
+        {
+          "from": "0000372a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003718",
+          "name": "FUN_00003718"
+        },
+        {
+          "from": "0000382e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003808",
+          "name": "FUN_00003808"
+        },
+        {
+          "from": "00004baa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004b10",
+          "name": "FUN_00004b10"
+        },
+        {
+          "from": "0000680e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000067c0",
+          "name": "FUN_000067c0"
+        },
+        {
+          "from": "00006609",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000065fc",
+          "name": "FUN_000065fc"
+        },
+        {
+          "from": "0000db60",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "000053c9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "00007c43",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007b44",
+          "name": "FUN_00007b44"
+        },
+        {
+          "from": "00007ced",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007c74",
+          "name": "FUN_00007c74"
+        },
+        {
+          "from": "00003919",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        },
+        {
+          "from": "0000393e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        },
+        {
+          "from": "00003a21",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        },
+        {
+          "from": "00003cb5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003ca0",
+          "name": "FUN_00003ca0"
+        },
+        {
+          "from": "00004925",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004884",
+          "name": "Bds_MatchBootOptionsToDevices"
+        },
+        {
+          "from": "00005db8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "00005e71",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "0000ad2c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000abf4",
+          "name": "Bds_SetDefaultTseBootOrder"
+        },
+        {
+          "from": "00003dea",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003db0",
+          "name": "FUN_00003db0"
+        },
+        {
+          "from": "00010609",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        },
+        {
+          "from": "0000594c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000058fc",
+          "name": "FUN_000058fc"
+        },
+        {
+          "from": "00005b72",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005b38",
+          "name": "FUN_00005b38"
+        }
+      ]
+    },
+    {
+      "query": "65fc",
+      "function": "000065fc",
+      "name": "FUN_000065fc",
+      "refs": [
+        {
+          "from": "0000a3ae",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000ec47",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ec04",
+          "name": "Bds_FBO_SetDefaultUEFIDevOrder"
+        },
+        {
+          "from": "000099e7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "00009486",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009420",
+          "name": "FUN_00009420"
+        },
+        {
+          "from": "0000e4e5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4ac",
+          "name": "FUN_0000e4ac"
+        },
+        {
+          "from": "0000e54e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4ac",
+          "name": "FUN_0000e4ac"
+        },
+        {
+          "from": "0000e833",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4ac",
+          "name": "FUN_0000e4ac"
+        },
+        {
+          "from": "0000ea89",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e9e8",
+          "name": "FUN_0000e9e8"
+        },
+        {
+          "from": "00010311",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000102e8",
+          "name": "Bds_FboAdjustEthernetDefaultPriority"
+        },
+        {
+          "from": "000109ba",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001096c",
+          "name": "FUN_0001096c"
+        },
+        {
+          "from": "00011218",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000111c8",
+          "name": "FUN_000111c8"
+        },
+        {
+          "from": "0001132b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000111c8",
+          "name": "FUN_000111c8"
+        },
+        {
+          "from": "0001150d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "0001179b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "00008e97",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008f14",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008f65",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008f80",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "0000909a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "0000a7aa",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000a7b7",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "663c",
+      "function": "0000663c",
+      "name": "FUN_0000663c",
+      "refs": [
+        {
+          "from": "0000191e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000018e8",
+          "name": "FUN_000018e8"
+        },
+        {
+          "from": "00002ac1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002a9c",
+          "name": "FUN_00002a9c"
+        },
+        {
+          "from": "00002bce",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002ba4",
+          "name": "FUN_00002ba4"
+        },
+        {
+          "from": "00003bd2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        }
+      ]
+    },
+    {
+      "query": "66a4",
+      "function": "000066a4",
+      "name": "FUN_000066a4",
+      "refs": [
+        {
+          "from": "00006727",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000066e8",
+          "name": "FUN_000066e8"
+        },
+        {
+          "from": "0000686a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006858",
+          "name": "FUN_00006858"
+        },
+        {
+          "from": "00002a5d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002a14",
+          "name": "FUN_00002a14"
+        },
+        {
+          "from": "00002a68",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002a14",
+          "name": "FUN_00002a14"
+        },
+        {
+          "from": "00005a59",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005a20",
+          "name": "FUN_00005a20"
+        },
+        {
+          "from": "000067f7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000067c0",
+          "name": "FUN_000067c0"
+        },
+        {
+          "from": "00006802",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000067c0",
+          "name": "FUN_000067c0"
+        },
+        {
+          "from": "00008bce",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008b48",
+          "name": "FUN_00008b48"
+        },
+        {
+          "from": "0000a3e8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000c0ea",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c0d8",
+          "name": "FUN_0000c0d8"
+        },
+        {
+          "from": "0000c0fc",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c0d8",
+          "name": "FUN_0000c0d8"
+        },
+        {
+          "from": "0000d3d9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d3c4",
+          "name": "FUN_0000d3c4"
+        },
+        {
+          "from": "0000d7a9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d5a8",
+          "name": "FUN_0000d5a8"
+        },
+        {
+          "from": "0000db48",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000db54",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000da66",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000324b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003144",
+          "name": "Bds_PostProcessBootOptions"
+        },
+        {
+          "from": "00003bba",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        },
+        {
+          "from": "00003d57",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003d0c",
+          "name": "Bds_UnmaskOrphanDevices"
+        },
+        {
+          "from": "000049aa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004884",
+          "name": "Bds_MatchBootOptionsToDevices"
+        },
+        {
+          "from": "00008f78",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008f94",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "0000a87a",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00005a05",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000059a8",
+          "name": "FUN_000059a8"
+        },
+        {
+          "from": "00005934",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000058fc",
+          "name": "FUN_000058fc"
+        },
+        {
+          "from": "0000c29a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        },
+        {
+          "from": "0000c2a5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        },
+        {
+          "from": "0000c2c3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        }
+      ]
+    },
+    {
+      "query": "66e8",
+      "function": "000066e8",
+      "name": "FUN_000066e8",
+      "refs": [
+        {
+          "from": "00000d9c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000cb0",
+          "name": "FUN_00000cb0"
+        },
+        {
+          "from": "000009d7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000094c",
+          "name": "Bds_ConnectEverything"
+        },
+        {
+          "from": "0000dbaa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "00001ad7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001a10",
+          "name": "Bds_ConnectPs2ConIn"
+        },
+        {
+          "from": "00001afe",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001a10",
+          "name": "Bds_ConnectPs2ConIn"
+        }
+      ]
+    },
+    {
+      "query": "67c0",
+      "function": "000067c0",
+      "name": "FUN_000067c0",
+      "refs": [
+        {
+          "from": "0000074a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000724",
+          "name": "FUN_00000724"
+        }
+      ]
+    },
+    {
+      "query": "6858",
+      "function": "00006858",
+      "name": "FUN_00006858",
+      "refs": [
+        {
+          "from": "00006718",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000066e8",
+          "name": "FUN_000066e8"
+        },
+        {
+          "from": "00002c4e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002ba4",
+          "name": "FUN_00002ba4"
+        },
+        {
+          "from": "00005a4d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005a20",
+          "name": "FUN_00005a20"
+        },
+        {
+          "from": "000067f0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000067c0",
+          "name": "FUN_000067c0"
+        },
+        {
+          "from": "00000743",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000724",
+          "name": "FUN_00000724"
+        },
+        {
+          "from": "0000da58",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000323f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003144",
+          "name": "Bds_PostProcessBootOptions"
+        },
+        {
+          "from": "00004d43",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004c8c",
+          "name": "FUN_00004c8c"
+        },
+        {
+          "from": "00006535",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000064c0",
+          "name": "FUN_000064c0"
+        },
+        {
+          "from": "000059f4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000059a8",
+          "name": "FUN_000059a8"
+        }
+      ]
+    },
+    {
+      "query": "68a0",
+      "function": "000068a0",
+      "name": "FUN_000068a0",
+      "refs": [
+        {
+          "from": "00001311",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001260",
+          "name": "FUN_00001260"
+        },
+        {
+          "from": "00004b99",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004b10",
+          "name": "FUN_00004b10"
+        },
+        {
+          "from": "0000a22b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a3ff",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a4f2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "00004260",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000041dc",
+          "name": "FUN_000041dc"
+        },
+        {
+          "from": "00006553",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000064c0",
+          "name": "FUN_000064c0"
+        }
+      ]
+    },
+    {
+      "query": "68d4",
+      "function": "000068d4",
+      "name": "FUN_000068d4",
+      "refs": [
+        {
+          "from": "0000190f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000018e8",
+          "name": "FUN_000018e8"
+        },
+        {
+          "from": "000071aa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000715c",
+          "name": "FUN_0000715c"
+        },
+        {
+          "from": "00008846",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008818",
+          "name": "Bds_ConnectAmiGopPolicyConOut"
+        },
+        {
+          "from": "0000f953",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f914",
+          "name": "Bds_CreateOldBootOrder"
+        },
+        {
+          "from": "000108b6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010840",
+          "name": "Bds_DefaultFixedBootOrder_Init"
+        },
+        {
+          "from": "0000c9ae",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000ca0b",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0001000d",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00010128",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00010161",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00000eb2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000e70",
+          "name": "Bds_RunDrivers"
+        },
+        {
+          "from": "00000f19",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000e70",
+          "name": "Bds_RunDrivers"
+        },
+        {
+          "from": "00001c6b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001c08",
+          "name": "Bds_InitConVars"
+        },
+        {
+          "from": "00001cc5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001c08",
+          "name": "Bds_InitConVars"
+        },
+        {
+          "from": "00001cf8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001c08",
+          "name": "Bds_InitConVars"
+        },
+        {
+          "from": "00002478",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002440",
+          "name": "Bds_ReadBootOptionAndBoot"
+        },
+        {
+          "from": "000024e1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002440",
+          "name": "Bds_ReadBootOptionAndBoot"
+        },
+        {
+          "from": "00002529",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002440",
+          "name": "Bds_ReadBootOptionAndBoot"
+        },
+        {
+          "from": "00003a96",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        },
+        {
+          "from": "00003afc",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        },
+        {
+          "from": "00003b4c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        },
+        {
+          "from": "000098f9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "0000945e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009420",
+          "name": "FUN_00009420"
+        },
+        {
+          "from": "000094ee",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009420",
+          "name": "FUN_00009420"
+        },
+        {
+          "from": "0000a9e5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a9a0",
+          "name": "FUN_0000a9a0"
+        },
+        {
+          "from": "0000f543",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "0000e521",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4ac",
+          "name": "FUN_0000e4ac"
+        },
+        {
+          "from": "0000ef03",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000eec8",
+          "name": "FUN_0000eec8"
+        },
+        {
+          "from": "0000f031",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000fa4e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fae4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fb7d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fc7e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fd9b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fe4f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "000111fd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000111c8",
+          "name": "FUN_000111c8"
+        },
+        {
+          "from": "00011318",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000111c8",
+          "name": "FUN_000111c8"
+        },
+        {
+          "from": "00011aea",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011a24",
+          "name": "Bds_FboSceCheck"
+        },
+        {
+          "from": "00011b32",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011a24",
+          "name": "Bds_FboSceCheck"
+        },
+        {
+          "from": "000114f4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "00011788",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "0000c181",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        },
+        {
+          "from": "0000c1e1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        },
+        {
+          "from": "0000cedd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "000010e4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000010a8",
+          "name": "Bds_RunSysPrepApps"
+        },
+        {
+          "from": "00001146",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000010a8",
+          "name": "Bds_RunSysPrepApps"
+        }
+      ]
+    },
+    {
+      "query": "6994",
+      "function": "00006994",
+      "name": "FUN_00006994",
+      "refs": [
+        {
+          "from": "00000494",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000030c",
+          "name": "FUN_0000030c"
+        },
+        {
+          "from": "0000b2f0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b270",
+          "name": "FUN_0000b270"
+        },
+        {
+          "from": "0000b37f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b270",
+          "name": "FUN_0000b270"
+        },
+        {
+          "from": "000021d3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002170",
+          "name": "Bds_RegisterMemoryTypeInformationUpdateCallback"
+        },
+        {
+          "from": "000021f4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002170",
+          "name": "Bds_RegisterMemoryTypeInformationUpdateCallback"
+        },
+        {
+          "from": "000023eb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000235c",
+          "name": "FUN_0000235c"
+        },
+        {
+          "from": "000016de",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000016ac",
+          "name": "Bds_ConnectRootBridgeHandles"
+        }
+      ]
+    },
+    {
+      "query": "69ec",
+      "function": "000069ec",
+      "name": "FUN_000069ec",
+      "refs": [
+        {
+          "from": "00001daa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001d80",
+          "name": "FUN_00001d80"
+        },
+        {
+          "from": "00002273",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002260",
+          "name": "Bds_CallTheDispatcher"
+        },
+        {
+          "from": "000025ec",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000025d0",
+          "name": "Bds_RecoverTheMemoryAbove4Gb"
+        }
+      ]
+    },
+    {
+      "query": "6a3c",
+      "function": "00006a3c",
+      "name": "Bds_AmiGopPolicyProtocolInsatll",
+      "refs": [
+        {
+          "from": "0000d0be",
+          "type": "DATA",
+          "function": "0000cf48",
+          "name": "FUN_0000cf48"
+        },
+        {
+          "from": "000021fe",
+          "type": "DATA",
+          "function": "00002170",
+          "name": "Bds_RegisterMemoryTypeInformationUpdateCallback"
+        },
+        {
+          "from": "0000c06f",
+          "type": "DATA",
+          "function": "0000c064",
+          "name": "FUN_0000c064"
+        },
+        {
+          "from": "00000b03",
+          "type": "DATA",
+          "function": "00000abc",
+          "name": "FUN_00000abc"
+        },
+        {
+          "from": "00013d60",
+          "type": "DATA"
+        },
+        {
+          "from": "0000161f",
+          "type": "DATA",
+          "function": "000015a8",
+          "name": "Bds_SignalConnectDriversEvent"
+        }
+      ]
+    },
+    {
+      "query": "6a40",
+      "function": "00006a40",
+      "name": "FUN_00006a40",
+      "refs": [
+        {
+          "from": "0000133f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00001260",
+          "name": "FUN_00001260"
+        },
+        {
+          "from": "0000615e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000612c",
+          "name": "FUN_0000612c"
+        },
+        {
+          "from": "00002a7b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002a14",
+          "name": "FUN_00002a14"
+        },
+        {
+          "from": "00002cd2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002ca4",
+          "name": "FUN_00002ca4"
+        },
+        {
+          "from": "00002e7f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002e40",
+          "name": "FUN_00002e40"
+        },
+        {
+          "from": "00004602",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004540",
+          "name": "FUN_00004540"
+        },
+        {
+          "from": "00004654",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004540",
+          "name": "FUN_00004540"
+        },
+        {
+          "from": "0000546d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005404",
+          "name": "FUN_00005404"
+        },
+        {
+          "from": "00005487",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005404",
+          "name": "FUN_00005404"
+        },
+        {
+          "from": "00005867",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005828",
+          "name": "FUN_00005828"
+        },
+        {
+          "from": "000058d4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005828",
+          "name": "FUN_00005828"
+        },
+        {
+          "from": "000060f5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006090",
+          "name": "FUN_00006090"
+        },
+        {
+          "from": "0000630c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006284",
+          "name": "FUN_00006284"
+        },
+        {
+          "from": "0000745c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000073fc",
+          "name": "FUN_000073fc"
+        },
+        {
+          "from": "00008b75",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008b48",
+          "name": "FUN_00008b48"
+        },
+        {
+          "from": "00008bdc",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008b48",
+          "name": "FUN_00008b48"
+        },
+        {
+          "from": "000093d6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000935c",
+          "name": "FUN_0000935c"
+        },
+        {
+          "from": "0000a4e5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "00008b09",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008a00",
+          "name": "FUN_00008a00"
+        },
+        {
+          "from": "000107fe",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010760",
+          "name": "Bds_FboUpdateBoTagDeviceType"
+        },
+        {
+          "from": "00001f60",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000428e",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000d849",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d5a8",
+          "name": "FUN_0000d5a8"
+        },
+        {
+          "from": "0000d860",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d5a8",
+          "name": "FUN_0000d5a8"
+        },
+        {
+          "from": "0001018d",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00003d4a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003d0c",
+          "name": "Bds_UnmaskOrphanDevices"
+        },
+        {
+          "from": "0000f6a0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "0000f79a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "000105d4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        },
+        {
+          "from": "00009dce",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009d4c",
+          "name": "FUN_00009d4c"
+        },
+        {
+          "from": "0000c2d1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        },
+        {
+          "from": "0000ce1e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "0000ce35",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "0000ceff",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "0000d247",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d20c",
+          "name": "FUN_0000d20c"
+        },
+        {
+          "from": "0000511f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000050a8",
+          "name": "FUN_000050a8"
+        },
+        {
+          "from": "0000299d",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000029d0",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000029ee",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "000047ee",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000047a8",
+          "name": "FUN_000047a8"
+        },
+        {
+          "from": "00004364",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004320",
+          "name": "FUN_00004320"
+        },
+        {
+          "from": "00004432",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004320",
+          "name": "FUN_00004320"
+        }
+      ]
+    },
+    {
+      "query": "6ab8",
+      "function": "00006ab8",
+      "name": "FUN_00006ab8",
+      "refs": [
+        {
+          "from": "00006fe6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        },
+        {
+          "from": "00007012",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        }
+      ]
+    },
+    {
+      "query": "6b2c",
+      "function": "00006b2c",
+      "name": "FUN_00006b2c",
+      "refs": [
+        {
+          "from": "00006dff",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        }
+      ]
+    },
+    {
+      "query": "6bf4",
+      "function": "00006bf4",
+      "name": "FUN_00006bf4",
+      "refs": [
+        {
+          "from": "00006f14",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        },
+        {
+          "from": "00007051",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        },
+        {
+          "from": "00008ba0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008b48",
+          "name": "FUN_00008b48"
+        },
+        {
+          "from": "00008bc6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008b48",
+          "name": "FUN_00008b48"
+        }
+      ]
+    },
+    {
+      "query": "6c24",
+      "function": "00006c24",
+      "name": "FUN_00006c24",
+      "refs": [
+        {
+          "from": "00006f3c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        }
+      ]
+    },
+    {
+      "query": "6d0c",
+      "function": "00006d0c",
+      "name": "FUN_00006d0c",
+      "refs": [
+        {
+          "from": "0000a480",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a528",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000c9e8",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00000ef3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00000e70",
+          "name": "Bds_RunDrivers"
+        },
+        {
+          "from": "000024b8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002440",
+          "name": "Bds_ReadBootOptionAndBoot"
+        },
+        {
+          "from": "00002500",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00002440",
+          "name": "Bds_ReadBootOptionAndBoot"
+        },
+        {
+          "from": "000030c0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003094",
+          "name": "FUN_00003094"
+        },
+        {
+          "from": "00003ad6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        },
+        {
+          "from": "00003b26",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003a48",
+          "name": "Bds_ReadBootOptions"
+        },
+        {
+          "from": "00005f4e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "00009845",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "00009acf",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "000094c8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009420",
+          "name": "FUN_00009420"
+        },
+        {
+          "from": "000032e1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000327c",
+          "name": "FUN_0000327c"
+        },
+        {
+          "from": "000033b8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000032ec",
+          "name": "FUN_000032ec"
+        },
+        {
+          "from": "000096d7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000095e4",
+          "name": "FUN_000095e4"
+        },
+        {
+          "from": "0000c1b8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        },
+        {
+          "from": "00001120",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000010a8",
+          "name": "Bds_RunSysPrepApps"
+        }
+      ]
+    },
+    {
+      "query": "6d34",
+      "function": "00006d34",
+      "name": "FUN_00006d34",
+      "refs": [
+        {
+          "from": "0000714f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000713c",
+          "name": "FUN_0000713c"
+        },
+        {
+          "from": "00006d28",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d0c",
+          "name": "FUN_00006d0c"
+        }
+      ]
+    },
+    {
+      "query": "713c",
+      "function": "0000713c",
+      "name": "FUN_0000713c",
+      "refs": [
+        {
+          "from": "000054e4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005404",
+          "name": "FUN_00005404"
+        },
+        {
+          "from": "00006efb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        },
+        {
+          "from": "00006f5f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        },
+        {
+          "from": "00006f70",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006d34",
+          "name": "FUN_00006d34"
+        },
+        {
+          "from": "000026ca",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000026ac",
+          "name": "Bds_PerformCapsuleVariableCleanup"
+        },
+        {
+          "from": "000026f6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000026ac",
+          "name": "Bds_PerformCapsuleVariableCleanup"
+        },
+        {
+          "from": "0000537e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "000111b7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011058",
+          "name": "FUN_00011058"
+        },
+        {
+          "from": "00004ff2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "00008ec0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008f45",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008f5b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00005775",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000055f4",
+          "name": "FUN_000055f4"
+        }
+      ]
+    },
+    {
+      "query": "715c",
+      "function": "0000715c",
+      "name": "FUN_0000715c",
+      "refs": [
+        {
+          "from": "00007e53",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007de8",
+          "name": "FUN_00007de8"
+        }
+      ]
+    },
+    {
+      "query": "737c",
+      "function": "0000737c",
+      "name": "FUN_0000737c",
+      "refs": [
+        {
+          "from": "000074cd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000073fc",
+          "name": "FUN_000073fc"
+        }
+      ]
+    },
+    {
+      "query": "73fc",
+      "function": "000073fc",
+      "name": "FUN_000073fc",
+      "refs": []
+    },
+    {
+      "query": "7b44",
+      "function": "00007b44",
+      "name": "FUN_00007b44",
+      "refs": [
+        {
+          "from": "00007e86",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007de8",
+          "name": "FUN_00007de8"
+        }
+      ]
+    },
+    {
+      "query": "7c74",
+      "function": "00007c74",
+      "name": "FUN_00007c74",
+      "refs": [
+        {
+          "from": "00007e5e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007de8",
+          "name": "FUN_00007de8"
+        }
+      ]
+    },
+    {
+      "query": "7d34",
+      "function": "00007d34",
+      "name": "FUN_00007d34",
+      "refs": [
+        {
+          "from": "00007f00",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007de8",
+          "name": "FUN_00007de8"
+        }
+      ]
+    },
+    {
+      "query": "7de8",
+      "function": "00007de8",
+      "name": "FUN_00007de8",
+      "refs": [
+        {
+          "from": "00005367",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "000032c0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000327c",
+          "name": "FUN_0000327c"
+        },
+        {
+          "from": "00004f29",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "00004f55",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "00004f90",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "00004fa7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "0000339b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000032ec",
+          "name": "FUN_000032ec"
+        },
+        {
+          "from": "000051bd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000050a8",
+          "name": "FUN_000050a8"
+        }
+      ]
+    },
+    {
+      "query": "7f38",
+      "function": "00007f38",
+      "name": "FUN_00007f38",
+      "refs": [
+        {
+          "from": "0000601a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006008",
+          "name": "Bds_UpdateBootOptionVariables"
+        },
+        {
+          "from": "0000c36e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c35c",
+          "name": "FUN_0000c35c"
+        }
+      ]
+    },
+    {
+      "query": "7fb4",
+      "function": "00007fb4",
+      "name": "FUN_00007fb4",
+      "refs": [
+        {
+          "from": "0000033e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000030c",
+          "name": "FUN_0000030c"
+        },
+        {
+          "from": "00008574",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008518",
+          "name": "Bds_LocateAndInitializePcieSsd"
+        }
+      ]
+    },
+    {
+      "query": "801c",
+      "function": "0000801c",
+      "name": "FUN_0000801c",
+      "refs": [
+        {
+          "from": "000081c8",
+          "type": "DATA",
+          "function": "000081bc",
+          "name": "Bds_SetBrightnessLevelDuringPost"
+        }
+      ]
+    },
+    {
+      "query": "81bc",
+      "function": "000081bc",
+      "name": "Bds_SetBrightnessLevelDuringPost",
+      "refs": [
+        {
+          "from": "00013d88",
+          "type": "DATA"
+        },
+        {
+          "from": "00012f80",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "849c",
+      "function": "0000849c",
+      "name": "Bds_DisableOCWdt",
+      "refs": [
+        {
+          "from": "0000c38d",
+          "type": "COMPUTED_CALL",
+          "function": "0000c37c",
+          "name": "FUN_0000c37c"
+        },
+        {
+          "from": "00013dd8",
+          "type": "DATA"
+        },
+        {
+          "from": "00012f10",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "8518",
+      "function": "00008518",
+      "name": "Bds_LocateAndInitializePcieSsd",
+      "refs": [
+        {
+          "from": "0000c425",
+          "type": "DATA",
+          "function": "0000c408",
+          "name": "FUN_0000c408"
+        },
+        {
+          "from": "00013e10",
+          "type": "DATA"
+        },
+        {
+          "from": "00012ee0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "8818",
+      "function": "00008818",
+      "name": "Bds_ConnectAmiGopPolicyConOut",
+      "refs": [
+        {
+          "from": "00013d90",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "8878",
+      "function": "00008878",
+      "name": "FUN_00008878",
+      "refs": [
+        {
+          "from": "0000a25a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a27f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a4ff",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        }
+      ]
+    },
+    {
+      "query": "88d4",
+      "function": "000088d4",
+      "name": "FUN_000088d4",
+      "refs": [
+        {
+          "from": "0000e425",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e318",
+          "name": "FUN_0000e318"
+        },
+        {
+          "from": "00010d32",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010cb4",
+          "name": "FUN_00010cb4"
+        },
+        {
+          "from": "00008ea2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        }
+      ]
+    },
+    {
+      "query": "8a00",
+      "function": "00008a00",
+      "name": "FUN_00008a00",
+      "refs": [
+        {
+          "from": "0000a28d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "000097e3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "0000961e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000095e4",
+          "name": "FUN_000095e4"
+        }
+      ]
+    },
+    {
+      "query": "8b48",
+      "function": "00008b48",
+      "name": "FUN_00008b48",
+      "refs": [
+        {
+          "from": "00009826",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "00008fe2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        }
+      ]
+    },
+    {
+      "query": "8bfc",
+      "function": "00008bfc",
+      "name": "FUN_00008bfc",
+      "refs": [
+        {
+          "from": "00009288",
+          "type": "COMPUTED_CALL",
+          "function": "000091bc",
+          "name": "FUN_000091bc"
+        },
+        {
+          "from": "00009186",
+          "type": "COMPUTED_CALL",
+          "function": "000090fc",
+          "name": "FUN_000090fc"
+        },
+        {
+          "from": "0000a1a9",
+          "type": "COMPUTED_CALL",
+          "function": "0000a14c",
+          "name": "FUN_0000a14c"
+        },
+        {
+          "from": "00013168",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "90fc",
+      "function": "000090fc",
+      "name": "FUN_000090fc",
+      "refs": [
+        {
+          "from": "00009234",
+          "type": "COMPUTED_CALL",
+          "function": "000091bc",
+          "name": "FUN_000091bc"
+        },
+        {
+          "from": "00013150",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "91bc",
+      "function": "000091bc",
+      "name": "FUN_000091bc",
+      "refs": [
+        {
+          "from": "0000932d",
+          "type": "COMPUTED_CALL",
+          "function": "000092ac",
+          "name": "Bds_CreateEfiOsBootOption"
+        },
+        {
+          "from": "00013148",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "92ac",
+      "function": "000092ac",
+      "name": "Bds_CreateEfiOsBootOption",
+      "refs": [
+        {
+          "from": "00013e80",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "935c",
+      "function": "0000935c",
+      "name": "FUN_0000935c",
+      "refs": [
+        {
+          "from": "0000953d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009420",
+          "name": "FUN_00009420"
+        }
+      ]
+    },
+    {
+      "query": "9420",
+      "function": "00009420",
+      "name": "FUN_00009420",
+      "refs": [
+        {
+          "from": "00009759",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        }
+      ]
+    },
+    {
+      "query": "95e4",
+      "function": "000095e4",
+      "name": "FUN_000095e4",
+      "refs": [
+        {
+          "from": "0000978f",
+          "type": "COMPUTED_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "0000976b",
+          "type": "PARAM",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "00013170",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "9730",
+      "function": "00009730",
+      "name": "Bds_AdjustEfiOsBootOrder",
+      "refs": [
+        {
+          "from": "00013e30",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "9b0c",
+      "function": "00009b0c",
+      "name": "FUN_00009b0c",
+      "refs": [
+        {
+          "from": "00009d2b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009bc4",
+          "name": "FUN_00009bc4"
+        }
+      ]
+    },
+    {
+      "query": "9bc4",
+      "function": "00009bc4",
+      "name": "FUN_00009bc4",
+      "refs": [
+        {
+          "from": "0000411e",
+          "type": "COMPUTED_CALL",
+          "function": "000040e0",
+          "name": "Bds_FilterBootDeviceList"
+        },
+        {
+          "from": "00013cc0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "9d4c",
+      "function": "00009d4c",
+      "name": "FUN_00009d4c",
+      "refs": [
+        {
+          "from": "00009e9a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009e68",
+          "name": "FUN_00009e68"
+        },
+        {
+          "from": "00009e54",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00009e44",
+          "name": "FUN_00009e44"
+        },
+        {
+          "from": "0000a5a1",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "9e44",
+      "function": "00009e44",
+      "name": "FUN_00009e44",
+      "refs": [
+        {
+          "from": "00009f5c",
+          "type": "COMPUTED_CALL",
+          "function": "00009ecc",
+          "name": "Bds_EfiOsName_NormalizeBootOptions"
+        },
+        {
+          "from": "00013190",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "9e68",
+      "function": "00009e68",
+      "name": "FUN_00009e68",
+      "refs": [
+        {
+          "from": "00009f5c",
+          "type": "COMPUTED_CALL",
+          "function": "00009ecc",
+          "name": "Bds_EfiOsName_NormalizeBootOptions"
+        },
+        {
+          "from": "00013188",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "9ecc",
+      "function": "00009ecc",
+      "name": "Bds_EfiOsName_NormalizeBootOptions",
+      "refs": [
+        {
+          "from": "00013ec0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "a010",
+      "function": "0000a010",
+      "name": "Bds_AdjustNewUefiOsOptionPriority",
+      "refs": [
+        {
+          "from": "00013ee8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "a14c",
+      "function": "0000a14c",
+      "name": "FUN_0000a14c",
+      "refs": [
+        {
+          "from": "00009234",
+          "type": "COMPUTED_CALL",
+          "function": "000091bc",
+          "name": "FUN_000091bc"
+        },
+        {
+          "from": "00013158",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "a1e4",
+      "function": "0000a1e4",
+      "name": "FUN_0000a1e4",
+      "refs": [
+        {
+          "from": "0000978f",
+          "type": "COMPUTED_CALL",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "0000979c",
+          "type": "PARAM",
+          "function": "00009730",
+          "name": "Bds_AdjustEfiOsBootOrder"
+        },
+        {
+          "from": "00013178",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "a5e8",
+      "function": "0000a5e8",
+      "name": "FUN_0000a5e8",
+      "refs": [
+        {
+          "from": "0000a7cf",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "a8a0",
+      "function": "0000a8a0",
+      "name": "FUN_0000a8a0",
+      "refs": [
+        {
+          "from": "0000ab71",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ab60",
+          "name": "Bds_RestoreSpecialOrphanBootOptions"
+        },
+        {
+          "from": "0000a99b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a994",
+          "name": "Bds_BackupSpecialOrphanBootOptions"
+        }
+      ]
+    },
+    {
+      "query": "a994",
+      "function": "0000a994",
+      "name": "Bds_BackupSpecialOrphanBootOptions",
+      "refs": [
+        {
+          "from": "00013ec8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "a9a0",
+      "function": "0000a9a0",
+      "name": "FUN_0000a9a0",
+      "refs": [
+        {
+          "from": "0000ab92",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ab60",
+          "name": "Bds_RestoreSpecialOrphanBootOptions"
+        }
+      ]
+    },
+    {
+      "query": "ab60",
+      "function": "0000ab60",
+      "name": "Bds_RestoreSpecialOrphanBootOptions",
+      "refs": [
+        {
+          "from": "00013ed8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "abf4",
+      "function": "0000abf4",
+      "name": "Bds_SetDefaultTseBootOrder",
+      "refs": [
+        {
+          "from": "00013f10",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "ade0",
+      "function": "0000ade0",
+      "name": "Bds_CollectUsbBbsDevices",
+      "refs": [
+        {
+          "from": "00013e68",
+          "type": "DATA"
+        },
+        {
+          "from": "00012ef0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "ae20",
+      "function": "0000ae20",
+      "name": "FUN_0000ae20",
+      "refs": [
+        {
+          "from": "0000411e",
+          "type": "COMPUTED_CALL",
+          "function": "000040e0",
+          "name": "Bds_FilterBootDeviceList"
+        },
+        {
+          "from": "00013cb8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "ae54",
+      "function": "0000ae54",
+      "name": "FUN_0000ae54",
+      "refs": [
+        {
+          "from": "0000b48c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b3f4",
+          "name": "FUN_0000b3f4"
+        },
+        {
+          "from": "0000b118",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000b3ec",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "aec8",
+      "function": "0000aec8",
+      "name": "FUN_0000aec8",
+      "refs": [
+        {
+          "from": "0000b135",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "b160",
+      "function": "0000b160",
+      "name": "FUN_0000b160",
+      "refs": [
+        {
+          "from": "0000b38d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b270",
+          "name": "FUN_0000b270"
+        },
+        {
+          "from": "0000b369",
+          "type": "DATA",
+          "function": "0000b270",
+          "name": "FUN_0000b270"
+        }
+      ]
+    },
+    {
+      "query": "b1e0",
+      "function": "0000b1e0",
+      "name": "FUN_0000b1e0",
+      "refs": [
+        {
+          "from": "0000b1d0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b160",
+          "name": "FUN_0000b160"
+        }
+      ]
+    },
+    {
+      "query": "b270",
+      "function": "0000b270",
+      "name": "FUN_0000b270",
+      "refs": [
+        {
+          "from": "0000046b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000030c",
+          "name": "FUN_0000030c"
+        },
+        {
+          "from": "0000047e",
+          "type": "DATA",
+          "function": "0000030c",
+          "name": "FUN_0000030c"
+        }
+      ]
+    },
+    {
+      "query": "b3f4",
+      "function": "0000b3f4",
+      "name": "FUN_0000b3f4",
+      "refs": [
+        {
+          "from": "000130d0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "b4a4",
+      "function": "0000b4a4",
+      "name": "FUN_0000b4a4",
+      "refs": [
+        {
+          "from": "00012fe8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "b674",
+      "function": "0000b674",
+      "name": "FUN_0000b674",
+      "refs": [
+        {
+          "from": "00012f38",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "b6b8",
+      "function": "0000b6b8",
+      "name": "FUN_0000b6b8",
+      "refs": [
+        {
+          "from": "0000bd8d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        },
+        {
+          "from": "0000c7b4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c798",
+          "name": "FUN_0000c798"
+        },
+        {
+          "from": "0000c80d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c798",
+          "name": "FUN_0000c798"
+        },
+        {
+          "from": "0000c864",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c798",
+          "name": "FUN_0000c798"
+        },
+        {
+          "from": "0000dd48",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000dc7c",
+          "name": "FUN_0000dc7c"
+        }
+      ]
+    },
+    {
+      "query": "b7f4",
+      "function": "0000b7f4",
+      "name": "FUN_0000b7f4",
+      "refs": [
+        {
+          "from": "0000ba1f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b9b8",
+          "name": "FUN_0000b9b8"
+        },
+        {
+          "from": "0000ba3c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b9b8",
+          "name": "FUN_0000b9b8"
+        }
+      ]
+    },
+    {
+      "query": "b9b8",
+      "function": "0000b9b8",
+      "name": "FUN_0000b9b8",
+      "refs": [
+        {
+          "from": "0000bc52",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        }
+      ]
+    },
+    {
+      "query": "ba64",
+      "function": "0000ba64",
+      "name": "Bds_BeforeBdsFlow",
+      "refs": [
+        {
+          "from": "00002422",
+          "type": "COMPUTED_CALL",
+          "function": "0000235c",
+          "name": "FUN_0000235c"
+        },
+        {
+          "from": "00013d40",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "ba94",
+      "function": "0000ba94",
+      "name": "FUN_0000ba94",
+      "refs": [
+        {
+          "from": "0000c465",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c454",
+          "name": "FUN_0000c454"
+        }
+      ]
+    },
+    {
+      "query": "bb4c",
+      "function": "0000bb4c",
+      "name": "FUN_0000bb4c",
+      "refs": [
+        {
+          "from": "0000be06",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000bc30",
+          "name": "FUN_0000bc30"
+        }
+      ]
+    },
+    {
+      "query": "bc30",
+      "function": "0000bc30",
+      "name": "FUN_0000bc30",
+      "refs": [
+        {
+          "from": "0000c350",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c34c",
+          "name": "FUN_0000c34c"
+        }
+      ]
+    },
+    {
+      "query": "be28",
+      "function": "0000be28",
+      "name": "FUN_0000be28",
+      "refs": [
+        {
+          "from": "000034e6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000033cc",
+          "name": "Bds_FastBootHook"
+        }
+      ]
+    },
+    {
+      "query": "bf14",
+      "function": "0000bf14",
+      "name": "FUN_0000bf14",
+      "refs": [
+        {
+          "from": "0000ca24",
+          "type": "COMPUTED_CALL"
+        },
+        {
+          "from": "00012f48",
+          "type": "DATA"
+        },
+        {
+          "from": "0000c1fd",
+          "type": "COMPUTED_CALL",
+          "function": "0000c130",
+          "name": "FUN_0000c130"
+        }
+      ]
+    },
+    {
+      "query": "bf78",
+      "function": "0000bf78",
+      "name": "FUN_0000bf78",
+      "refs": [
+        {
+          "from": "0000ccbe",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "0000ccce",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "0000d2e5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d20c",
+          "name": "FUN_0000d20c"
+        },
+        {
+          "from": "0000d2f5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d20c",
+          "name": "FUN_0000d20c"
+        }
+      ]
+    },
+    {
+      "query": "bfb0",
+      "function": "0000bfb0",
+      "name": "FUN_0000bfb0",
+      "refs": [
+        {
+          "from": "0000bebe",
+          "type": "COMPUTED_CALL",
+          "function": "0000be28",
+          "name": "FUN_0000be28"
+        },
+        {
+          "from": "00012f50",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c008",
+      "function": "0000c008",
+      "name": "FUN_0000c008",
+      "refs": [
+        {
+          "from": "00012f58",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c00c",
+      "function": "0000c00c",
+      "name": "FUN_0000c00c",
+      "refs": [
+        {
+          "from": "00012f60",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c064",
+      "function": "0000c064",
+      "name": "FUN_0000c064",
+      "refs": [
+        {
+          "from": "00012f68",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c0d8",
+      "function": "0000c0d8",
+      "name": "FUN_0000c0d8",
+      "refs": [
+        {
+          "from": "00012f70",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c130",
+      "function": "0000c130",
+      "name": "FUN_0000c130",
+      "refs": [
+        {
+          "from": "00012f78",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c34c",
+      "function": "0000c34c",
+      "name": "FUN_0000c34c",
+      "refs": [
+        {
+          "from": "00012f88",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c35c",
+      "function": "0000c35c",
+      "name": "FUN_0000c35c",
+      "refs": [
+        {
+          "from": "00012f90",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c37c",
+      "function": "0000c37c",
+      "name": "FUN_0000c37c",
+      "refs": [
+        {
+          "from": "00012f98",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c3a8",
+      "function": "0000c3a8",
+      "name": "FUN_0000c3a8",
+      "refs": [
+        {
+          "from": "00012fa0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c3d8",
+      "function": "0000c3d8",
+      "name": "FUN_0000c3d8",
+      "refs": [
+        {
+          "from": "00012fa8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c408",
+      "function": "0000c408",
+      "name": "FUN_0000c408",
+      "refs": [
+        {
+          "from": "00012fb0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c434",
+      "function": "0000c434",
+      "name": "FUN_0000c434",
+      "refs": [
+        {
+          "from": "00012fb8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c444",
+      "function": "0000c444",
+      "name": "FUN_0000c444",
+      "refs": [
+        {
+          "from": "00012fc0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c454",
+      "function": "0000c454",
+      "name": "FUN_0000c454",
+      "refs": [
+        {
+          "from": "00012fc8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c474",
+      "function": "0000c474",
+      "name": "FUN_0000c474",
+      "refs": [
+        {
+          "from": "00012fd0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c4a8",
+      "function": "0000c4a8",
+      "name": "FUN_0000c4a8",
+      "refs": [
+        {
+          "from": "00012fd8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c4e0",
+      "function": "0000c4e0",
+      "name": "FUN_0000c4e0",
+      "refs": [
+        {
+          "from": "0000cd7e",
+          "type": "COMPUTED_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        },
+        {
+          "from": "0000d35a",
+          "type": "COMPUTED_CALL",
+          "function": "0000d20c",
+          "name": "FUN_0000d20c"
+        },
+        {
+          "from": "00012f00",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "c504",
+      "function": "0000c504",
+      "name": "FUN_0000c504",
+      "refs": [
+        {
+          "from": "0000c782",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c670",
+          "name": "FUN_0000c670"
+        }
+      ]
+    },
+    {
+      "query": "c670",
+      "function": "0000c670",
+      "name": "FUN_0000c670",
+      "refs": [
+        {
+          "from": "0000c3c7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c3a8",
+          "name": "FUN_0000c3a8"
+        }
+      ]
+    },
+    {
+      "query": "c798",
+      "function": "0000c798",
+      "name": "FUN_0000c798",
+      "refs": [
+        {
+          "from": "0000c3c0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c3a8",
+          "name": "FUN_0000c3a8"
+        },
+        {
+          "from": "0000c789",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c670",
+          "name": "FUN_0000c670"
+        }
+      ]
+    },
+    {
+      "query": "cb7c",
+      "function": "0000cb7c",
+      "name": "FUN_0000cb7c",
+      "refs": [
+        {
+          "from": "0000c3f0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c3d8",
+          "name": "FUN_0000c3d8"
+        }
+      ]
+    },
+    {
+      "query": "cf48",
+      "function": "0000cf48",
+      "name": "FUN_0000cf48",
+      "refs": [
+        {
+          "from": "0000c4cb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c4a8",
+          "name": "FUN_0000c4a8"
+        },
+        {
+          "from": "0000df64",
+          "type": "DATA",
+          "function": "0000df2c",
+          "name": "FUN_0000df2c"
+        }
+      ]
+    },
+    {
+      "query": "d144",
+      "function": "0000d144",
+      "name": "FUN_0000d144",
+      "refs": [
+        {
+          "from": "0000dc0a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000d33a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d20c",
+          "name": "FUN_0000d20c"
+        }
+      ]
+    },
+    {
+      "query": "d20c",
+      "function": "0000d20c",
+      "name": "FUN_0000d20c",
+      "refs": [
+        {
+          "from": "0000c3e9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c3d8",
+          "name": "FUN_0000c3d8"
+        }
+      ]
+    },
+    {
+      "query": "d3c4",
+      "function": "0000d3c4",
+      "name": "FUN_0000d3c4",
+      "refs": [
+        {
+          "from": "0000c4c4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c4a8",
+          "name": "FUN_0000c4a8"
+        },
+        {
+          "from": "0000df5d",
+          "type": "DATA",
+          "function": "0000df2c",
+          "name": "FUN_0000df2c"
+        }
+      ]
+    },
+    {
+      "query": "d5a8",
+      "function": "0000d5a8",
+      "name": "FUN_0000d5a8",
+      "refs": [
+        {
+          "from": "0000caaf",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "d92c",
+      "function": "0000d92c",
+      "name": "FUN_0000d92c",
+      "refs": [
+        {
+          "from": "0000d9f1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000cc8d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        }
+      ]
+    },
+    {
+      "query": "d998",
+      "function": "0000d998",
+      "name": "FUN_0000d998",
+      "refs": [
+        {
+          "from": "0000cae2",
+          "type": "UNCONDITIONAL_CALL"
+        }
+      ]
+    },
+    {
+      "query": "dc2c",
+      "function": "0000dc2c",
+      "name": "FUN_0000dc2c",
+      "refs": [
+        {
+          "from": "0000c925",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000bee0",
+          "type": "COMPUTED_CALL",
+          "function": "0000be28",
+          "name": "FUN_0000be28"
+        },
+        {
+          "from": "000034c5",
+          "type": "COMPUTED_CALL",
+          "function": "000033cc",
+          "name": "Bds_FastBootHook"
+        },
+        {
+          "from": "00012f28",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "dc7c",
+      "function": "0000dc7c",
+      "name": "FUN_0000dc7c",
+      "refs": [
+        {
+          "from": "000034d5",
+          "type": "DATA",
+          "function": "000033cc",
+          "name": "Bds_FastBootHook"
+        },
+        {
+          "from": "00012f30",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "dd98",
+      "function": "0000dd98",
+      "name": "FUN_0000dd98",
+      "refs": [
+        {
+          "from": "0000d4b8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d3c4",
+          "name": "FUN_0000d3c4"
+        },
+        {
+          "from": "0000d0d2",
+          "type": "DATA",
+          "function": "0000cf48",
+          "name": "FUN_0000cf48"
+        },
+        {
+          "from": "0000d0dc",
+          "type": "PARAM",
+          "function": "0000cf48",
+          "name": "FUN_0000cf48"
+        },
+        {
+          "from": "0000dc3b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000dc2c",
+          "name": "FUN_0000dc2c"
+        }
+      ]
+    },
+    {
+      "query": "de04",
+      "function": "0000de04",
+      "name": "FUN_0000de04",
+      "refs": [
+        {
+          "from": "000034a7",
+          "type": "COMPUTED_CALL",
+          "function": "000033cc",
+          "name": "Bds_FastBootHook"
+        },
+        {
+          "from": "00012ec8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "deb0",
+      "function": "0000deb0",
+      "name": "FUN_0000deb0",
+      "refs": [
+        {
+          "from": "0000dfa7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000df2c",
+          "name": "FUN_0000df2c"
+        },
+        {
+          "from": "0000dfba",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000df2c",
+          "name": "FUN_0000df2c"
+        }
+      ]
+    },
+    {
+      "query": "df2c",
+      "function": "0000df2c",
+      "name": "FUN_0000df2c",
+      "refs": [
+        {
+          "from": "0000c485",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000c474",
+          "name": "FUN_0000c474"
+        }
+      ]
+    },
+    {
+      "query": "dfd8",
+      "function": "0000dfd8",
+      "name": "Bds_SetBootNextBootOption",
+      "refs": [
+        {
+          "from": "00013f18",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "e0d8",
+      "function": "0000e0d8",
+      "name": "Bds_RemoveFastBootOption",
+      "refs": [
+        {
+          "from": "00013e48",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "e1a0",
+      "function": "0000e1a0",
+      "name": "FUN_0000e1a0",
+      "refs": [
+        {
+          "from": "0000e3a1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e318",
+          "name": "FUN_0000e318"
+        },
+        {
+          "from": "0000ec7d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ec04",
+          "name": "Bds_FBO_SetDefaultUEFIDevOrder"
+        },
+        {
+          "from": "00010cfe",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010cb4",
+          "name": "FUN_00010cb4"
+        },
+        {
+          "from": "0000f5fa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "0000f707",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "0000f84f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "0000e56e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4ac",
+          "name": "FUN_0000e4ac"
+        },
+        {
+          "from": "0000f168",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000f33e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000fb41",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fc44",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "00010c56",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010ba0",
+          "name": "Bds_FBO_SetBootOptionTags"
+        }
+      ]
+    },
+    {
+      "query": "e1cc",
+      "function": "0000e1cc",
+      "name": "FUN_0000e1cc",
+      "refs": [
+        {
+          "from": "0000f19b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000f238",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000f36b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000f3f7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000fb38",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fc3b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "000119ae",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001192c",
+          "name": "FUN_0001192c"
+        },
+        {
+          "from": "0001155b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "000117e6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        }
+      ]
+    },
+    {
+      "query": "e200",
+      "function": "0000e200",
+      "name": "FUN_0000e200",
+      "refs": [
+        {
+          "from": "00012e10",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "e278",
+      "function": "0000e278",
+      "name": "FUN_0000e278",
+      "refs": [
+        {
+          "from": "0000e37c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e318",
+          "name": "FUN_0000e318"
+        },
+        {
+          "from": "00010f17",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010e3c",
+          "name": "FUN_00010e3c"
+        }
+      ]
+    },
+    {
+      "query": "e318",
+      "function": "0000e318",
+      "name": "FUN_0000e318",
+      "refs": [
+        {
+          "from": "0000e26b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e200",
+          "name": "FUN_0000e200"
+        },
+        {
+          "from": "00005a39",
+          "type": "COMPUTED_CALL",
+          "function": "00005a20",
+          "name": "FUN_00005a20"
+        },
+        {
+          "from": "00013d38",
+          "type": "DATA"
+        },
+        {
+          "from": "000101eb",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "0000322b",
+          "type": "COMPUTED_CALL",
+          "function": "00003144",
+          "name": "Bds_PostProcessBootOptions"
+        },
+        {
+          "from": "000046cd",
+          "type": "COMPUTED_CALL",
+          "function": "000046ac",
+          "name": "FUN_000046ac"
+        }
+      ]
+    },
+    {
+      "query": "e4ac",
+      "function": "0000e4ac",
+      "name": "FUN_0000e4ac",
+      "refs": [
+        {
+          "from": "0000f515",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        }
+      ]
+    },
+    {
+      "query": "e9e8",
+      "function": "0000e9e8",
+      "name": "FUN_0000e9e8",
+      "refs": [
+        {
+          "from": "0000f88d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        }
+      ]
+    },
+    {
+      "query": "ec04",
+      "function": "0000ec04",
+      "name": "Bds_FBO_SetDefaultUEFIDevOrder",
+      "refs": [
+        {
+          "from": "00013f20",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "edd4",
+      "function": "0000edd4",
+      "name": "FUN_0000edd4",
+      "refs": [
+        {
+          "from": "0000f647",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "0000f87e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        }
+      ]
+    },
+    {
+      "query": "eec8",
+      "function": "0000eec8",
+      "name": "FUN_0000eec8",
+      "refs": [
+        {
+          "from": "0000f62b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        },
+        {
+          "from": "0000f731",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        }
+      ]
+    },
+    {
+      "query": "efe8",
+      "function": "0000efe8",
+      "name": "FUN_0000efe8",
+      "refs": [
+        {
+          "from": "0000f55c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f438",
+          "name": "Bds_FBO_UpdateBootListPriority"
+        }
+      ]
+    },
+    {
+      "query": "f438",
+      "function": "0000f438",
+      "name": "Bds_FBO_UpdateBootListPriority",
+      "refs": [
+        {
+          "from": "00013f00",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "f914",
+      "function": "0000f914",
+      "name": "Bds_CreateOldBootOrder",
+      "refs": [
+        {
+          "from": "00013f40",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "f9b8",
+      "function": "0000f9b8",
+      "name": "Bds_FBO_AdjustWtgPriority",
+      "refs": [
+        {
+          "from": "00013e58",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "fef4",
+      "function": "0000fef4",
+      "name": "Bds_FBO_Init",
+      "refs": [
+        {
+          "from": "00013e38",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "ffc8",
+      "function": "0000ffc8",
+      "name": "Bds_FboSyncBootOptionsFromDevOrder",
+      "refs": [
+        {
+          "from": "00013e98",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "102e8",
+      "function": "000102e8",
+      "name": "Bds_FboAdjustEthernetDefaultPriority",
+      "refs": [
+        {
+          "from": "00013ea8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "104d4",
+      "function": "000104d4",
+      "name": "Bds_FboSetLegacyDeviceType",
+      "refs": [
+        {
+          "from": "00013f08",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "10760",
+      "function": "00010760",
+      "name": "Bds_FboUpdateBoTagDeviceType",
+      "refs": [
+        {
+          "from": "00013e50",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "10840",
+      "function": "00010840",
+      "name": "Bds_DefaultFixedBootOrder_Init",
+      "refs": [
+        {
+          "from": "0000c419",
+          "type": "COMPUTED_CALL",
+          "function": "0000c408",
+          "name": "FUN_0000c408"
+        },
+        {
+          "from": "00013e20",
+          "type": "DATA"
+        },
+        {
+          "from": "00012ed8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "1096c",
+      "function": "0001096c",
+      "name": "FUN_0001096c",
+      "refs": [
+        {
+          "from": "00010b46",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010b2c",
+          "name": "Bds_FBO_AdjustDeviceName"
+        }
+      ]
+    },
+    {
+      "query": "10b2c",
+      "function": "00010b2c",
+      "name": "Bds_FBO_AdjustDeviceName",
+      "refs": [
+        {
+          "from": "00013f28",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "10ba0",
+      "function": "00010ba0",
+      "name": "Bds_FBO_SetBootOptionTags",
+      "refs": [
+        {
+          "from": "00013eb8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "10cb4",
+      "function": "00010cb4",
+      "name": "FUN_00010cb4",
+      "refs": [
+        {
+          "from": "00011038",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010e3c",
+          "name": "FUN_00010e3c"
+        }
+      ]
+    },
+    {
+      "query": "10d74",
+      "function": "00010d74",
+      "name": "FUN_00010d74",
+      "refs": [
+        {
+          "from": "00010eb8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00010e3c",
+          "name": "FUN_00010e3c"
+        }
+      ]
+    },
+    {
+      "query": "10e3c",
+      "function": "00010e3c",
+      "name": "FUN_00010e3c",
+      "refs": [
+        {
+          "from": "0000ecf3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000ec04",
+          "name": "Bds_FBO_SetDefaultUEFIDevOrder"
+        },
+        {
+          "from": "0000e668",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4ac",
+          "name": "FUN_0000e4ac"
+        },
+        {
+          "from": "0000e777",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000e4ac",
+          "name": "FUN_0000e4ac"
+        },
+        {
+          "from": "0000f0bf",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000f2d4",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000efe8",
+          "name": "FUN_0000efe8"
+        },
+        {
+          "from": "0000fb2a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "0000fc2d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000f9b8",
+          "name": "Bds_FBO_AdjustWtgPriority"
+        },
+        {
+          "from": "00010a5f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001096c",
+          "name": "FUN_0001096c"
+        },
+        {
+          "from": "00011704",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        }
+      ]
+    },
+    {
+      "query": "11058",
+      "function": "00011058",
+      "name": "FUN_00011058",
+      "refs": [
+        {
+          "from": "00005321",
+          "type": "COMPUTED_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "00013cd0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "111c8",
+      "function": "000111c8",
+      "name": "FUN_000111c8",
+      "refs": [
+        {
+          "from": "00011418",
+          "type": "UNCONDITIONAL_JUMP",
+          "function": "00011418",
+          "name": "Bds_FboSceBuildDefault"
+        }
+      ]
+    },
+    {
+      "query": "11418",
+      "function": "00011418",
+      "name": "Bds_FboSceBuildDefault",
+      "refs": [
+        {
+          "from": "00013f30",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "11420",
+      "function": "00011420",
+      "name": "FUN_00011420",
+      "refs": [
+        {
+          "from": "00011586",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "00011803",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        }
+      ]
+    },
+    {
+      "query": "11494",
+      "function": "00011494",
+      "name": "FUN_00011494",
+      "refs": [
+        {
+          "from": "00011a04",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0001192c",
+          "name": "FUN_0001192c"
+        }
+      ]
+    },
+    {
+      "query": "1192c",
+      "function": "0001192c",
+      "name": "FUN_0001192c",
+      "refs": [
+        {
+          "from": "00011af9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011a24",
+          "name": "Bds_FboSceCheck"
+        },
+        {
+          "from": "00011b4b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011a24",
+          "name": "Bds_FboSceCheck"
+        }
+      ]
+    },
+    {
+      "query": "11a24",
+      "function": "00011a24",
+      "name": "Bds_FboSceCheck",
+      "refs": [
+        {
+          "from": "00013ea0",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "11b68",
+      "function": "00011b68",
+      "name": "Bds_IdeConnectControllerAfterConnectEverthing",
+      "refs": [
+        {
+          "from": "00013df8",
+          "type": "DATA"
+        }
+      ]
+    },
+    {
+      "query": "11ea8",
+      "function": "00011ea8",
+      "name": "FUN_00011ea8",
+      "refs": [
+        {
+          "from": "00011ee6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011ed8",
+          "name": "FUN_00011ed8"
+        },
+        {
+          "from": "0000a6cf",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a5e8",
+          "name": "FUN_0000a5e8"
+        },
+        {
+          "from": "00011f1d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011f08",
+          "name": "FUN_00011f08"
+        }
+      ]
+    },
+    {
+      "query": "11ed8",
+      "function": "00011ed8",
+      "name": "FUN_00011ed8",
+      "refs": [
+        {
+          "from": "00008087",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000801c",
+          "name": "FUN_0000801c"
+        }
+      ]
+    },
+    {
+      "query": "11f08",
+      "function": "00011f08",
+      "name": "FUN_00011f08",
+      "refs": [
+        {
+          "from": "0000a65e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a5e8",
+          "name": "FUN_0000a5e8"
+        },
+        {
+          "from": "0000a684",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a5e8",
+          "name": "FUN_0000a5e8"
+        },
+        {
+          "from": "0000a6aa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a5e8",
+          "name": "FUN_0000a5e8"
+        }
+      ]
+    },
+    {
+      "query": "11f4c",
+      "function": "00011f4c",
+      "name": "FUN_00011f4c",
+      "refs": [
+        {
+          "from": "00008693",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008518",
+          "name": "Bds_LocateAndInitializePcieSsd"
+        }
+      ]
+    },
+    {
+      "query": "12088",
+      "function": "00012088",
+      "name": "FUN_00012088",
+      "refs": [
+        {
+          "from": "000084ec",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000849c",
+          "name": "Bds_DisableOCWdt"
+        }
+      ]
+    },
+    {
+      "query": "120e0",
+      "function": "000120e0",
+      "name": "FUN_000120e0",
+      "refs": [
+        {
+          "from": "00011f64",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011f4c",
+          "name": "FUN_00011f4c"
+        }
+      ]
+    },
+    {
+      "query": "12398",
+      "function": "00012398",
+      "name": "FUN_00012398",
+      "refs": [
+        {
+          "from": "00011f77",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011f4c",
+          "name": "FUN_00011f4c"
+        }
+      ]
+    },
+    {
+      "query": "12650",
+      "function": "00012650",
+      "name": "FUN_00012650",
+      "refs": [
+        {
+          "from": "0000157b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000014ec",
+          "name": "FUN_000014ec"
+        }
+      ]
+    },
+    {
+      "query": "126a0",
+      "function": "000126a0",
+      "name": "FUN_000126a0",
+      "refs": [
+        {
+          "from": "00004e6b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        },
+        {
+          "from": "00004e80",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004e34",
+          "name": "FUN_00004e34"
+        }
+      ]
+    },
+    {
+      "query": "126ae",
+      "function": "000126ae",
+      "name": "FUN_000126ae",
+      "refs": [
+        {
+          "from": "00011649",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "000056b7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000055f4",
+          "name": "FUN_000055f4"
+        },
+        {
+          "from": "000056c7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000055f4",
+          "name": "FUN_000055f4"
+        },
+        {
+          "from": "000056da",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000055f4",
+          "name": "FUN_000055f4"
+        }
+      ]
+    },
+    {
+      "query": "12700",
+      "function": "00012700",
+      "name": "FUN_00012700",
+      "refs": [
+        {
+          "from": "0000b22b",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000b1e0",
+          "name": "FUN_0000b1e0"
+        },
+        {
+          "from": "00006761",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000066e8",
+          "name": "FUN_000066e8"
+        },
+        {
+          "from": "00006780",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000066e8",
+          "name": "FUN_000066e8"
+        },
+        {
+          "from": "00006886",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00006858",
+          "name": "FUN_00006858"
+        },
+        {
+          "from": "00003742",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003718",
+          "name": "FUN_00003718"
+        },
+        {
+          "from": "000054c8",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005404",
+          "name": "FUN_00005404"
+        },
+        {
+          "from": "00004bbb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004b10",
+          "name": "FUN_00004b10"
+        },
+        {
+          "from": "0000681f",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000067c0",
+          "name": "FUN_000067c0"
+        },
+        {
+          "from": "00006832",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000067c0",
+          "name": "FUN_000067c0"
+        },
+        {
+          "from": "0000a3db",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a3f7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a41c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000a447",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a1e4",
+          "name": "FUN_0000a1e4"
+        },
+        {
+          "from": "0000d7c1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d5a8",
+          "name": "FUN_0000d5a8"
+        },
+        {
+          "from": "0000d8db",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d5a8",
+          "name": "FUN_0000d5a8"
+        },
+        {
+          "from": "0000db71",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000db80",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000daab",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "0000dae0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000d998",
+          "name": "FUN_0000d998"
+        },
+        {
+          "from": "000053dd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000052bc",
+          "name": "FUN_000052bc"
+        },
+        {
+          "from": "00007c5d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00007b44",
+          "name": "FUN_00007b44"
+        },
+        {
+          "from": "0000392c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        },
+        {
+          "from": "00003951",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        },
+        {
+          "from": "00003a33",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000038c8",
+          "name": "FUN_000038c8"
+        },
+        {
+          "from": "00003d73",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003d0c",
+          "name": "Bds_UnmaskOrphanDevices"
+        },
+        {
+          "from": "00003cd2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003ca0",
+          "name": "FUN_00003ca0"
+        },
+        {
+          "from": "00003ce3",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00003ca0",
+          "name": "FUN_00003ca0"
+        },
+        {
+          "from": "0000493c",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00004884",
+          "name": "Bds_MatchBootOptionsToDevices"
+        },
+        {
+          "from": "00005efa",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "00005f38",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005d70",
+          "name": "Bds_SaveBootOptions"
+        },
+        {
+          "from": "00005d3d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005cf4",
+          "name": "FUN_00005cf4"
+        },
+        {
+          "from": "00005d52",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005cf4",
+          "name": "FUN_00005cf4"
+        },
+        {
+          "from": "00010630",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        },
+        {
+          "from": "0001065d",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        },
+        {
+          "from": "00010686",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000104d4",
+          "name": "Bds_FboSetLegacyDeviceType"
+        },
+        {
+          "from": "0001159e",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011494",
+          "name": "FUN_00011494"
+        },
+        {
+          "from": "00008cf2",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008db0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00008fa7",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "00009076",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "000090c0",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00008bfc",
+          "name": "FUN_00008bfc"
+        },
+        {
+          "from": "0000a896",
+          "type": "UNCONDITIONAL_CALL"
+        },
+        {
+          "from": "00005962",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000058fc",
+          "name": "FUN_000058fc"
+        },
+        {
+          "from": "00005980",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "000058fc",
+          "name": "FUN_000058fc"
+        },
+        {
+          "from": "00005bb9",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005b38",
+          "name": "FUN_00005b38"
+        },
+        {
+          "from": "00005be1",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00005b38",
+          "name": "FUN_00005b38"
+        },
+        {
+          "from": "0000ceb5",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000cb7c",
+          "name": "FUN_0000cb7c"
+        }
+      ]
+    },
+    {
+      "query": "127b0",
+      "function": "000127b0",
+      "name": "FUN_000127b0",
+      "refs": [
+        {
+          "from": "0000a6ed",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "0000a5e8",
+          "name": "FUN_0000a5e8"
+        },
+        {
+          "from": "00011f3a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011f08",
+          "name": "FUN_00011f08"
+        }
+      ]
+    },
+    {
+      "query": "12810",
+      "function": "00012810",
+      "name": "FUN_00012810",
+      "refs": [
+        {
+          "from": "00011efb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00011ed8",
+          "name": "FUN_00011ed8"
+        }
+      ]
+    },
+    {
+      "query": "12870",
+      "function": "00012870",
+      "name": "FUN_00012870",
+      "refs": [
+        {
+          "from": "0001209a",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00012088",
+          "name": "FUN_00012088"
+        },
+        {
+          "from": "000120cd",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00012088",
+          "name": "FUN_00012088"
+        }
+      ]
+    },
+    {
+      "query": "12880",
+      "function": "00012880",
+      "name": "FUN_00012880",
+      "refs": [
+        {
+          "from": "000120c6",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00012088",
+          "name": "FUN_00012088"
+        }
+      ]
+    },
+    {
+      "query": "12890",
+      "function": "00012890",
+      "name": "FUN_00012890",
+      "refs": [
+        {
+          "from": "00012092",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00012088",
+          "name": "FUN_00012088"
+        }
+      ]
+    }
+  ]
+}

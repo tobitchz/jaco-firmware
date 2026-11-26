@@ -1,0 +1,134 @@
+[
+  {
+    "start": "00005404",
+    "end": "00005424",
+    "destinations": [
+      {
+        "to": "0000542c",
+        "type": "CONDITIONAL_JUMP",
+        "from": "00005423"
+      },
+      {
+        "to": "00005425",
+        "type": "FALL_THROUGH",
+        "from": "00005423"
+      }
+    ]
+  },
+  {
+    "start": "00005425",
+    "end": "0000542b",
+    "destinations": [
+      {
+        "to": "000054e9",
+        "type": "UNCONDITIONAL_JUMP",
+        "from": "00005427"
+      }
+    ]
+  },
+  {
+    "start": "0000542c",
+    "end": "00005454",
+    "destinations": [
+      {
+        "to": "00004b10",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "0000542c"
+      },
+      {
+        "to": "00005425",
+        "type": "CONDITIONAL_JUMP",
+        "from": "00005453"
+      },
+      {
+        "to": "00005455",
+        "type": "FALL_THROUGH",
+        "from": "00005453"
+      }
+    ]
+  },
+  {
+    "start": "00005455",
+    "end": "00005476",
+    "destinations": [
+      {
+        "to": "00006a40",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "0000546d"
+      },
+      {
+        "to": "00005491",
+        "type": "CONDITIONAL_JUMP",
+        "from": "00005475"
+      },
+      {
+        "to": "00005477",
+        "type": "FALL_THROUGH",
+        "from": "00005475"
+      }
+    ]
+  },
+  {
+    "start": "00005477",
+    "end": "00005490",
+    "destinations": [
+      {
+        "to": "00006a40",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "00005487"
+      },
+      {
+        "to": "00005425",
+        "type": "CONDITIONAL_JUMP",
+        "from": "0000548f"
+      },
+      {
+        "to": "00005491",
+        "type": "FALL_THROUGH",
+        "from": "0000548f"
+      }
+    ]
+  },
+  {
+    "start": "00005491",
+    "end": "000054b7",
+    "destinations": [
+      {
+        "to": "00005425",
+        "type": "CONDITIONAL_JUMP",
+        "from": "000054b2"
+      },
+      {
+        "to": "000054b8",
+        "type": "FALL_THROUGH",
+        "from": "000054b2"
+      }
+    ]
+  },
+  {
+    "start": "000054b8",
+    "end": "000054e8",
+    "destinations": [
+      {
+        "to": "00012700",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "000054c8"
+      },
+      {
+        "to": "0000713c",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "000054e4"
+      },
+      {
+        "to": "000054e9",
+        "type": "FALL_THROUGH",
+        "from": "000054e4"
+      }
+    ]
+  },
+  {
+    "start": "000054e9",
+    "end": "000054fd",
+    "destinations": []
+  }
+]

@@ -1,0 +1,74 @@
+fff36f77 55 PUSH EBP
+fff36f78 8bec MOV EBP,ESP
+fff36f7a 83ec14 SUB ESP,0x14
+fff36f7d 56 PUSH ESI
+fff36f7e 57 PUSH EDI
+fff36f7f be80000000 MOV ESI,0x80
+fff36f84 8bd6 MOV EDX,ESI
+fff36f86 b8060e0000 MOV EAX,0xe06
+fff36f8b ef OUT DX,EAX
+fff36f8c 8d45fc LEA EAX,[EBP + -0x4]
+fff36f8f 50 PUSH EAX
+fff36f90 33ff XOR EDI,EDI
+fff36f92 57 PUSH EDI
+fff36f93 57 PUSH EDI
+fff36f94 68bcfef7ff PUSH 0xfff7febc
+fff36f99 e8f8abffff CALL 0xfff31b96
+fff36f9e 83c410 ADD ESP,0x10
+fff36fa1 85c0 TEST EAX,EAX
+fff36fa3 7d12 JGE 0xfff36fb7
+fff36fa5 b8a60e0000 MOV EAX,0xea6
+fff36faa 8bd6 MOV EDX,ESI
+fff36fac ef OUT DX,EAX
+fff36fad b80e000080 MOV EAX,0x8000000e
+fff36fb2 e980000000 JMP 0xfff37037
+fff36fb7 8d45f8 LEA EAX,[EBP + -0x8]
+fff36fba 50 PUSH EAX
+fff36fbb 8b45fc MOV EAX,dword ptr [EBP + -0x4]
+fff36fbe ff5014 CALL dword ptr [EAX + 0x14]
+fff36fc1 59 POP ECX
+fff36fc2 85c0 TEST EAX,EAX
+fff36fc4 7c64 JL 0xfff3702a
+fff36fc6 397df8 CMP dword ptr [EBP + -0x8],EDI
+fff36fc9 755f JNZ 0xfff3702a
+fff36fcb 6a07 PUSH 0x7
+fff36fcd 57 PUSH EDI
+fff36fce 8d45f4 LEA EAX,[EBP + -0xc]
+fff36fd1 50 PUSH EAX
+fff36fd2 6a06 PUSH 0x6
+fff36fd4 8d45ec LEA EAX,[EBP + -0x14]
+fff36fd7 50 PUSH EAX
+fff36fd8 8b45fc MOV EAX,dword ptr [EBP + -0x4]
+fff36fdb 57 PUSH EDI
+fff36fdc c745ec000b0000 MOV dword ptr [EBP + -0x14],0xb00
+fff36fe3 c645f002 MOV byte ptr [EBP + -0x10],0x2
+fff36fe7 c645f101 MOV byte ptr [EBP + -0xf],0x1
+fff36feb c745f404000000 MOV dword ptr [EBP + -0xc],0x4
+fff36ff2 ff10 CALL dword ptr [EAX]
+fff36ff4 8bc8 MOV ECX,EAX
+fff36ff6 83c418 ADD ESP,0x18
+fff36ff9 3bcf CMP ECX,EDI
+fff36ffb 7d0c JGE 0xfff37009
+fff36ffd b8c60e0000 MOV EAX,0xec6
+fff37002 8bd6 MOV EDX,ESI
+fff37004 ef OUT DX,EAX
+fff37005 8bc1 MOV EAX,ECX
+fff37007 eba9 JMP 0xfff36fb2
+fff37009 f745ec000000ff TEST dword ptr [EBP + -0x14],0xff000000
+fff37010 740c JZ 0xfff3701e
+fff37012 b907000080 MOV ECX,0x80000007
+fff37017 b8e60e0000 MOV EAX,0xee6
+fff3701c eb05 JMP 0xfff37023
+fff3701e b8260e0000 MOV EAX,0xe26
+fff37023 8bd6 MOV EDX,ESI
+fff37025 ef OUT DX,EAX
+fff37026 8bc1 MOV EAX,ECX
+fff37028 eb0d JMP 0xfff37037
+fff3702a 8bd6 MOV EDX,ESI
+fff3702c b8860e0000 MOV EAX,0xe86
+fff37031 ef OUT DX,EAX
+fff37032 b803000080 MOV EAX,0x80000003
+fff37037 5f POP EDI
+fff37038 5e POP ESI
+fff37039 c9 LEAVE
+fff3703a c3 RET

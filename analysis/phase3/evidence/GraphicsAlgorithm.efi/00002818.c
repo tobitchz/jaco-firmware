@@ -1,0 +1,7 @@
+
+ulonglong FUN_00002818(ulonglong param_1,byte param_2)
+
+{
+  return param_1 >> (param_2 & 0x3f);
+}
+

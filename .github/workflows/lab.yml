@@ -1,0 +1,15 @@
+name: Independent AMITSE model
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Audit publication files
+        run: python3 scripts/audit_publication.py
+      - name: Run independent C model tests
+        run: make -C analysis/phase3/amitse-lab test analyze

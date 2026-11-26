@@ -1,0 +1,73 @@
+[
+  {
+    "address": "0000db94",
+    "bytes": "4883ec28",
+    "text": "SUB RSP,0x28",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000db98"
+  },
+  {
+    "address": "0000db98",
+    "bytes": "488b05999c0000",
+    "text": "MOV RAX,qword ptr [0x00017838]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000db9f"
+  },
+  {
+    "address": "0000db9f",
+    "bytes": "488d542438",
+    "text": "LEA RDX,[RSP + 0x38]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000dba4"
+  },
+  {
+    "address": "0000dba4",
+    "bytes": "488d4c2430",
+    "text": "LEA RCX,[RSP + 0x30]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000dba9"
+  },
+  {
+    "address": "0000dba9",
+    "bytes": "ff10",
+    "text": "CALL qword ptr [RAX]",
+    "flow_type": "COMPUTED_CALL",
+    "flows": [],
+    "fallthrough": "0000dbab"
+  },
+  {
+    "address": "0000dbab",
+    "bytes": "4885c0",
+    "text": "TEST RAX,RAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000dbae"
+  },
+  {
+    "address": "0000dbae",
+    "bytes": "0f94c0",
+    "text": "SETZ AL",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000dbb1"
+  },
+  {
+    "address": "0000dbb1",
+    "bytes": "4883c428",
+    "text": "ADD RSP,0x28",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000dbb5"
+  },
+  {
+    "address": "0000dbb5",
+    "bytes": "c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

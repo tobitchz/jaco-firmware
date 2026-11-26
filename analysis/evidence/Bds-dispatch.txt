@@ -1,0 +1,12 @@
+    2417:	48 8b 05 22 19 01 00 	mov    rax,QWORD PTR [rip+0x11922]        # 0x13d40
+    241e:	33 db                	xor    ebx,ebx
+    2420:	eb 10                	jmp    0x2432
+    2422:	ff d0                	call   rax
+    2424:	48 8d 05 15 19 01 00 	lea    rax,[rip+0x11915]        # 0x13d40
+    242b:	48 ff c3             	inc    rbx
+    242e:	48 8b 04 d8          	mov    rax,QWORD PTR [rax+rbx*8]
+    2432:	48 85 c0             	test   rax,rax
+    2435:	75 eb                	jne    0x2422
+    2437:	48 83 c4 30          	add    rsp,0x30
+    243b:	5b                   	pop    rbx
+    243c:	c3                   	ret

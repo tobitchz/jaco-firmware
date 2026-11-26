@@ -1,0 +1,107 @@
+[
+  {
+    "address": "10006910",
+    "bytes": "4c89442418",
+    "text": "MOV qword ptr [RSP + 0x18],R8",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10006915"
+  },
+  {
+    "address": "10006915",
+    "bytes": "4889542410",
+    "text": "MOV qword ptr [RSP + 0x10],RDX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "1000691a"
+  },
+  {
+    "address": "1000691a",
+    "bytes": "48894c2408",
+    "text": "MOV qword ptr [RSP + 0x8],RCX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "1000691f"
+  },
+  {
+    "address": "1000691f",
+    "bytes": "4883ec38",
+    "text": "SUB RSP,0x38",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10006923"
+  },
+  {
+    "address": "10006923",
+    "bytes": "488b442450",
+    "text": "MOV RAX,qword ptr [RSP + 0x50]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10006928"
+  },
+  {
+    "address": "10006928",
+    "bytes": "4889442420",
+    "text": "MOV qword ptr [RSP + 0x20],RAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "1000692d"
+  },
+  {
+    "address": "1000692d",
+    "bytes": "4c8b4c2448",
+    "text": "MOV R9,qword ptr [RSP + 0x48]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10006932"
+  },
+  {
+    "address": "10006932",
+    "bytes": "41b806000000",
+    "text": "MOV R8D,0x6",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10006938"
+  },
+  {
+    "address": "10006938",
+    "bytes": "488b542440",
+    "text": "MOV RDX,qword ptr [RSP + 0x40]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "1000693d"
+  },
+  {
+    "address": "1000693d",
+    "bytes": "33c9",
+    "text": "XOR ECX,ECX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "1000693f"
+  },
+  {
+    "address": "1000693f",
+    "bytes": "e87cfdffff",
+    "text": "CALL 0x100066c0",
+    "flow_type": "UNCONDITIONAL_CALL",
+    "flows": [
+      "100066c0"
+    ],
+    "fallthrough": "10006944"
+  },
+  {
+    "address": "10006944",
+    "bytes": "4883c438",
+    "text": "ADD RSP,0x38",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10006948"
+  },
+  {
+    "address": "10006948",
+    "bytes": "c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

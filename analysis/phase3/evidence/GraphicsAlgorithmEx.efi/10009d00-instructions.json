@@ -1,0 +1,115 @@
+[
+  {
+    "address": "10009d00",
+    "bytes": "4889542410",
+    "text": "MOV qword ptr [RSP + 0x10],RDX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d05"
+  },
+  {
+    "address": "10009d05",
+    "bytes": "48894c2408",
+    "text": "MOV qword ptr [RSP + 0x8],RCX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d0a"
+  },
+  {
+    "address": "10009d0a",
+    "bytes": "4883ec38",
+    "text": "SUB RSP,0x38",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d0e"
+  },
+  {
+    "address": "10009d0e",
+    "bytes": "488b442440",
+    "text": "MOV RAX,qword ptr [RSP + 0x40]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d13"
+  },
+  {
+    "address": "10009d13",
+    "bytes": "4889442420",
+    "text": "MOV qword ptr [RSP + 0x20],RAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d18"
+  },
+  {
+    "address": "10009d18",
+    "bytes": "48837c242000",
+    "text": "CMP qword ptr [RSP + 0x20],0x0",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d1e"
+  },
+  {
+    "address": "10009d1e",
+    "bytes": "7412",
+    "text": "JZ 0x10009d32",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "10009d32"
+    ],
+    "fallthrough": "10009d20"
+  },
+  {
+    "address": "10009d20",
+    "bytes": "488b542448",
+    "text": "MOV RDX,qword ptr [RSP + 0x48]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d25"
+  },
+  {
+    "address": "10009d25",
+    "bytes": "488b4c2420",
+    "text": "MOV RCX,qword ptr [RSP + 0x20]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d2a"
+  },
+  {
+    "address": "10009d2a",
+    "bytes": "488b442420",
+    "text": "MOV RAX,qword ptr [RSP + 0x20]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d2f"
+  },
+  {
+    "address": "10009d2f",
+    "bytes": "ff5008",
+    "text": "CALL qword ptr [RAX + 0x8]",
+    "flow_type": "COMPUTED_CALL",
+    "flows": [],
+    "fallthrough": "10009d32"
+  },
+  {
+    "address": "10009d32",
+    "bytes": "33c0",
+    "text": "XOR EAX,EAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d34"
+  },
+  {
+    "address": "10009d34",
+    "bytes": "4883c438",
+    "text": "ADD RSP,0x38",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "10009d38"
+  },
+  {
+    "address": "10009d38",
+    "bytes": "c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

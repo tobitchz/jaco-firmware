@@ -1,0 +1,42 @@
+# Private firmware inputs and regenerated extraction output
+/7C31v11/
+/7C31v16/
+**/work/
+*.efi
+*.te
+# Ghidra text exports use module names as directories; retain those directories.
+!*.efi/
+!*.te/
+*.ffs
+*.bin
+*.rom
+*.cap
+*.110
+*.160
+*.zip
+# Ghidra databases, profiles and host builds
+**/ghidra-project/
+**/ghidra-home/
+**/ghidra-tmp/
+*.gpr
+*.rep/
+**/build/
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+# Local account state and credentials
+/.agents/
+/.codex/
+/.aws/
+.env
+.env.*
+*.pem
+*.key
+# Private full-archive manifests: use the publication manifest at the root
+/analysis/SHA256SUMS
+/analysis/phase2/SHA256SUMS
+/analysis/phase3/SHA256SUMS
+/analysis/phase3/AMITSE_LAB_SHA256SUMS
+/analysis/phase4/SHA256SUMS

@@ -1,0 +1,2 @@
+00002034 8b01 MOV EAX,dword ptr [RCX]
+00002036 c3 RET

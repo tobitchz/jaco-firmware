@@ -1,0 +1,118 @@
+[
+  {
+    "address": "0000e1a0",
+    "bytes": "4533c0",
+    "text": "XOR R8D,R8D",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1a3"
+  },
+  {
+    "address": "0000e1a3",
+    "bytes": "488bd1",
+    "text": "MOV RDX,RCX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1a6"
+  },
+  {
+    "address": "0000e1a6",
+    "bytes": "410fb7c0",
+    "text": "MOVZX EAX,R8W",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1aa"
+  },
+  {
+    "address": "0000e1aa",
+    "bytes": "493bc8",
+    "text": "CMP RCX,R8",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1ad"
+  },
+  {
+    "address": "0000e1ad",
+    "bytes": "7502",
+    "text": "JNZ 0x0000e1b1",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "0000e1b1"
+    ],
+    "fallthrough": "0000e1af"
+  },
+  {
+    "address": "0000e1af",
+    "bytes": "f3c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  },
+  {
+    "address": "0000e1b1",
+    "bytes": "66443901",
+    "text": "CMP word ptr [RCX],R8W",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1b5"
+  },
+  {
+    "address": "0000e1b5",
+    "bytes": "7411",
+    "text": "JZ 0x0000e1c8",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "0000e1c8"
+    ],
+    "fallthrough": "0000e1b7"
+  },
+  {
+    "address": "0000e1b7",
+    "bytes": "66ffc0",
+    "text": "INC AX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1ba"
+  },
+  {
+    "address": "0000e1ba",
+    "bytes": "0fb7c8",
+    "text": "MOVZX ECX,AX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1bd"
+  },
+  {
+    "address": "0000e1bd",
+    "bytes": "486bc907",
+    "text": "IMUL RCX,RCX,0x7",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1c1"
+  },
+  {
+    "address": "0000e1c1",
+    "bytes": "6644390411",
+    "text": "CMP word ptr [RCX + RDX*0x1],R8W",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000e1c6"
+  },
+  {
+    "address": "0000e1c6",
+    "bytes": "75ef",
+    "text": "JNZ 0x0000e1b7",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "0000e1b7"
+    ],
+    "fallthrough": "0000e1c8"
+  },
+  {
+    "address": "0000e1c8",
+    "bytes": "f3c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

@@ -1,0 +1,26 @@
+1000bb90 4c894c2420 MOV qword ptr [RSP + 0x20],R9
+1000bb95 4c89442418 MOV qword ptr [RSP + 0x18],R8
+1000bb9a 4889542410 MOV qword ptr [RSP + 0x10],RDX
+1000bb9f 48894c2408 MOV qword ptr [RSP + 0x8],RCX
+1000bba4 4883ec48 SUB RSP,0x48
+1000bba8 488d442430 LEA RAX,[RSP + 0x30]
+1000bbad 4889442420 MOV qword ptr [RSP + 0x20],RAX
+1000bbb2 4c8b4c2468 MOV R9,qword ptr [RSP + 0x68]
+1000bbb7 4c8b442460 MOV R8,qword ptr [RSP + 0x60]
+1000bbbc 488b542458 MOV RDX,qword ptr [RSP + 0x58]
+1000bbc1 b900020000 MOV ECX,0x200
+1000bbc6 488b05eb3b0000 MOV RAX,qword ptr [0x1000f7b8]
+1000bbcd ff5050 CALL qword ptr [RAX + 0x50]
+1000bbd0 4889442438 MOV qword ptr [RSP + 0x38],RAX
+1000bbd5 4c8b442470 MOV R8,qword ptr [RSP + 0x70]
+1000bbda 488b542430 MOV RDX,qword ptr [RSP + 0x30]
+1000bbdf 488b4c2450 MOV RCX,qword ptr [RSP + 0x50]
+1000bbe4 488b05cd3b0000 MOV RAX,qword ptr [0x1000f7b8]
+1000bbeb ff90a8000000 CALL qword ptr [RAX + 0xa8]
+1000bbf1 4889442438 MOV qword ptr [RSP + 0x38],RAX
+1000bbf6 488b4c2430 MOV RCX,qword ptr [RSP + 0x30]
+1000bbfb 488b05b63b0000 MOV RAX,qword ptr [0x1000f7b8]
+1000bc02 ff5068 CALL qword ptr [RAX + 0x68]
+1000bc05 488b442430 MOV RAX,qword ptr [RSP + 0x30]
+1000bc0a 4883c448 ADD RSP,0x48
+1000bc0e c3 RET

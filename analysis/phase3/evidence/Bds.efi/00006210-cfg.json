@@ -1,0 +1,93 @@
+[
+  {
+    "start": "00006210",
+    "end": "00006220",
+    "destinations": [
+      {
+        "to": "00006256",
+        "type": "CONDITIONAL_JUMP",
+        "from": "0000621f"
+      },
+      {
+        "to": "00006221",
+        "type": "FALL_THROUGH",
+        "from": "0000621f"
+      }
+    ]
+  },
+  {
+    "start": "00006221",
+    "end": "0000622c",
+    "destinations": [
+      {
+        "to": "00006239",
+        "type": "CONDITIONAL_JUMP",
+        "from": "0000622b"
+      },
+      {
+        "to": "0000622d",
+        "type": "FALL_THROUGH",
+        "from": "0000622b"
+      }
+    ]
+  },
+  {
+    "start": "0000622d",
+    "end": "00006238",
+    "destinations": [
+      {
+        "to": "0000627b",
+        "type": "UNCONDITIONAL_JUMP",
+        "from": "00006237"
+      }
+    ]
+  },
+  {
+    "start": "00006239",
+    "end": "00006255",
+    "destinations": [
+      {
+        "to": "0000627b",
+        "type": "UNCONDITIONAL_JUMP",
+        "from": "00006254"
+      }
+    ]
+  },
+  {
+    "start": "00006256",
+    "end": "0000625f",
+    "destinations": [
+      {
+        "to": "0000618c",
+        "type": "UNCONDITIONAL_CALL",
+        "from": "00006256"
+      },
+      {
+        "to": "0000627b",
+        "type": "CONDITIONAL_JUMP",
+        "from": "0000625e"
+      },
+      {
+        "to": "00006260",
+        "type": "FALL_THROUGH",
+        "from": "0000625e"
+      }
+    ]
+  },
+  {
+    "start": "00006260",
+    "end": "0000627a",
+    "destinations": [
+      {
+        "to": "0000627b",
+        "type": "FALL_THROUGH",
+        "from": "00006279"
+      }
+    ]
+  },
+  {
+    "start": "0000627b",
+    "end": "00006280",
+    "destinations": []
+  }
+]

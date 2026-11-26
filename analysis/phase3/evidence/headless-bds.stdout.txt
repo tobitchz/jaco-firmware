@@ -1,0 +1,121 @@
+[0.004s][warning][cds] Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "ghidra.GhidraClassLoader"). To use archived non-system classes, this property must not be set
+INFO  Using log config file: jar:file:/var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: analysis/phase3/evidence/ghidra-bds.log (LoggingInitialization)  
+INFO  Loading user preferences: analysis/phase3/ghidra-home/.config/ghidra/ghidra_12.1.2_FLATPAK/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (935 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: analysis/phase3/ghidra-tmp/usuario-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (1880 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 59 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    analysis/phase3/scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Processors/Atmel/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: analysis/phase3/ghidra-project/BdsArchitecture (HeadlessAnalyzer)  
+INFO  Creating project: analysis/phase3/ghidra-project/BdsArchitecture (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: analysis/phase3/ghidra-project/BdsArchitecture (HeadlessAnalyzer)  
+INFO  IMPORTING: file://analysis/work/fv_00490000/8F4B8F82/Bds.efi (HeadlessAnalyzer)  
+WARN  Unusual file alignment: 0x20 (OptionalHeader)  
+INFO  Using Loader: Portable Executable (PE) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:64:default:windows (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+WARN  Unusual file alignment: 0x20 (OptionalHeader)  
+WARN  File and section alignments identical - possible driver or sectionless image (PeLoader)  
+INFO  Additional info:
+Loading file://analysis/work/fv_00490000/8F4B8F82/Bds.efi?MD5=406ab0a570efbec6bc3c28087c875f95...
+------------------------------------------------
+
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file://analysis/work/fv_00490000/8F4B8F82/Bds.efi (HeadlessAnalyzer)  
+WARN  Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn (NoReturnFunctionAnalyzer)  
+WARN  Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /var/lib/flatpak/app/org.ghidra_sre.Ghidra/x86_64/stable/87718b5091fe9ce604cc5a2ae0cfb80cc9af2ef18ab3c1830e923fae61733194/files/lib/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn (NoReturnFunctionAnalyzer)  
+INFO  Skipping PDB processing: missing PDB information in program metadata (PdbUniversalAnalyzer)  
+INFO  Packed database cache: analysis/phase3/ghidra-tmp/usuario-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: windows_vs12_64 (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.293 secs
+    Apply Data Archives                        0.781 secs
+    Call Convention ID                         0.001 secs
+    Call-Fixup Installer                       0.004 secs
+    Create Address Tables                      0.029 secs
+    Create Address Tables - One Time           0.032 secs
+    Create Function                            0.126 secs
+    Data Reference                             0.125 secs
+    Decompiler Parameter ID                    1.414 secs
+    Decompiler Switch Analysis                 1.282 secs
+    Demangler Microsoft                        0.010 secs
+    Disassemble                                0.419 secs
+    Disassemble Entry Points                   0.122 secs
+    Embedded Media                             0.017 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.169 secs
+    Function Start Search                      0.008 secs
+    Non-Returning Functions - Discovered       0.030 secs
+    Non-Returning Functions - Known            0.003 secs
+    PDB Universal                              0.002 secs
+    Reference                                  0.136 secs
+    Shared Return Calls                        0.055 secs
+    Stack                                      0.413 secs
+    Subroutine References                      0.233 secs
+    Subroutine References - One Time           0.002 secs
+    WindowsResourceReference                   3.655 secs
+    x86 Constant Reference Analyzer            0.715 secs
+-----------------------------------------------------
+     Total Time   10 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file://analysis/work/fv_00490000/8F4B8F82/Bds.efi (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportPhase3.java 'analysis/phase3/evidence' 'ALL' '13d40,13f78,13f68,13f70,141f0,14268,15df0,15df8,15de8,15d48'  (HeadlessAnalyzer)  
+INFO  SCRIPT: analysis/phase3/scripts/ExportPhase3.java (HeadlessAnalyzer)  
+INFO  ExportPhase3.java> EXPORT Bds.efi functions=265 (GhidraScript)  
+INFO  ExportPhase3.java> EXPORT COMPLETE analysis/phase3/evidence/Bds.efi (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file://analysis/work/fv_00490000/8F4B8F82/Bds.efi (HeadlessAnalyzer)  
+INFO  -----------------------------------------------------
+    Call Convention ID                         0.001 secs
+    Call-Fixup Installer                       0.001 secs
+    Decompiler Parameter ID                    1.032 secs
+    Decompiler Switch Analysis                 0.000 secs
+    Function Start Search                      0.000 secs
+    Non-Returning Functions - Discovered       0.000 secs
+    Reference                                  0.001 secs
+    Shared Return Calls                        0.003 secs
+    Stack                                      0.091 secs
+    Subroutine References                      0.000 secs
+    WindowsResourceReference                   1.566 secs
+    x86 Constant Reference Analyzer            0.005 secs
+-----------------------------------------------------
+     Total Time   2 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Post-analysis succeeded for file: file://analysis/work/fv_00490000/8F4B8F82/Bds.efi (HeadlessAnalyzer)  
+INFO  /Bds.efi: file created (usuario) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /Bds.efi (BdsArchitecture:/Bds.efi) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

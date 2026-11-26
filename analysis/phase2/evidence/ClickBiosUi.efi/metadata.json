@@ -1,0 +1,38 @@
+{
+  "program": "ClickBiosUi.efi",
+  "image_base": "00000000",
+  "language": "x86:LE:64:default",
+  "compiler_spec": "windows",
+  "executable_sha256": "ca689340ae1b705443eac346d699c9547a10b1806791c0b9693f652f816bd91b",
+  "executable_path": "analysis/work/fv_00490000/70718A53/ClickBiosUi.efi",
+  "selected_functions": [
+    {
+      "query": "18dd0",
+      "function": "00018dd0",
+      "name": "entry",
+      "refs": [
+        {
+          "from": "000000e8",
+          "type": "DATA"
+        },
+        {
+          "from": "Entry Point",
+          "type": "EXTERNAL"
+        }
+      ]
+    },
+    {
+      "query": "197c0",
+      "function": "000197c0",
+      "name": "FUN_000197c0",
+      "refs": [
+        {
+          "from": "00018deb",
+          "type": "UNCONDITIONAL_CALL",
+          "function": "00018dd0",
+          "name": "entry"
+        }
+      ]
+    }
+  ]
+}

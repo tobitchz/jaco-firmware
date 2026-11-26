@@ -1,0 +1,68 @@
+fff32beb 55 PUSH EBP
+fff32bec 8bec MOV EBP,ESP
+fff32bee 83ec0c SUB ESP,0xc
+fff32bf1 53 PUSH EBX
+fff32bf2 56 PUSH ESI
+fff32bf3 6a20 PUSH 0x20
+fff32bf5 6af8 PUSH -0x8
+fff32bf7 6a30 PUSH 0x30
+fff32bf9 beb8000000 MOV ESI,0xb8
+fff32bfe 56 PUSH ESI
+fff32bff c645ff00 MOV byte ptr [EBP + -0x1],0x0
+fff32c03 e8552a0000 CALL 0xfff3565d
+fff32c08 6a00 PUSH 0x0
+fff32c0a 68fffff0ff PUSH 0xfff0ffff
+fff32c0f 6a08 PUSH 0x8
+fff32c11 56 PUSH ESI
+fff32c12 e8462a0000 CALL 0xfff3565d
+fff32c17 8d45f8 LEA EAX,[EBP + -0x8]
+fff32c1a 50 PUSH EAX
+fff32c1b 68bcfcf7ff PUSH 0xfff7fcbc
+fff32c20 ff7508 PUSH dword ptr [EBP + 0x8]
+fff32c23 e8de2f0000 CALL 0xfff35c06
+fff32c28 8b45f8 MOV EAX,dword ptr [EBP + -0x8]
+fff32c2b 8b581c MOV EBX,dword ptr [EAX + 0x1c]
+fff32c2e 80e301 AND BL,0x1
+fff32c31 83c42c ADD ESP,0x2c
+fff32c34 fecb DEC BL
+fff32c36 f6db NEG BL
+fff32c38 1adb SBB BL,BL
+fff32c3a fec3 INC BL
+fff32c3c 754f JNZ 0xfff32c8d
+fff32c3e 56 PUSH ESI
+fff32c3f 6a04 PUSH 0x4
+fff32c41 58 POP EAX
+fff32c42 50 PUSH EAX
+fff32c43 8d55f4 LEA EDX,[EBP + -0xc]
+fff32c46 59 POP ECX
+fff32c47 e83e290000 CALL 0xfff3558a
+fff32c4c f745f400060000 TEST dword ptr [EBP + -0xc],0x600
+fff32c53 59 POP ECX
+fff32c54 6a00 PUSH 0x0
+fff32c56 0f9545ff SETNZ byte ptr [EBP + -0x1]
+fff32c5a 6aef PUSH -0x11
+fff32c5c 6a04 PUSH 0x4
+fff32c5e 56 PUSH ESI
+fff32c5f e8f9290000 CALL 0xfff3565d
+fff32c64 83c410 ADD ESP,0x10
+fff32c67 6a01 PUSH 0x1
+fff32c69 6aff PUSH -0x1
+fff32c6b 6a04 PUSH 0x4
+fff32c6d 56 PUSH ESI
+fff32c6e e8ea290000 CALL 0xfff3565d
+fff32c73 83c410 ADD ESP,0x10
+fff32c76 84db TEST BL,BL
+fff32c78 7505 JNZ 0xfff32c7f
+fff32c7a 385dff CMP byte ptr [EBP + -0x1],BL
+fff32c7d 740a JZ 0xfff32c89
+fff32c7f c705d00500fe00000080 MOV dword ptr [0xfe0005d0],0x80000000
+fff32c89 5e POP ESI
+fff32c8a 5b POP EBX
+fff32c8b c9 LEAVE
+fff32c8c c3 RET
+fff32c8d ba80000000 MOV EDX,0x80
+fff32c92 b84c0b0000 MOV EAX,0xb4c
+fff32c97 ef OUT DX,EAX
+fff32c98 6a10 PUSH 0x10
+fff32c9a 6aff PUSH -0x1
+fff32c9c ebbe JMP 0xfff32c5c

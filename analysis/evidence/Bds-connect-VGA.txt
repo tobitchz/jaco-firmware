@@ -1,0 +1,88 @@
+    178c:	40 53                	rex push rbx
+    178e:	56                   	push   rsi
+    178f:	57                   	push   rdi
+    1790:	48 83 ec 40          	sub    rsp,0x40
+    1794:	48 8d 44 24 68       	lea    rax,[rsp+0x68]
+    1799:	33 ff                	xor    edi,edi
+    179b:	4c 8d 4c 24 30       	lea    r9,[rsp+0x30]
+    17a0:	48 89 44 24 20       	mov    QWORD PTR [rsp+0x20],rax
+    17a5:	48 8b 05 44 46 01 00 	mov    rax,QWORD PTR [rip+0x14644]        # 0x15df0
+    17ac:	48 8d 15 ed 11 01 00 	lea    rdx,[rip+0x111ed]        # 0x129a0
+    17b3:	8d 4f 02             	lea    ecx,[rdi+0x2]
+    17b6:	45 33 c0             	xor    r8d,r8d
+    17b9:	33 f6                	xor    esi,esi
+    17bb:	ff 90 38 01 00 00    	call   QWORD PTR [rax+0x138]
+    17c1:	48 85 c0             	test   rax,rax
+    17c4:	0f 88 14 01 00 00    	js     0x18de
+    17ca:	33 db                	xor    ebx,ebx
+    17cc:	48 39 5c 24 30       	cmp    QWORD PTR [rsp+0x30],rbx
+    17d1:	0f 86 d0 00 00 00    	jbe    0x18a7
+    17d7:	48 8b 4c 24 68       	mov    rcx,QWORD PTR [rsp+0x68]
+    17dc:	48 8b 05 0d 46 01 00 	mov    rax,QWORD PTR [rip+0x1460d]        # 0x15df0
+    17e3:	4c 8d 44 24 70       	lea    r8,[rsp+0x70]
+    17e8:	48 8b 0c d9          	mov    rcx,QWORD PTR [rcx+rbx*8]
+    17ec:	48 8d 15 ad 11 01 00 	lea    rdx,[rip+0x111ad]        # 0x129a0
+    17f3:	ff 90 98 00 00 00    	call   QWORD PTR [rax+0x98]
+    17f9:	48 85 c0             	test   rax,rax
+    17fc:	0f 88 97 00 00 00    	js     0x1899
+    1802:	33 d2                	xor    edx,edx
+    1804:	48 8d 44 24 60       	lea    rax,[rsp+0x60]
+    1809:	48 89 44 24 20       	mov    QWORD PTR [rsp+0x20],rax
+    180e:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1813:	44 8d 4a 01          	lea    r9d,[rdx+0x1]
+    1817:	44 8d 42 0b          	lea    r8d,[rdx+0xb]
+    181b:	48 8b c8             	mov    rcx,rax
+    181e:	ff 50 30             	call   QWORD PTR [rax+0x30]
+    1821:	48 85 c0             	test   rax,rax
+    1824:	78 73                	js     0x1899
+    1826:	80 7c 24 60 03       	cmp    BYTE PTR [rsp+0x60],0x3
+    182b:	75 6c                	jne    0x1899
+    182d:	48 8b 4c 24 68       	mov    rcx,QWORD PTR [rsp+0x68]
+    1832:	48 8b 05 b7 45 01 00 	mov    rax,QWORD PTR [rip+0x145b7]        # 0x15df0
+    1839:	4c 8d 44 24 78       	lea    r8,[rsp+0x78]
+    183e:	48 8b 0c d9          	mov    rcx,QWORD PTR [rcx+rbx*8]
+    1842:	48 8d 15 97 11 01 00 	lea    rdx,[rip+0x11197]        # 0x129e0
+    1849:	ff 90 98 00 00 00    	call   QWORD PTR [rax+0x98]
+    184f:	48 85 c0             	test   rax,rax
+    1852:	78 45                	js     0x1899
+    1854:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1859:	4c 8d 4c 24 38       	lea    r9,[rsp+0x38]
+    185e:	45 33 c0             	xor    r8d,r8d
+    1861:	48 8b c8             	mov    rcx,rax
+    1864:	33 d2                	xor    edx,edx
+    1866:	ff 50 78             	call   QWORD PTR [rax+0x78]
+    1869:	48 85 c0             	test   rax,rax
+    186c:	78 1b                	js     0x1889
+    186e:	48 0f ba 64 24 38 0d 	bt     QWORD PTR [rsp+0x38],0xd
+    1875:	73 12                	jae    0x1889
+    1877:	48 8b 54 24 78       	mov    rdx,QWORD PTR [rsp+0x78]
+    187c:	48 8b cf             	mov    rcx,rdi
+    187f:	e8 a0 ee ff ff       	call   0x724
+    1884:	48 8b f8             	mov    rdi,rax
+    1887:	eb 10                	jmp    0x1899
+    1889:	48 8b 54 24 78       	mov    rdx,QWORD PTR [rsp+0x78]
+    188e:	48 8b ce             	mov    rcx,rsi
+    1891:	e8 8e ee ff ff       	call   0x724
+    1896:	48 8b f0             	mov    rsi,rax
+    1899:	48 ff c3             	inc    rbx
+    189c:	48 3b 5c 24 30       	cmp    rbx,QWORD PTR [rsp+0x30]
+    18a1:	0f 82 30 ff ff ff    	jb     0x17d7
+    18a7:	48 8b 05 42 45 01 00 	mov    rax,QWORD PTR [rip+0x14542]        # 0x15df0
+    18ae:	48 8b 4c 24 68       	mov    rcx,QWORD PTR [rsp+0x68]
+    18b3:	ff 50 48             	call   QWORD PTR [rax+0x48]
+    18b6:	48 8b d7             	mov    rdx,rdi
+    18b9:	48 8b ce             	mov    rcx,rsi
+    18bc:	e8 63 ee ff ff       	call   0x724
+    18c1:	48 8b d8             	mov    rbx,rax
+    18c4:	48 85 c0             	test   rax,rax
+    18c7:	74 15                	je     0x18de
+    18c9:	48 8b c8             	mov    rcx,rax
+    18cc:	e8 3f ed ff ff       	call   0x610
+    18d1:	48 8b 05 18 45 01 00 	mov    rax,QWORD PTR [rip+0x14518]        # 0x15df0
+    18d8:	48 8b cb             	mov    rcx,rbx
+    18db:	ff 50 48             	call   QWORD PTR [rax+0x48]
+    18de:	48 83 c4 40          	add    rsp,0x40
+    18e2:	5f                   	pop    rdi
+    18e3:	5e                   	pop    rsi
+    18e4:	5b                   	pop    rbx
+    18e5:	c3                   	ret

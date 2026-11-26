@@ -1,0 +1,104 @@
+[
+  {
+    "address": "00009fe4",
+    "bytes": "4883ec28",
+    "text": "SUB RSP,0x28",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00009fe8"
+  },
+  {
+    "address": "00009fe8",
+    "bytes": "4885c9",
+    "text": "TEST RCX,RCX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00009feb"
+  },
+  {
+    "address": "00009feb",
+    "bytes": "7414",
+    "text": "JZ 0x0000a001",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "0000a001"
+    ],
+    "fallthrough": "00009fed"
+  },
+  {
+    "address": "00009fed",
+    "bytes": "488d15dcac0000",
+    "text": "LEA RDX,[0x14cd0]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00009ff4"
+  },
+  {
+    "address": "00009ff4",
+    "bytes": "e8f3feffff",
+    "text": "CALL 0x00009eec",
+    "flow_type": "UNCONDITIONAL_CALL",
+    "flows": [
+      "00009eec"
+    ],
+    "fallthrough": "00009ff9"
+  },
+  {
+    "address": "00009ff9",
+    "bytes": "84c0",
+    "text": "TEST AL,AL",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00009ffb"
+  },
+  {
+    "address": "00009ffb",
+    "bytes": "7404",
+    "text": "JZ 0x0000a001",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "0000a001"
+    ],
+    "fallthrough": "00009ffd"
+  },
+  {
+    "address": "00009ffd",
+    "bytes": "b001",
+    "text": "MOV AL,0x1",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00009fff"
+  },
+  {
+    "address": "00009fff",
+    "bytes": "eb02",
+    "text": "JMP 0x0000a003",
+    "flow_type": "UNCONDITIONAL_JUMP",
+    "flows": [
+      "0000a003"
+    ]
+  },
+  {
+    "address": "0000a001",
+    "bytes": "32c0",
+    "text": "XOR AL,AL",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000a003"
+  },
+  {
+    "address": "0000a003",
+    "bytes": "4883c428",
+    "text": "ADD RSP,0x28",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0000a007"
+  },
+  {
+    "address": "0000a007",
+    "bytes": "c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "headless": {
+    "pattern": "headless",
+    "question_prompt_hits": [],
+    "artifact_string_hits": []
+  },
+  "VGA detection": {
+    "pattern": "vga.{0,30}detect|detect.{0,30}vga",
+    "question_prompt_hits": [],
+    "artifact_string_hits": []
+  },
+  "halt on error": {
+    "pattern": "halt.{0,20}error|error.{0,20}halt",
+    "question_prompt_hits": [],
+    "artifact_string_hits": [
+      {
+        "path": "analysis/work/fv_00490000/B1DA0ADF/AMITSE.efi",
+        "offset": "0x75b8a3",
+        "encoding": "utf-16le",
+        "text": "Fatal Error...System Halted."
+      }
+    ]
+  },
+  "wait F1": {
+    "pattern": "wait.{0,40}f1|f1.{0,40}error",
+    "question_prompt_hits": [],
+    "artifact_string_hits": []
+  },
+  "serial redirection": {
+    "pattern": "console.{0,25}redirect|serial.{0,25}redirect",
+    "question_prompt_hits": [],
+    "artifact_string_hits": []
+  }
+}

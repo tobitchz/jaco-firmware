@@ -1,0 +1,7 @@
+1000bde0 4889542410 MOV qword ptr [RSP + 0x10],RDX
+1000bde5 48894c2408 MOV qword ptr [RSP + 0x8],RCX
+1000bdea 488b442410 MOV RAX,qword ptr [RSP + 0x10]
+1000bdef 0fb6c8 MOVZX ECX,AL
+1000bdf2 488b442408 MOV RAX,qword ptr [RSP + 0x8]
+1000bdf7 48d3e8 SHR RAX,CL
+1000bdfa c3 RET

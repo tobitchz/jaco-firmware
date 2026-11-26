@@ -1,0 +1,21 @@
+
+void FUN_000022a0(void)
+
+{
+  longlong lVar1;
+  undefined8 *puStackX_8;
+  undefined8 auStackX_10 [3];
+  
+  puStackX_8 = (undefined8 *)0x0;
+  auStackX_10[0] = 0;
+  (**(code **)(DAT_00015df8 + 0x58))(u_BootOptionSupport_00014530,&DAT_000141e0,6,4,&DAT_00013b94);
+  (**(code **)(DAT_00015df8 + 0x58))
+            (u_OsIndicationsSupported_00014558,&DAT_000141e0,6,8,&DAT_000141d0);
+  (**(code **)(DAT_00015df0 + 0x80))(auStackX_10,&DAT_00012a40,0,&DAT_00014268);
+  lVar1 = (**(code **)(DAT_00015df0 + 0x140))(&DAT_000141f0,0,&puStackX_8);
+  if (-1 < lVar1) {
+    (*(code *)*puStackX_8)();
+  }
+  return;
+}
+

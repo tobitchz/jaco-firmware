@@ -1,0 +1,97 @@
+[
+  {
+    "address": "00002b4c",
+    "bytes": "4053",
+    "text": "PUSH RBX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b4e"
+  },
+  {
+    "address": "00002b4e",
+    "bytes": "4883ec20",
+    "text": "SUB RSP,0x20",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b52"
+  },
+  {
+    "address": "00002b52",
+    "bytes": "488b0587430000",
+    "text": "MOV RAX,qword ptr [0x00006ee0]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b59"
+  },
+  {
+    "address": "00002b59",
+    "bytes": "8ad9",
+    "text": "MOV BL,CL",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b5b"
+  },
+  {
+    "address": "00002b5b",
+    "bytes": "b910000000",
+    "text": "MOV ECX,0x10",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b60"
+  },
+  {
+    "address": "00002b60",
+    "bytes": "ff5018",
+    "text": "CALL qword ptr [RAX + 0x18]",
+    "flow_type": "COMPUTED_CALL",
+    "flows": [],
+    "fallthrough": "00002b63"
+  },
+  {
+    "address": "00002b63",
+    "bytes": "881d68430000",
+    "text": "MOV byte ptr [0x00006ed1],BL",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b69"
+  },
+  {
+    "address": "00002b69",
+    "bytes": "488bc8",
+    "text": "MOV RCX,RAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b6c"
+  },
+  {
+    "address": "00002b6c",
+    "bytes": "488b056d430000",
+    "text": "MOV RAX,qword ptr [0x00006ee0]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b73"
+  },
+  {
+    "address": "00002b73",
+    "bytes": "4883c420",
+    "text": "ADD RSP,0x20",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b77"
+  },
+  {
+    "address": "00002b77",
+    "bytes": "5b",
+    "text": "POP RBX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00002b78"
+  },
+  {
+    "address": "00002b78",
+    "bytes": "48ff6020",
+    "text": "JMP qword ptr [RAX + 0x20]",
+    "flow_type": "COMPUTED_JUMP",
+    "flows": []
+  }
+]

@@ -1,0 +1,179 @@
+[
+  {
+    "address": "00013788",
+    "bytes": "48895c2408",
+    "text": "MOV qword ptr [RSP + 0x8],RBX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0001378d"
+  },
+  {
+    "address": "0001378d",
+    "bytes": "57",
+    "text": "PUSH RDI",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0001378e"
+  },
+  {
+    "address": "0001378e",
+    "bytes": "4883ec20",
+    "text": "SUB RSP,0x20",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00013792"
+  },
+  {
+    "address": "00013792",
+    "bytes": "b904000000",
+    "text": "MOV ECX,0x4",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "00013797"
+  },
+  {
+    "address": "00013797",
+    "bytes": "498bf8",
+    "text": "MOV RDI,R8",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0001379a"
+  },
+  {
+    "address": "0001379a",
+    "bytes": "488bda",
+    "text": "MOV RBX,RDX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "0001379d"
+  },
+  {
+    "address": "0001379d",
+    "bytes": "e886ffffff",
+    "text": "CALL 0x00013728",
+    "flow_type": "UNCONDITIONAL_CALL",
+    "flows": [
+      "00013728"
+    ],
+    "fallthrough": "000137a2"
+  },
+  {
+    "address": "000137a2",
+    "bytes": "4885c0",
+    "text": "TEST RAX,RAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137a5"
+  },
+  {
+    "address": "000137a5",
+    "bytes": "7418",
+    "text": "JZ 0x000137bf",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "000137bf"
+    ],
+    "fallthrough": "000137a7"
+  },
+  {
+    "address": "000137a7",
+    "bytes": "4885db",
+    "text": "TEST RBX,RBX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137aa"
+  },
+  {
+    "address": "000137aa",
+    "bytes": "7413",
+    "text": "JZ 0x000137bf",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "000137bf"
+    ],
+    "fallthrough": "000137ac"
+  },
+  {
+    "address": "000137ac",
+    "bytes": "483bc7",
+    "text": "CMP RAX,RDI",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137af"
+  },
+  {
+    "address": "000137af",
+    "bytes": "740e",
+    "text": "JZ 0x000137bf",
+    "flow_type": "CONDITIONAL_JUMP",
+    "flows": [
+      "000137bf"
+    ],
+    "fallthrough": "000137b1"
+  },
+  {
+    "address": "000137b1",
+    "bytes": "4c8bc3",
+    "text": "MOV R8,RBX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137b4"
+  },
+  {
+    "address": "000137b4",
+    "bytes": "488bd7",
+    "text": "MOV RDX,RDI",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137b7"
+  },
+  {
+    "address": "000137b7",
+    "bytes": "488bc8",
+    "text": "MOV RCX,RAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137ba"
+  },
+  {
+    "address": "000137ba",
+    "bytes": "e8010a0000",
+    "text": "CALL 0x000141c0",
+    "flow_type": "UNCONDITIONAL_CALL",
+    "flows": [
+      "000141c0"
+    ],
+    "fallthrough": "000137bf"
+  },
+  {
+    "address": "000137bf",
+    "bytes": "488b5c2430",
+    "text": "MOV RBX,qword ptr [RSP + 0x30]",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137c4"
+  },
+  {
+    "address": "000137c4",
+    "bytes": "4883c420",
+    "text": "ADD RSP,0x20",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137c8"
+  },
+  {
+    "address": "000137c8",
+    "bytes": "5f",
+    "text": "POP RDI",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "000137c9"
+  },
+  {
+    "address": "000137c9",
+    "bytes": "c3",
+    "text": "RET",
+    "flow_type": "TERMINATOR",
+    "flows": []
+  }
+]

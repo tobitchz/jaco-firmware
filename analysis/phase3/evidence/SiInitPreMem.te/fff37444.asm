@@ -1,0 +1,50 @@
+fff37444 55 PUSH EBP
+fff37445 8bec MOV EBP,ESP
+fff37447 51 PUSH ECX
+fff37448 33d2 XOR EDX,EDX
+fff3744a 53 PUSH EBX
+fff3744b 8955fc MOV dword ptr [EBP + -0x4],EDX
+fff3744e e833dcffff CALL 0xfff35086
+fff37453 8d45fc LEA EAX,[EBP + -0x4]
+fff37456 50 PUSH EAX
+fff37457 52 PUSH EDX
+fff37458 52 PUSH EDX
+fff37459 68ccfef7ff PUSH 0xfff7fecc
+fff3745e e833a7ffff CALL 0xfff31b96
+fff37463 b8aca00fe0 MOV EAX,0xe00fa0ac
+fff37468 8b00 MOV EAX,dword ptr [EAX]
+fff3746a 25ffffebff AND EAX,0xffebffff
+fff3746f 83c410 ADD ESP,0x10
+fff37472 a3aca00fe0 MOV [0xe00fa0ac],EAX
+fff37477 baf90c0000 MOV EDX,0xcf9
+fff3747c ec IN AL,DX
+fff3747d 24f1 AND AL,0xf1
+fff3747f 8ad8 MOV BL,AL
+fff37481 0fb64508 MOVZX EAX,byte ptr [EBP + 0x8]
+fff37485 48 DEC EAX
+fff37486 7428 JZ 0xfff374b0
+fff37488 48 DEC EAX
+fff37489 7418 JZ 0xfff374a3
+fff3748b 83e804 SUB EAX,0x4
+fff3748e 7523 JNZ 0xfff374b3
+fff37490 b8ac800fe0 MOV EAX,0xe00f80ac
+fff37495 8b00 MOV EAX,dword ptr [EAX]
+fff37497 0d00001000 OR EAX,0x100000
+fff3749c a3ac800fe0 MOV [0xe00f80ac],EAX
+fff374a1 eb08 JMP 0xfff374ab
+fff374a3 8b45fc MOV EAX,dword ptr [EBP + -0x4]
+fff374a6 6a02 PUSH 0x2
+fff374a8 ff10 CALL dword ptr [EAX]
+fff374aa 59 POP ECX
+fff374ab 80cb0e OR BL,0xe
+fff374ae eb03 JMP 0xfff374b3
+fff374b0 80cb06 OR BL,0x6
+fff374b3 8b45fc MOV EAX,dword ptr [EBP + -0x4]
+fff374b6 ff500c CALL dword ptr [EAX + 0xc]
+fff374b9 baf90c0000 MOV EDX,0xcf9
+fff374be 8ac3 MOV AL,BL
+fff374c0 ee OUT DX,AL
+fff374c1 33c0 XOR EAX,EAX
+fff374c3 5b POP EBX
+fff374c4 c9 LEAVE
+fff374c5 c3 RET

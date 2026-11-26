@@ -1,0 +1,78 @@
+ffe3b607 55 PUSH EBP
+ffe3b608 8bec MOV EBP,ESP
+ffe3b60a 83ec0c SUB ESP,0xc
+ffe3b60d 53 PUSH EBX
+ffe3b60e 57 PUSH EDI
+ffe3b60f 8bf8 MOV EDI,EAX
+ffe3b611 bb80000000 MOV EBX,0x80
+ffe3b616 8bd3 MOV EDX,EBX
+ffe3b618 b8200c0000 MOV EAX,0xc20
+ffe3b61d ef OUT DX,EAX
+ffe3b61e 8d45fc LEA EAX,[EBP + -0x4]
+ffe3b621 50 PUSH EAX
+ffe3b622 68e85ae4ff PUSH 0xffe45ae8
+ffe3b627 e87cfffeff CALL 0xffe2b5a8
+ffe3b62c 8d45f8 LEA EAX,[EBP + -0x8]
+ffe3b62f 50 PUSH EAX
+ffe3b630 68f85ae4ff PUSH 0xffe45af8
+ffe3b635 e86efffeff CALL 0xffe2b5a8
+ffe3b63a 8bd3 MOV EDX,EBX
+ffe3b63c b8210c0000 MOV EAX,0xc21
+ffe3b641 ef OUT DX,EAX
+ffe3b642 8b45fc MOV EAX,dword ptr [EBP + -0x4]
+ffe3b645 8b401c MOV EAX,dword ptr [EAX + 0x1c]
+ffe3b648 8bc8 MOV ECX,EAX
+ffe3b64a c1e903 SHR ECX,0x3
+ffe3b64d 83e101 AND ECX,0x1
+ffe3b650 c1e802 SHR EAX,0x2
+ffe3b653 51 PUSH ECX
+ffe3b654 83e001 AND EAX,0x1
+ffe3b657 50 PUSH EAX
+ffe3b658 e8243f0000 CALL 0xffe3f581
+ffe3b65d 83c418 ADD ESP,0x18
+ffe3b660 8bd3 MOV EDX,EBX
+ffe3b662 b8220c0000 MOV EAX,0xc22
+ffe3b667 ef OUT DX,EAX
+ffe3b668 8bcf MOV ECX,EDI
+ffe3b66a e803f1ffff CALL 0xffe3a772
+ffe3b66f 8bd3 MOV EDX,EBX
+ffe3b671 b8230c0000 MOV EAX,0xc23
+ffe3b676 ef OUT DX,EAX
+ffe3b677 8bc7 MOV EAX,EDI
+ffe3b679 e82ef3ffff CALL 0xffe3a9ac
+ffe3b67e 8bd3 MOV EDX,EBX
+ffe3b680 b8240c0000 MOV EAX,0xc24
+ffe3b685 ef OUT DX,EAX
+ffe3b686 8bcf MOV ECX,EDI
+ffe3b688 e85ef8ffff CALL 0xffe3aeeb
+ffe3b68d 8b45f8 MOV EAX,dword ptr [EBP + -0x8]
+ffe3b690 f6401e01 TEST byte ptr [EAX + 0x1e],0x1
+ffe3b694 752b JNZ 0xffe3b6c1
+ffe3b696 33c0 XOR EAX,EAX
+ffe3b698 50 PUSH EAX
+ffe3b699 8d4df4 LEA ECX,[EBP + -0xc]
+ffe3b69c 51 PUSH ECX
+ffe3b69d 50 PUSH EAX
+ffe3b69e 50 PUSH EAX
+ffe3b69f 6a01 PUSH 0x1
+ffe3b6a1 e8510a0000 CALL 0xffe3c0f7
+ffe3b6a6 83c414 ADD ESP,0x14
+ffe3b6a9 845df4 TEST byte ptr [EBP + -0xc],BL
+ffe3b6ac 7413 JZ 0xffe3b6c1
+ffe3b6ae 8bd3 MOV EDX,EBX
+ffe3b6b0 b8250c0000 MOV EAX,0xc25
+ffe3b6b5 ef OUT DX,EAX
+ffe3b6b6 ff7508 PUSH dword ptr [EBP + 0x8]
+ffe3b6b9 8bc7 MOV EAX,EDI
+ffe3b6bb e83afdffff CALL 0xffe3b3fa
+ffe3b6c0 59 POP ECX
+ffe3b6c1 57 PUSH EDI
+ffe3b6c2 e8c78a0000 CALL 0xffe4418e
+ffe3b6c7 59 POP ECX
+ffe3b6c8 8bd3 MOV EDX,EBX
+ffe3b6ca b83f0c0000 MOV EAX,0xc3f
+ffe3b6cf ef OUT DX,EAX
+ffe3b6d0 5f POP EDI
+ffe3b6d1 5b POP EBX
+ffe3b6d2 c9 LEAVE
+ffe3b6d3 c3 RET

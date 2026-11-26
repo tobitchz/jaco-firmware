@@ -1,0 +1,39 @@
+fff0a57b 53 PUSH EBX
+fff0a57c 56 PUSH ESI
+fff0a57d 57 PUSH EDI
+fff0a57e 8bf0 MOV ESI,EAX
+fff0a580 9c PUSHFD
+fff0a581 58 POP EAX
+fff0a582 8bf8 MOV EDI,EAX
+fff0a584 fa CLI
+fff0a585 b9f80c0000 MOV ECX,0xcf8
+fff0a58a 8bd1 MOV EDX,ECX
+fff0a58c ed IN EAX,DX
+fff0a58d 8bd8 MOV EBX,EAX
+fff0a58f 8bc6 MOV EAX,ESI
+fff0a591 c1e804 SHR EAX,0x4
+fff0a594 8bd6 MOV EDX,ESI
+fff0a596 2500ffff00 AND EAX,0xffff00
+fff0a59b 81e2fc000000 AND EDX,0xfc
+fff0a5a1 0bc2 OR EAX,EDX
+fff0a5a3 0d00000080 OR EAX,0x80000000
+fff0a5a8 8bd1 MOV EDX,ECX
+fff0a5aa ef OUT DX,EAX
+fff0a5ab 8bd6 MOV EDX,ESI
+fff0a5ad 83e202 AND EDX,0x2
+fff0a5b0 81c2fc0c0000 ADD EDX,0xcfc
+fff0a5b6 66ed IN AX,DX
+fff0a5b8 0fb7f0 MOVZX ESI,AX
+fff0a5bb 8bd1 MOV EDX,ECX
+fff0a5bd 8bc3 MOV EAX,EBX
+fff0a5bf ef OUT DX,EAX
+fff0a5c0 f7c700020000 TEST EDI,0x200
+fff0a5c6 7403 JZ 0xfff0a5cb
+fff0a5c8 fb STI
+fff0a5c9 eb01 JMP 0xfff0a5cc
+fff0a5cb fa CLI
+fff0a5cc 5f POP EDI
+fff0a5cd 668bc6 MOV AX,SI
+fff0a5d0 5e POP ESI
+fff0a5d1 5b POP EBX
+fff0a5d2 c3 RET

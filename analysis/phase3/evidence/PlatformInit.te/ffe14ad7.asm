@@ -1,0 +1,133 @@
+ffe14ad7 55 PUSH EBP
+ffe14ad8 8bec MOV EBP,ESP
+ffe14ada 83ec10 SUB ESP,0x10
+ffe14add 8365f800 AND dword ptr [EBP + -0x8],0x0
+ffe14ae1 8365f400 AND dword ptr [EBP + -0xc],0x0
+ffe14ae5 53 PUSH EBX
+ffe14ae6 56 PUSH ESI
+ffe14ae7 57 PUSH EDI
+ffe14ae8 8d45f0 LEA EAX,[EBP + -0x10]
+ffe14aeb 50 PUSH EAX
+ffe14aec 688000e2ff PUSH 0xffe20080
+ffe14af1 8bf9 MOV EDI,ECX
+ffe14af3 e867e3ffff CALL 0xffe12e5f
+ffe14af8 8b5510 MOV EDX,dword ptr [EBP + 0x10]
+ffe14afb 8bc2 MOV EAX,EDX
+ffe14afd 6bc02c IMUL EAX,EAX,0x2c
+ffe14b00 59 POP ECX
+ffe14b01 59 POP ECX
+ffe14b02 8b4df0 MOV ECX,dword ptr [EBP + -0x10]
+ffe14b05 807c082000 CMP byte ptr [EAX + ECX*0x1 + 0x20],0x0
+ffe14b0a 0f8549010000 JNZ 0xffe14c59
+ffe14b10 8b4514 MOV EAX,dword ptr [EBP + 0x14]
+ffe14b13 80bc02c900000000 CMP byte ptr [EDX + EAX*0x1 + 0xc9],0x0
+ffe14b1b 0f8438010000 JZ 0xffe14c59
+ffe14b21 8d45f4 LEA EAX,[EBP + -0xc]
+ffe14b24 50 PUSH EAX
+ffe14b25 8d45f8 LEA EAX,[EBP + -0x8]
+ffe14b28 50 PUSH EAX
+ffe14b29 e8b81b0000 CALL 0xffe166e6
+ffe14b2e 8b45f8 MOV EAX,dword ptr [EBP + -0x8]
+ffe14b31 8b7df4 MOV EDI,dword ptr [EBP + -0xc]
+ffe14b34 83e01f AND EAX,0x1f
+ffe14b37 c1e003 SHL EAX,0x3
+ffe14b3a 83e707 AND EDI,0x7
+ffe14b3d 0bf8 OR EDI,EAX
+ffe14b3f 8945f0 MOV dword ptr [EBP + -0x10],EAX
+ffe14b42 c1e70c SHL EDI,0xc
+ffe14b45 8bc7 MOV EAX,EDI
+ffe14b47 6800010100 PUSH 0x10100
+ffe14b4c 83c818 OR EAX,0x18
+ffe14b4f e87b600000 CALL 0xffe1abcf
+ffe14b54 83c40c ADD ESP,0xc
+ffe14b57 6a72 PUSH 0x72
+ffe14b59 5a POP EDX
+ffe14b5a b0d4 MOV AL,0xd4
+ffe14b5c ee OUT DX,AL
+ffe14b5d 6a73 PUSH 0x73
+ffe14b5f 5a POP EDX
+ffe14b60 ec IN AL,DX
+ffe14b61 8ad8 MOV BL,AL
+ffe14b63 a802 TEST AL,0x2
+ffe14b65 7443 JZ 0xffe14baa
+ffe14b67 b800001000 MOV EAX,0x100000
+ffe14b6c e8625f0000 CALL 0xffe1aad3
+ffe14b71 0fb7f0 MOVZX ESI,AX
+ffe14b74 b802001000 MOV EAX,0x100002
+ffe14b79 e8555f0000 CALL 0xffe1aad3
+ffe14b7e b986800000 MOV ECX,0x8086
+ffe14b83 0fb7c0 MOVZX EAX,AX
+ffe14b86 663bf1 CMP SI,CX
+ffe14b89 7519 JNZ 0xffe14ba4
+ffe14b8b b953090000 MOV ECX,0x953
+ffe14b90 663bc1 CMP AX,CX
+ffe14b93 750f JNZ 0xffe14ba4
+ffe14b95 6a73 PUSH 0x73
+ffe14b97 5a POP EDX
+ffe14b98 ec IN AL,DX
+ffe14b99 8a5d10 MOV BL,byte ptr [EBP + 0x10]
+ffe14b9c c0e303 SHL BL,0x3
+ffe14b9f 0ad8 OR BL,AL
+ffe14ba1 80cb04 OR BL,0x4
+ffe14ba4 6a73 PUSH 0x73
+ffe14ba6 5a POP EDX
+ffe14ba7 8ac3 MOV AL,BL
+ffe14ba9 ee OUT DX,AL
+ffe14baa e8cdfeffff CALL 0xffe14a7c
+ffe14baf 8ad8 MOV BL,AL
+ffe14bb1 c645ff00 MOV byte ptr [EBP + -0x1],0x0
+ffe14bb5 b800001000 MOV EAX,0x100000
+ffe14bba e8145f0000 CALL 0xffe1aad3
+ffe14bbf b9ffff0000 MOV ECX,0xffff
+ffe14bc4 663bc1 CMP AX,CX
+ffe14bc7 7444 JZ 0xffe14c0d
+ffe14bc9 84db TEST BL,BL
+ffe14bcb 7424 JZ 0xffe14bf1
+ffe14bcd 0fb6f3 MOVZX ESI,BL
+ffe14bd0 83c612 ADD ESI,0x12
+ffe14bd3 81e6ff0f0000 AND ESI,0xfff
+ffe14bd9 81ce00001000 OR ESI,0x100000
+ffe14bdf e84b5e0000 CALL 0xffe1aa2f
+ffe14be4 3cff CMP AL,0xff
+ffe14be6 7425 JZ 0xffe14c0d
+ffe14be8 e8425e0000 CALL 0xffe1aa2f
+ffe14bed 84c0 TEST AL,AL
+ffe14bef 741c JZ 0xffe14c0d
+ffe14bf1 8bcf MOV ECX,EDI
+ffe14bf3 83c958 OR ECX,0x58
+ffe14bf6 e88d5f0000 CALL 0xffe1ab88
+ffe14bfb a900004000 TEST EAX,0x400000
+ffe14c00 740b JZ 0xffe14c0d
+ffe14c02 fe45ff INC byte ptr [EBP + -0x1]
+ffe14c05 807dff0a CMP byte ptr [EBP + -0x1],0xa
+ffe14c09 72aa JC 0xffe14bb5
+ffe14c0b eb32 JMP 0xffe14c3f
+ffe14c0d 8bf7 MOV ESI,EDI
+ffe14c0f 83ce50 OR ESI,0x50
+ffe14c12 e86b5e0000 CALL 0xffe1aa82
+ffe14c17 8b750c MOV ESI,dword ptr [EBP + 0xc]
+ffe14c1a 6830750000 PUSH 0x7530
+ffe14c1f 56 PUSH ESI
+ffe14c20 ff7508 PUSH dword ptr [EBP + 0x8]
+ffe14c23 ff5604 CALL dword ptr [ESI + 0x4]
+ffe14c26 8bcf MOV ECX,EDI
+ffe14c28 83c970 OR ECX,0x70
+ffe14c2b e853100000 CALL 0xffe15c83
+ffe14c30 6850c30000 PUSH 0xc350
+ffe14c35 56 PUSH ESI
+ffe14c36 ff7508 PUSH dword ptr [EBP + 0x8]
+ffe14c39 ff5604 CALL dword ptr [ESI + 0x4]
+ffe14c3c 83c418 ADD ESP,0x18
+ffe14c3f 8b4510 MOV EAX,dword ptr [EBP + 0x10]
+ffe14c42 83e007 AND EAX,0x7
+ffe14c45 0b45f0 OR EAX,dword ptr [EBP + -0x10]
+ffe14c48 68000000ff PUSH 0xff000000
+ffe14c4d c1e00c SHL EAX,0xc
+ffe14c50 83c818 OR EAX,0x18
+ffe14c53 e8775f0000 CALL 0xffe1abcf
+ffe14c58 59 POP ECX
+ffe14c59 5f POP EDI
+ffe14c5a 5e POP ESI
+ffe14c5b 5b POP EBX
+ffe14c5c c9 LEAVE
+ffe14c5d c3 RET

@@ -1,0 +1,8 @@
+make: Entering directory 'analysis/phase3/amitse-lab'
+mkdir -p build
+cc -Isrc -std=c11 -g -O1 -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/main.c src/model.c src/mock.c -o build/amitse-lab-sanitized
+/usr/bin/ld: cannot find /usr/lib64/libasan.so.8.0.0: No such file or directory
+/usr/bin/ld: cannot find /usr/lib64/libubsan.so.1.0.0: No such file or directory
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:12: build/amitse-lab-sanitized] Error 1
+make: Leaving directory 'analysis/phase3/amitse-lab'

@@ -1,0 +1,123 @@
+[
+  {
+    "address": "fff7ef6c",
+    "bytes": "b800001111",
+    "text": "MOV EAX,0x11110000",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef71"
+  },
+  {
+    "address": "fff7ef71",
+    "bytes": "66e580",
+    "text": "IN AX,0x80",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef74"
+  },
+  {
+    "address": "fff7ef74",
+    "bytes": "b4a0",
+    "text": "MOV AH,0xa0",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef76"
+  },
+  {
+    "address": "fff7ef76",
+    "bytes": "e780",
+    "text": "OUT 0x80,EAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef78"
+  },
+  {
+    "address": "fff7ef78",
+    "bytes": "0f20e0",
+    "text": "MOV EAX,CR4",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef7b"
+  },
+  {
+    "address": "fff7ef7b",
+    "bytes": "0d08420000",
+    "text": "OR EAX,0x4208",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef80"
+  },
+  {
+    "address": "fff7ef80",
+    "bytes": "0f22e0",
+    "text": "MOV CR4,EAX",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef83"
+  },
+  {
+    "address": "fff7ef83",
+    "bytes": "be7c02d3fe",
+    "text": "MOV ESI,0xfed3027c",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef88"
+  },
+  {
+    "address": "fff7ef88",
+    "bytes": "bf00000000",
+    "text": "MOV EDI,0x0",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef8d"
+  },
+  {
+    "address": "fff7ef8d",
+    "bytes": "bca9eff7ff",
+    "text": "MOV ESP,0xfff7efa9",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef92"
+  },
+  {
+    "address": "fff7ef92",
+    "bytes": "660f73fc04",
+    "text": "PSLLDQ XMM4,0x4",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef97"
+  },
+  {
+    "address": "fff7ef97",
+    "bytes": "660fc4e400",
+    "text": "PINSRW XMM4,ESP,0x0",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef9c"
+  },
+  {
+    "address": "fff7ef9c",
+    "bytes": "c1c410",
+    "text": "ROL ESP,0x10",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7ef9f"
+  },
+  {
+    "address": "fff7ef9f",
+    "bytes": "660fc4e401",
+    "text": "PINSRW XMM4,ESP,0x1",
+    "flow_type": "FALL_THROUGH",
+    "flows": [],
+    "fallthrough": "fff7efa4"
+  },
+  {
+    "address": "fff7efa4",
+    "bytes": "e98c010000",
+    "text": "JMP 0xfff7f135",
+    "flow_type": "CALL_TERMINATOR",
+    "flows": [
+      "fff7f135"
+    ]
+  }
+]
