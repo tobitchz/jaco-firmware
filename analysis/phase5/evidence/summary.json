@@ -1,0 +1,229 @@
+{
+  "versions": {
+    "110": {
+      "sha256": "5118adcb111729bea81a195266be82b62a986205cbf2c0ccc3505afcfc567412",
+      "bytes": 16777216,
+      "ffs": 447,
+      "executables": 344,
+      "ifr": {
+        "questions": 4797,
+        "modules_with_questions": 6,
+        "selected": 23,
+        "hii_modules": 20,
+        "hii_string_hits": 7,
+        "platform_vga_named_varstores": 0,
+        "matches": {
+          "headless": 0,
+          "vga_detection": 0,
+          "serial_console": 0,
+          "post_error_policy": 0,
+          "graphics_console_post": 23
+        },
+        "setup_ifr_sha256": "fa9c1ed7fb0d09e1395b5a779d0d208a369144ef3a1f3492bff662fc5478c01b"
+      },
+      "trace": {
+        "callback_rva": "0x79c",
+        "notify_guid": "ef9a3971-c1a0-4a93-bd40-5aa165f2dc3a",
+        "bds_guid_rva": "0x14210",
+        "bds_guid_file_offset": "0x14210",
+        "consplitter_guid_rva": "0x5bc8",
+        "platform_vga_name_rva": "0x5d58",
+        "loop_rva": "0xac0",
+        "back_edge_rva": "0xae5",
+        "pci_probe_table_rva": "0x5b60",
+        "status_code_map": [
+          {
+            "type": "progress",
+            "pi": "0x1030000",
+            "post": "0x97",
+            "table_entry_rva": "0x4708",
+            "file_offset": "0x3908"
+          },
+          {
+            "type": "progress",
+            "pi": "0x2080001",
+            "post": "0xa1",
+            "table_entry_rva": "0x4748",
+            "file_offset": "0x3948"
+          },
+          {
+            "type": "error",
+            "pi": "0x1030003",
+            "post": "0xd6",
+            "table_entry_rva": "0x4840",
+            "file_offset": "0x3a40"
+          },
+          {
+            "type": "error",
+            "pi": "0x1010003",
+            "post": "0xd7",
+            "table_entry_rva": "0x4848",
+            "file_offset": "0x3a48"
+          }
+        ],
+        "verified_instructions": {
+          "ConSplitter": 493,
+          "Bds": 49,
+          "StatusCodeDxe": 72
+        }
+      }
+    },
+    "160": {
+      "sha256": "5a5d8fd3f437086a91e48efda93ccbf68155d3fe01023c9522d69007c2ac1afd",
+      "bytes": 16777216,
+      "ffs": 452,
+      "executables": 350,
+      "ifr": {
+        "questions": 4866,
+        "modules_with_questions": 6,
+        "selected": 23,
+        "hii_modules": 21,
+        "hii_string_hits": 7,
+        "platform_vga_named_varstores": 0,
+        "matches": {
+          "headless": 0,
+          "vga_detection": 0,
+          "serial_console": 0,
+          "post_error_policy": 0,
+          "graphics_console_post": 23
+        },
+        "setup_ifr_sha256": "ed31c810f5535df4ba83c05dc96c0aad43f311169438b3d0162b27f162e61caf"
+      },
+      "trace": {
+        "callback_rva": "0x918",
+        "notify_guid": "ef9a3971-c1a0-4a93-bd40-5aa165f2dc3a",
+        "bds_guid_rva": "0x15c70",
+        "bds_guid_file_offset": "0x15c70",
+        "consplitter_guid_rva": "0x5b08",
+        "platform_vga_name_rva": "0x5c98",
+        "loop_rva": "0xb27",
+        "back_edge_rva": "0xb4c",
+        "pci_probe_table_rva": "0x5aa0",
+        "status_code_map": [
+          {
+            "type": "progress",
+            "pi": "0x1030000",
+            "post": "0x97",
+            "table_entry_rva": "0x4738",
+            "file_offset": "0x3b38"
+          },
+          {
+            "type": "progress",
+            "pi": "0x2080001",
+            "post": "0xa1",
+            "table_entry_rva": "0x4778",
+            "file_offset": "0x3b78"
+          },
+          {
+            "type": "error",
+            "pi": "0x1030003",
+            "post": "0xd6",
+            "table_entry_rva": "0x4870",
+            "file_offset": "0x3c70"
+          },
+          {
+            "type": "error",
+            "pi": "0x1010003",
+            "post": "0xd7",
+            "table_entry_rva": "0x4878",
+            "file_offset": "0x3c78"
+          }
+        ],
+        "verified_instructions": {
+          "ConSplitter": 536,
+          "Bds": 49,
+          "StatusCodeDxe": 60,
+          "NbDxe": 8
+        }
+      }
+    }
+  },
+  "ifr_patterns": {
+    "headless": "headless|video.?less|without (?:a |any )?(?:gpu|vga|display|graphics)",
+    "vga_detection": "vga.{0,30}detect|detect.{0,30}vga|platformvga",
+    "serial_console": "(?:console|serial).{0,30}redirect|redirect.{0,30}(?:console|serial)|serial.over.lan",
+    "post_error_policy": "(?:halt|stop|ignore).{0,20}(?:on |post )?errors?|(?:wait|press|prompt).{0,30}\\bf1\\b|\\bf1\\b.{0,25}(?:errors?|continue|resume)",
+    "graphics_console_post": "\\bvga\\b|\\bgop\\b|redirection|post beep|initiate graphic adapter|internal graphics$|graphics pei display"
+  },
+  "by_ffs_type": {
+    "DRIVER": {
+      "payload": {
+        "identical": 86,
+        "added": 4,
+        "different": 129,
+        "no_executable": 1
+      },
+      "depex": {
+        "identical": 165,
+        "added": 4,
+        "no_section": 42,
+        "different": 8,
+        "identical_opaque_container": 1
+      }
+    },
+    "PEIM": {
+      "payload": {
+        "added": 1,
+        "different": 55,
+        "identical": 4
+      },
+      "depex": {
+        "added": 1,
+        "identical": 57,
+        "different": 2
+      }
+    },
+    "MM": {
+      "payload": {
+        "different": 51,
+        "identical": 12,
+        "added": 1
+      },
+      "depex": {
+        "identical": 62,
+        "added": 1,
+        "different": 1
+      }
+    },
+    "SEC": {
+      "payload": {
+        "different": 1
+      },
+      "depex": {
+        "no_section": 1
+      }
+    },
+    "PEI_CORE": {
+      "payload": {
+        "different": 1
+      },
+      "depex": {
+        "no_section": 1
+      }
+    },
+    "APPLICATION": {
+      "payload": {
+        "identical": 1
+      },
+      "depex": {
+        "no_section": 1
+      }
+    },
+    "DXE_CORE": {
+      "payload": {
+        "different": 1
+      },
+      "depex": {
+        "no_section": 1
+      }
+    },
+    "MM_CORE": {
+      "payload": {
+        "different": 1
+      },
+      "depex": {
+        "no_section": 1
+      }
+    }
+  }
+}

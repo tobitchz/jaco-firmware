@@ -1,0 +1,2621 @@
+{
+  "questions": [
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x47b97",
+      "question_id": "0xa0",
+      "form": [
+        "CPU - Power Management Control"
+      ],
+      "prompt": "IO MWAIT Redirection",
+      "help": "When set, will map IO_read instructions sent to IO registers PMG_IO_BASE_ADDRBASE+offset to MWAIT(offset)",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x5a7",
+      "raw": "05915e0a5f0aa0000100a7051010000100",
+      "options": [
+        {
+          "offset": "0x47ba8",
+          "package_relative": "0x28b4",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09070400300000",
+          "text_id": 4,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Disabled"
+        },
+        {
+          "offset": "0x47baf",
+          "package_relative": "0x28bb",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09070300000001",
+          "text_id": 3,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Enabled"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x47ab6",
+          "expression": [
+            {
+              "offset": "0x47ab8",
+              "package_relative": "0x27c4",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "128652100000",
+              "question_ref": 4178,
+              "equals": 0
+            },
+            {
+              "offset": "0x47abe",
+              "package_relative": "0x27ca",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "120699000000",
+              "question_ref": 153,
+              "equals": 0
+            },
+            {
+              "offset": "0x47ac4",
+              "package_relative": "0x27d0",
+              "op": 22,
+              "name": "OR",
+              "scope": false,
+              "raw": "1602"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x47e41",
+      "question_id": "0xae",
+      "form": [
+        "CPU - Power Management Control"
+      ],
+      "prompt": "Interrupt Redirection Mode Selection",
+      "help": "Interrupt Redirection Mode Select for Logical Interrupts ",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x5a8",
+      "raw": "0591620a630aae000100a8051010000700",
+      "options": [
+        {
+          "offset": "0x47e52",
+          "package_relative": "0x2b5e",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907640a000000",
+          "text_id": 2660,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Fixed Priority"
+        },
+        {
+          "offset": "0x47e59",
+          "package_relative": "0x2b65",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907650a000001",
+          "text_id": 2661,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Round robin"
+        },
+        {
+          "offset": "0x47e60",
+          "package_relative": "0x2b6c",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907660a000002",
+          "text_id": 2662,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Hash Vector"
+        },
+        {
+          "offset": "0x47e67",
+          "package_relative": "0x2b73",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907670a300004",
+          "text_id": 2663,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 4,
+          "text_id_text": "PAIR with Fixed Priority"
+        },
+        {
+          "offset": "0x47e6e",
+          "package_relative": "0x2b7a",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907680a000005",
+          "text_id": 2664,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 5,
+          "text_id_text": "PAIR with Round Robin"
+        },
+        {
+          "offset": "0x47e75",
+          "package_relative": "0x2b81",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907690a000006",
+          "text_id": 2665,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 6,
+          "text_id_text": "PAIR with Hash Vector"
+        },
+        {
+          "offset": "0x47e7c",
+          "package_relative": "0x2b88",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09076a0a000007",
+          "text_id": 2666,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 7,
+          "text_id_text": "No Change"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x504fa",
+      "question_id": "0x379",
+      "form": [
+        "PCI Subsystem Settings"
+      ],
+      "prompt": "VGA Palette Snoop",
+      "help": "Enables or Disables VGA Palette Registers Snooping.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1224",
+      "raw": "05914a1f4b1f7903010024121010000100",
+      "options": [
+        {
+          "offset": "0x5050b",
+          "package_relative": "0xb217",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09070400300000",
+          "text_id": 4,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Disabled"
+        },
+        {
+          "offset": "0x50512",
+          "package_relative": "0xb21e",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09070300000001",
+          "text_id": 3,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Enabled"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x504d8",
+          "expression": [
+            {
+              "offset": "0x504da",
+              "package_relative": "0xb1e6",
+              "op": 69,
+              "name": "UINT64",
+              "scope": true,
+              "raw": "458a0100000000000000",
+              "value": 1
+            },
+            {
+              "offset": "0x504e4",
+              "package_relative": "0xb1f0",
+              "op": 69,
+              "name": "UINT64",
+              "scope": false,
+              "raw": "450a0000000000000000",
+              "value": 0
+            },
+            {
+              "offset": "0x504ee",
+              "package_relative": "0xb1fa",
+              "op": 47,
+              "name": "EQUAL",
+              "scope": false,
+              "raw": "2f02"
+            }
+          ]
+        },
+        {
+          "kind": "GRAY_OUT_IF",
+          "offset": "0x504f2",
+          "expression": [
+            {
+              "offset": "0x504f4",
+              "package_relative": "0xb200",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "12062e0f0100",
+              "question_ref": 3886,
+              "equals": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x5365c",
+      "question_id": "0x428",
+      "form": [
+        "Graphics Configuration"
+      ],
+      "prompt": "Initiate Graphic Adapter",
+      "help": "Selects a graphics device as the primary boot device.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x8b7",
+      "raw": "0591ba0cbb0c28040100b7081010000100",
+      "options": [
+        {
+          "offset": "0x5366d",
+          "package_relative": "0xe379",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907bd0c300001",
+          "text_id": 3261,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "PEG"
+        },
+        {
+          "offset": "0x53674",
+          "package_relative": "0xe380",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907bc0c000000",
+          "text_id": 3260,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "IGD"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x537cb",
+      "question_id": "0x430",
+      "form": [
+        "Graphics Configuration"
+      ],
+      "prompt": "Internal Graphics",
+      "help": "Keep IGFX enabled based on the setup options.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x8c3",
+      "raw": "0591da0cdb0c30040100c3081010000200",
+      "options": [
+        {
+          "offset": "0x537dc",
+          "package_relative": "0xe4e8",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09077807300002",
+          "text_id": 1912,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Auto"
+        },
+        {
+          "offset": "0x537e3",
+          "package_relative": "0xe4ef",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09077a07000000",
+          "text_id": 1914,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Disabled"
+        },
+        {
+          "offset": "0x537ea",
+          "package_relative": "0xe4f6",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09077907000001",
+          "text_id": 1913,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Enabled"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x537c3",
+          "expression": [
+            {
+              "offset": "0x537c5",
+              "package_relative": "0xe4d1",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "1206920f2000",
+              "question_ref": 3986,
+              "equals": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x5387f",
+      "question_id": "0x433",
+      "form": [
+        "Graphics Configuration"
+      ],
+      "prompt": "Intel Graphics Pei Display Peim",
+      "help": "Enable/Disable Pei (Early) Display",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x7f7",
+      "raw": "05918c0d8d0d33040100f7071010000100",
+      "options": [
+        {
+          "offset": "0x53890",
+          "package_relative": "0xe59c",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09077907000001",
+          "text_id": 1913,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Enabled"
+        },
+        {
+          "offset": "0x53897",
+          "package_relative": "0xe5a3",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09077a07300000",
+          "text_id": 1914,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Disabled"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x5387b",
+          "expression": [
+            {
+              "offset": "0x5387d",
+              "package_relative": "0xe589",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x550af",
+      "question_id": "0x4e1",
+      "form": [
+        "LCD Control"
+      ],
+      "prompt": "Primary IGFX Boot Display",
+      "help": "Select the Video Device which will be activated during POST.\r\nThis has no effect if external graphics present.\r\nSecondary boot display selection will appear based on your selection.\r\nVGA modes will be supported only on primary display\r\n",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x7e5",
+      "raw": "0591af0cb00ce1040100e5071010004000",
+      "options": [
+        {
+          "offset": "0x550c0",
+          "package_relative": "0xfdcc",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907b10c300000",
+          "text_id": 3249,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "VBIOS Default"
+        },
+        {
+          "offset": "0x550c7",
+          "package_relative": "0xfdd3",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907b30c000004",
+          "text_id": 3251,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 4,
+          "text_id_text": "EFP"
+        },
+        {
+          "offset": "0x550ce",
+          "package_relative": "0xfdda",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907b20c000008",
+          "text_id": 3250,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 8,
+          "text_id_text": "LFP"
+        },
+        {
+          "offset": "0x550d5",
+          "package_relative": "0xfde1",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907b50c000020",
+          "text_id": 3253,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 32,
+          "text_id_text": "EFP3"
+        },
+        {
+          "offset": "0x550dc",
+          "package_relative": "0xfde8",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907b40c000040",
+          "text_id": 3252,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 64,
+          "text_id_text": "EFP2"
+        },
+        {
+          "offset": "0x550e3",
+          "package_relative": "0xfdef",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907b60c000010",
+          "text_id": 3254,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 16,
+          "text_id_text": "EFP4"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x566bc",
+      "question_id": "0x57f",
+      "form": [
+        "PCH-IO Configuration"
+      ],
+      "prompt": "Port 80h Redirection",
+      "help": "Control where the Port 80h cycles are sent.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x9c1",
+      "raw": "0591ee14ef147f050100c1091010000100",
+      "options": [
+        {
+          "offset": "0x566cd",
+          "package_relative": "0x113d9",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907f014300000",
+          "text_id": 5360,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "LPC Bus"
+        },
+        {
+          "offset": "0x566d4",
+          "package_relative": "0x113e0",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907f114000001",
+          "text_id": 5361,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "PCIE Bus"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x68828",
+      "question_id": "0xc58",
+      "form": [
+        "Boot"
+      ],
+      "prompt": " VGA Support",
+      "help": "If Auto, only install Legacy OpRom with Legacy OS and logo would NOT be shown during post. Efi driver will still be installed with EFI OS.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x100e",
+      "raw": "059152205320580c01000e101010000100",
+      "options": [
+        {
+          "offset": "0x68839",
+          "package_relative": "0x23545",
+          "op": 91,
+          "name": "DEFAULT",
+          "scope": false,
+          "raw": "5b0600000001",
+          "default_id": 0,
+          "value_type": 0,
+          "value": 1
+        },
+        {
+          "offset": "0x6883f",
+          "package_relative": "0x2354b",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09070500000000",
+          "text_id": 5,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Auto"
+        },
+        {
+          "offset": "0x68846",
+          "package_relative": "0x23552",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09075b20200001",
+          "text_id": 8283,
+          "option_flags": 32,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "EFI Driver"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x68814",
+          "expression": [
+            {
+              "offset": "0x68816",
+              "package_relative": "0x23522",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "1206550c0000",
+              "question_ref": 3157,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6881c",
+          "expression": [
+            {
+              "offset": "0x6881e",
+              "package_relative": "0x2352a",
+              "op": 69,
+              "name": "UINT64",
+              "scope": false,
+              "raw": "450a0100000000000000",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6892f",
+      "question_id": "0xc5c",
+      "form": [
+        "Boot"
+      ],
+      "prompt": "Redirection Support",
+      "help": "If disable, Redirection function will be disabled.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1011",
+      "raw": "05915f2060205c0c010011101010000100",
+      "options": [
+        {
+          "offset": "0x68940",
+          "package_relative": "0x2364c",
+          "op": 91,
+          "name": "DEFAULT",
+          "scope": false,
+          "raw": "5b0600000000",
+          "default_id": 0,
+          "value_type": 0,
+          "value": 0
+        },
+        {
+          "offset": "0x68946",
+          "package_relative": "0x23652",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09076c1b200000",
+          "text_id": 7020,
+          "option_flags": 32,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Disabled"
+        },
+        {
+          "offset": "0x6894d",
+          "package_relative": "0x23659",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09075820000001",
+          "text_id": 8280,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Enabled"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x68927",
+          "expression": [
+            {
+              "offset": "0x68929",
+              "package_relative": "0x23635",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "1206550c0000",
+              "question_ref": 3157,
+              "equals": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6abd5",
+      "question_id": "0xc93",
+      "form": [
+        "Windows OS Configuration"
+      ],
+      "prompt": "GOP Information",
+      "help": "Manages the onboard Graphics Output Protocol (GOP).",
+      "opcode": "REF",
+      "store": null,
+      "var_offset": null,
+      "raw": "0f0fa826a926930c0000ffff006928",
+      "options": [],
+      "conditions": [
+        {
+          "kind": "GRAY_OUT_IF",
+          "offset": "0x6abc5",
+          "expression": [
+            {
+              "offset": "0x6abc7",
+              "package_relative": "0x258d3",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "12062e0f0100",
+              "question_ref": 3886,
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6abcd",
+          "expression": [
+            {
+              "offset": "0x6abcf",
+              "package_relative": "0x258db",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "120658280000",
+              "question_ref": 10328,
+              "equals": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6ac35",
+      "question_id": "0x286a",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e6a28010019120410000000",
+      "options": [
+        {
+          "offset": "0x6ac46",
+          "package_relative": "0x25952",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac29",
+          "expression": [
+            {
+              "offset": "0x6ac2b",
+              "package_relative": "0x25937",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0100",
+              "question_ref": 3980,
+              "equals": 1
+            },
+            {
+              "offset": "0x6ac31",
+              "package_relative": "0x2593d",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6ac5d",
+      "question_id": "0x286b",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e6b28010019120410000100",
+      "options": [
+        {
+          "offset": "0x6ac6e",
+          "package_relative": "0x2597a",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ac75",
+          "package_relative": "0x25981",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907641e000001",
+          "text_id": 7780,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac51",
+          "expression": [
+            {
+              "offset": "0x6ac53",
+              "package_relative": "0x2595f",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0200",
+              "question_ref": 3980,
+              "equals": 2
+            },
+            {
+              "offset": "0x6ac59",
+              "package_relative": "0x25965",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6ac8c",
+      "question_id": "0x286c",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e6c28010019120410000200",
+      "options": [
+        {
+          "offset": "0x6ac9d",
+          "package_relative": "0x259a9",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6aca4",
+          "package_relative": "0x259b0",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907641e000001",
+          "text_id": 7780,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6acab",
+          "package_relative": "0x259b7",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907651e000002",
+          "text_id": 7781,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac80",
+          "expression": [
+            {
+              "offset": "0x6ac82",
+              "package_relative": "0x2598e",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0300",
+              "question_ref": 3980,
+              "equals": 3
+            },
+            {
+              "offset": "0x6ac88",
+              "package_relative": "0x25994",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6acc2",
+      "question_id": "0x286d",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e6d28010019120410000300",
+      "options": [
+        {
+          "offset": "0x6acd3",
+          "package_relative": "0x259df",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6acda",
+          "package_relative": "0x259e6",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907641e000001",
+          "text_id": 7780,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ace1",
+          "package_relative": "0x259ed",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907651e000002",
+          "text_id": 7781,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ace8",
+          "package_relative": "0x259f4",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907661e000003",
+          "text_id": 7782,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 3,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6acb6",
+          "expression": [
+            {
+              "offset": "0x6acb8",
+              "package_relative": "0x259c4",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0400",
+              "question_ref": 3980,
+              "equals": 4
+            },
+            {
+              "offset": "0x6acbe",
+              "package_relative": "0x259ca",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6acff",
+      "question_id": "0x286e",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e6e28010019120410000400",
+      "options": [
+        {
+          "offset": "0x6ad10",
+          "package_relative": "0x25a1c",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad17",
+          "package_relative": "0x25a23",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907641e000001",
+          "text_id": 7780,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad1e",
+          "package_relative": "0x25a2a",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907651e000002",
+          "text_id": 7781,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad25",
+          "package_relative": "0x25a31",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907661e000003",
+          "text_id": 7782,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 3,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad2c",
+          "package_relative": "0x25a38",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907671e000004",
+          "text_id": 7783,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 4,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6acf3",
+          "expression": [
+            {
+              "offset": "0x6acf5",
+              "package_relative": "0x25a01",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0500",
+              "question_ref": 3980,
+              "equals": 5
+            },
+            {
+              "offset": "0x6acfb",
+              "package_relative": "0x25a07",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6ad43",
+      "question_id": "0x286f",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e6f28010019120410000500",
+      "options": [
+        {
+          "offset": "0x6ad54",
+          "package_relative": "0x25a60",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad5b",
+          "package_relative": "0x25a67",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907641e000001",
+          "text_id": 7780,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad62",
+          "package_relative": "0x25a6e",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907651e000002",
+          "text_id": 7781,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad69",
+          "package_relative": "0x25a75",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907661e000003",
+          "text_id": 7782,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 3,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad70",
+          "package_relative": "0x25a7c",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907671e000004",
+          "text_id": 7783,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 4,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ad77",
+          "package_relative": "0x25a83",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907681e000005",
+          "text_id": 7784,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 5,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ad37",
+          "expression": [
+            {
+              "offset": "0x6ad39",
+              "package_relative": "0x25a45",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0600",
+              "question_ref": 3980,
+              "equals": 6
+            },
+            {
+              "offset": "0x6ad3f",
+              "package_relative": "0x25a4b",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6ad8e",
+      "question_id": "0x2870",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e7028010019120410000600",
+      "options": [
+        {
+          "offset": "0x6ad9f",
+          "package_relative": "0x25aab",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ada6",
+          "package_relative": "0x25ab2",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907641e000001",
+          "text_id": 7780,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6adad",
+          "package_relative": "0x25ab9",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907651e000002",
+          "text_id": 7781,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6adb4",
+          "package_relative": "0x25ac0",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907661e000003",
+          "text_id": 7782,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 3,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6adbb",
+          "package_relative": "0x25ac7",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907671e000004",
+          "text_id": 7783,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 4,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6adc2",
+          "package_relative": "0x25ace",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907681e000005",
+          "text_id": 7784,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 5,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6adc9",
+          "package_relative": "0x25ad5",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907691e000006",
+          "text_id": 7785,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 6,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ad82",
+          "expression": [
+            {
+              "offset": "0x6ad84",
+              "package_relative": "0x25a90",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0700",
+              "question_ref": 3980,
+              "equals": 7
+            },
+            {
+              "offset": "0x6ad8a",
+              "package_relative": "0x25a96",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6ade0",
+      "question_id": "0x2871",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "GOP Output Select",
+      "help": "Select GOP Output devices.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x1219",
+      "raw": "0591541e551e7128010019120410000700",
+      "options": [
+        {
+          "offset": "0x6adf1",
+          "package_relative": "0x25afd",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907631e300000",
+          "text_id": 7779,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6adf8",
+          "package_relative": "0x25b04",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907641e000001",
+          "text_id": 7780,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6adff",
+          "package_relative": "0x25b0b",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907651e000002",
+          "text_id": 7781,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ae06",
+          "package_relative": "0x25b12",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907661e000003",
+          "text_id": 7782,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 3,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ae0d",
+          "package_relative": "0x25b19",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907671e000004",
+          "text_id": 7783,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 4,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ae14",
+          "package_relative": "0x25b20",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907681e000005",
+          "text_id": 7784,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 5,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ae1b",
+          "package_relative": "0x25b27",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907691e000006",
+          "text_id": 7785,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 6,
+          "text_id_text": "Unknown Device"
+        },
+        {
+          "offset": "0x6ae22",
+          "package_relative": "0x25b2e",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09076a1e000007",
+          "text_id": 7786,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 7,
+          "text_id_text": "Unknown Device"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6add4",
+          "expression": [
+            {
+              "offset": "0x6add6",
+              "package_relative": "0x25ae2",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "12868c0f0800",
+              "question_ref": 3980,
+              "equals": 8
+            },
+            {
+              "offset": "0x6addc",
+              "package_relative": "0x25ae8",
+              "op": 23,
+              "name": "NOT",
+              "scope": false,
+              "raw": "1702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6ae35",
+      "question_id": "0x2872",
+      "form": [
+        "Internal GOP Configuration"
+      ],
+      "prompt": "Brightnesst Setting",
+      "help": "Set Gop Brightnesst value",
+      "opcode": "NUMERIC",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x121a",
+      "raw": "079a571e581e722801001a12041200000000ffffffff01000000",
+      "options": [
+        {
+          "offset": "0x6ae4f",
+          "package_relative": "0x25b5b",
+          "op": 91,
+          "name": "DEFAULT",
+          "scope": false,
+          "raw": "5b09000002ff000000",
+          "default_id": 0,
+          "value_type": 2,
+          "value": 255
+        },
+        {
+          "offset": "0x6ae58",
+          "package_relative": "0x25b64",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "090a571e220200000000",
+          "text_id": 7767,
+          "option_flags": 34,
+          "value_type": 2,
+          "value": 0,
+          "text_id_text": "Brightnesst Setting"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ac25",
+          "expression": [
+            {
+              "offset": "0x6ac27",
+              "package_relative": "0x25933",
+              "op": 70,
+              "name": "TRUE",
+              "scope": false,
+              "raw": "4602"
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6ae2d",
+          "expression": [
+            {
+              "offset": "0x6ae2f",
+              "package_relative": "0x25b3b",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "12068b0f0000",
+              "question_ref": 3979,
+              "equals": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6bf7f",
+      "question_id": "0xcc7",
+      "form": [
+        "Boot"
+      ],
+      "prompt": "POST Beep",
+      "help": "Enabled for allowing beep during system POST.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x14bc",
+      "raw": "0591cd22ce22c70c0100bc141010000100",
+      "options": [
+        {
+          "offset": "0x6bf90",
+          "package_relative": "0x26c9c",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09070300000001",
+          "text_id": 3,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "Enabled"
+        },
+        {
+          "offset": "0x6bf97",
+          "package_relative": "0x26ca3",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09070400300000",
+          "text_id": 4,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "Disabled"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "GRAY_OUT_IF",
+          "offset": "0x6bf77",
+          "expression": [
+            {
+              "offset": "0x6bf79",
+              "package_relative": "0x26c85",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "12062e0f0100",
+              "question_ref": 3886,
+              "equals": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6d9f6",
+      "question_id": "0xd03",
+      "form": [
+        "Integrated Graphics Configuration"
+      ],
+      "prompt": "Initiate Graphic Adapter",
+      "help": "Selects a graphics device as the primary boot device.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x8b7",
+      "raw": "0591ba0cbb0c030d0100b7081010000100",
+      "options": [
+        {
+          "offset": "0x6da07",
+          "package_relative": "0x28713",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907bd0c300001",
+          "text_id": 3261,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "PEG"
+        },
+        {
+          "offset": "0x6da0e",
+          "package_relative": "0x2871a",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907bc0c000000",
+          "text_id": 3260,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 0,
+          "text_id_text": "IGD"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "GRAY_OUT_IF",
+          "offset": "0x6d9ee",
+          "expression": [
+            {
+              "offset": "0x6d9f0",
+              "package_relative": "0x286fc",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "12062e0f0100",
+              "question_ref": 3886,
+              "equals": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matches": [
+        "graphics_console_post"
+      ],
+      "module": "Setup.efi",
+      "offset": "0x6da29",
+      "question_id": "0x2abf",
+      "form": [
+        "Integrated Graphics Configuration"
+      ],
+      "prompt": "Integrated Graphics Share Memory",
+      "help": "Followed by Intel DVMT technology requirement, the overall integrated graphics share memory shown in the OS would be larger due to allocated by VGA driver to support present cutting-edge software.",
+      "opcode": "ONE_OF",
+      "store": {
+        "offset": "0x45355",
+        "package_relative": "0x61",
+        "op": 36,
+        "name": "VARSTORE",
+        "scope": false,
+        "raw": "241c43d687eca4ebb54ba1e53f3e36b20da90100be14536574757000",
+        "parents": [
+          "0x452f8"
+        ],
+        "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+        "store_id": 1,
+        "size": 5310,
+        "variable": "Setup"
+      },
+      "var_offset": "0x892",
+      "raw": "0591930ca30cbf2a01009208141001fe00",
+      "options": [
+        {
+          "offset": "0x6da3a",
+          "package_relative": "0x28746",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907940c000001",
+          "text_id": 3220,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 1,
+          "text_id_text": "32M"
+        },
+        {
+          "offset": "0x6da41",
+          "package_relative": "0x2874d",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907950c300002",
+          "text_id": 3221,
+          "option_flags": 48,
+          "value_type": 0,
+          "value": 2,
+          "text_id_text": "64M"
+        },
+        {
+          "offset": "0x6da48",
+          "package_relative": "0x28754",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907960c0000f2",
+          "text_id": 3222,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 242,
+          "text_id_text": "12M"
+        },
+        {
+          "offset": "0x6da4f",
+          "package_relative": "0x2875b",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907970c0000f3",
+          "text_id": 3223,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 243,
+          "text_id_text": "16M"
+        },
+        {
+          "offset": "0x6da56",
+          "package_relative": "0x28762",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907980c0000f4",
+          "text_id": 3224,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 244,
+          "text_id_text": "20M"
+        },
+        {
+          "offset": "0x6da5d",
+          "package_relative": "0x28769",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907990c0000f5",
+          "text_id": 3225,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 245,
+          "text_id_text": "24M"
+        },
+        {
+          "offset": "0x6da64",
+          "package_relative": "0x28770",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09079a0c0000f6",
+          "text_id": 3226,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 246,
+          "text_id_text": "28M"
+        },
+        {
+          "offset": "0x6da6b",
+          "package_relative": "0x28777",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09079b0c0000f7",
+          "text_id": 3227,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 247,
+          "text_id_text": "32M/F7"
+        },
+        {
+          "offset": "0x6da72",
+          "package_relative": "0x2877e",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09079c0c0000f8",
+          "text_id": 3228,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 248,
+          "text_id_text": "36M"
+        },
+        {
+          "offset": "0x6da79",
+          "package_relative": "0x28785",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09079d0c0000f9",
+          "text_id": 3229,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 249,
+          "text_id_text": "40M"
+        },
+        {
+          "offset": "0x6da80",
+          "package_relative": "0x2878c",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09079e0c0000fa",
+          "text_id": 3230,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 250,
+          "text_id_text": "44M"
+        },
+        {
+          "offset": "0x6da87",
+          "package_relative": "0x28793",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "09079f0c0000fb",
+          "text_id": 3231,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 251,
+          "text_id_text": "48M"
+        },
+        {
+          "offset": "0x6da8e",
+          "package_relative": "0x2879a",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907a00c0000fc",
+          "text_id": 3232,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 252,
+          "text_id_text": "52M"
+        },
+        {
+          "offset": "0x6da95",
+          "package_relative": "0x287a1",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907a10c0000fd",
+          "text_id": 3233,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 253,
+          "text_id_text": "56M"
+        },
+        {
+          "offset": "0x6da9c",
+          "package_relative": "0x287a8",
+          "op": 9,
+          "name": "ONE_OF_OPTION",
+          "scope": false,
+          "raw": "0907a20c0000fe",
+          "text_id": 3234,
+          "option_flags": 0,
+          "value_type": 0,
+          "value": 254,
+          "text_id_text": "60M"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "GRAY_OUT_IF",
+          "offset": "0x6d9ee",
+          "expression": [
+            {
+              "offset": "0x6d9f0",
+              "package_relative": "0x286fc",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "12062e0f0100",
+              "question_ref": 3886,
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "kind": "SUPPRESS_IF",
+          "offset": "0x6da17",
+          "expression": [
+            {
+              "offset": "0x6da19",
+              "package_relative": "0x28725",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": true,
+              "raw": "1286c02a0000",
+              "question_ref": 10944,
+              "equals": 0
+            },
+            {
+              "offset": "0x6da1f",
+              "package_relative": "0x2872b",
+              "op": 18,
+              "name": "EQ_ID_VAL",
+              "scope": false,
+              "raw": "1206670f0100",
+              "question_ref": 3943,
+              "equals": 1
+            },
+            {
+              "offset": "0x6da25",
+              "package_relative": "0x28731",
+              "op": 21,
+              "name": "AND",
+              "scope": false,
+              "raw": "1502"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hii_string_hits": [
+    {
+      "module": "AMITSE.efi",
+      "language": "en-US",
+      "package": "0x762554",
+      "token": "827",
+      "text": "All settings were reset to default values.\r\nPress F1 to Run SETUP\r\nPress F2 to Continue",
+      "matches": [
+        "post_error_policy"
+      ]
+    },
+    {
+      "module": "AMITSE.efi",
+      "language": "en-US",
+      "package": "0x762554",
+      "token": "835",
+      "text": "System power fault triggered due to power surge detected during previous boot up to protect system from unstable power supply!\r\nPress F1 to Run SETUP.\r\nPress any key to continue……",
+      "matches": [
+        "post_error_policy"
+      ]
+    },
+    {
+      "module": "AMITSE.efi",
+      "language": "en-US",
+      "package": "0x762554",
+      "token": "1056",
+      "text": "Your M2 Device have been changed\r\nPress F1 to Run SETUP\r\nPress F2 to Continue",
+      "matches": [
+        "post_error_policy"
+      ]
+    },
+    {
+      "module": "AMITSE.efi",
+      "language": "en-US",
+      "package": "0x762554",
+      "token": "1057",
+      "text": "Your M2 Device have been Remove\r\nPress F1 to Run SETUP\r\nPress F2 to Continue",
+      "matches": [
+        "post_error_policy"
+      ]
+    },
+    {
+      "module": "AMITSE.efi",
+      "language": "en-US",
+      "package": "0x762554",
+      "token": "1058",
+      "text": "Your M2 Device configuration difference with latest m2 Genie enable\r\nPress F1 to Run SETUP\r\nPress F2 to Continue",
+      "matches": [
+        "post_error_policy"
+      ]
+    },
+    {
+      "module": "AMITSE.efi",
+      "language": "en-US",
+      "package": "0x762554",
+      "token": "1059",
+      "text": "Your M2 Device have been Removed,Did you wants delete m2 Genie data\r\nPress F1 to Run SETUP\r\nPress F2 to Continue",
+      "matches": [
+        "post_error_policy"
+      ]
+    },
+    {
+      "module": "AMITSE.efi",
+      "language": "en-US",
+      "package": "0x762554",
+      "token": "1060",
+      "text": "M2 Genie error\r\nPress F1 to Run SETUP\r\n",
+      "matches": [
+        "post_error_policy"
+      ]
+    }
+  ],
+  "platform_vga_named_varstores": []
+}

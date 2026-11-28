@@ -1,109 +1,109 @@
-# Fase 4 — E7C31IMS.110 frente a E7C31IMS.160
+# Phase 4 — E7C31IMS.110 versus E7C31IMS.160
 
-MSI B365M PRO-VH, MS-7C31. Fecha de análisis: 2026-11-26. Exclusivamente análisis estático de archivos locales; sin ejecutar firmware, modificar imágenes, acceder a NVRAM ni operar sobre dispositivos físicos.
+MSI B365M PRO-VH, MS-7C31. Analysis date: 2026-11-26. Static analysis of local files only; no firmware execution, image modification, NVRAM access, or physical device operation.
 
-## Conclusión y recomendación
+## Conclusion and recommendation
 
-**Sí existe un cambio comprobado en el tratamiento de GOP ausente:** AMITSE .160 incorpora una salida que devuelve EFI_NOT_READY cuando falla LocateProtocol(GOP) y un estado interno es distinto de 4. En .110 esa rama no existe y se reintenta con A1/Stall.
+**A verified change exists in the handling of missing GOP:** AMITSE .160 adds an exit returning EFI_NOT_READY when LocateProtocol(GOP) fails and an internal state is not 4. This branch is absent in .110, which retries with A1/Stall.
 
-**No se demuestra una solución general de arranque headless.** La .160 conserva el bucle cuando el estado vale 4; el servicio TSE y las entradas de Setup gráfica y alternativa establecen ese valor. Además, el consumidor gráfico de la alerta térmica conserva una llamada por GOP sin comprobación del retorno de adquisición. La espera condicionada de F1/F2 de MsiFastBootDxe permanece **idéntica byte a byte** en la función examinada, y ClickBiosUi sigue siendo exactamente el mismo PE.
+**A general headless boot solution is not demonstrated.** Version .160 retains the loop when the state is 4; the TSE service and both graphical and alternate Setup entries set that value. In addition, the graphics consumer for the thermal alert retains a GOP call without checking the acquisition return value. The conditional F1/F2 wait in MsiFastBootDxe remains **byte-for-byte identical** in the examined function, and ClickBiosUi remains the exact same PE.
 
-**Recomendación:** actualizar a la versión oficial .160 tiene fundamento como mantenimiento de seguridad, dadas las correcciones publicadas. No conviene presentarla como reparación confirmada del bloqueo sin GPU ni esperar que agregue un modo Headless seleccionable. El cambio de AMITSE justifica interés técnico en una futura validación, pero puede no ayudar si la máquina entra en el estado de Setup o se bloquea antes. Esta fase no realiza ni prescribe operaciones de flasheo.
+**Recommendation:** updating to official version .160 is justified as security maintenance, given the published fixes. It should not be presented as a confirmed fix for the no-GPU hang or expected to add a selectable Headless mode. The AMITSE change merits technical interest and future validation, but may not help if the machine enters the Setup state or hangs earlier. This phase neither performs nor prescribes flashing.
 
-La recomendación se refiere a una versión obtenida y verificada desde el canal oficial. Aquí se verificaron los hashes e integridad de las imágenes locales; **no se completó su autenticación contra el objeto de descarga publicado por MSI**, por el límite de procedencia explicado a continuación.
+The recommendation refers to a version obtained and verified through the official channel. Hashes and integrity of the local images were checked here; **authentication against the download object published by MSI was not completed**, due to the provenance limitation described below.
 
-## 1. Imágenes, hashes y procedencia
+## 1. Images, hashes, and provenance
 
-| Versión | Archivo local | Tamaño | SHA-256 calculado |
+| Version | Local file | Size | Calculated SHA-256 |
 |---|---|---:|---|
 | .110 | `7C31v11/E7C31IMS.110` | 16777216 bytes | `5118adcb111729bea81a195266be82b62a986205cbf2c0ccc3505afcfc567412` |
 | .160 | `7C31v16/7C31v160/E7C31IMS.160` | 16777216 bytes | `5a5d8fd3f437086a91e48efda93ccbf68155d3fe01023c9522d69007c2ac1afd` |
 
-La página oficial indexada identifica 7C31v11 con fecha 2019-04-09 y 7C31v16 con fecha 2024-08-09. Para .160 declara la corrección CVE-2024-36877. El índice oficial también distingue una beta 7C31v162 de 2021; **esa beta no es el archivo comparado**. [Soporte MSI](https://jp.msi.com/Motherboard/B365M-PRO-VH/support), [espejo regional](https://it.msi.com/Motherboard/B365M-PRO-VH/support).
+The indexed official page lists 7C31v11 dated 2019-04-09 and 7C31v16 dated 2024-08-09. It lists a fix for CVE-2024-36877 in .160. The official index also lists a 2021 beta, 7C31v162; **that beta is not the file compared here**. [MSI support](https://jp.msi.com/Motherboard/B365M-PRO-VH/support), [regional mirror](https://it.msi.com/Motherboard/B365M-PRO-VH/support).
 
-Los hashes publicados asociados a las entradas de descarga son diferentes de los hashes de los archivos raw locales:
+The published hashes associated with the download entries differ from the hashes of the local raw files:
 
-| Entrada de descarga | SHA-256 publicado asociado |
+| Download entry | Associated published SHA-256 |
 |---|---|
 | 7C31v11 | `76793d982024593463071bd85d693f905a293a93c25220a4d31d4bd525647c23` |
 | 7C31v16 | `3c7768805fd7d1a670285ef4f6a3082d7033dbc0f1187e1bdbce7a979e2fd49a` |
 
-No se considera esa diferencia prueba de modificación: no se obtuvo el objeto que MSI hasheó. La descarga directa de `7C31v16.zip` falló con `curl: Could not resolve host: download.msi.com`. El objeto publicado puede ser un paquete distinto del raw de 16 MiB; **su alcance exacto no se verificó**. Tampoco se presenta el hash local como una firma de autenticidad. Las entradas de BIOS se recuperaron mediante resultados indexados del dominio MSI; la apertura directa de las páginas devolvió una estructura HTML dinámica sin esas entradas. [Registro de procedencia y límites](sources/official-provenance.json).
+This difference is not considered proof of modification: the object hashed by MSI was not obtained. Direct download of `7C31v16.zip` failed with `curl: Could not resolve host: download.msi.com`. The published object may be a package different from the 16 MiB raw image; **its exact scope was not verified**. The local hash is not presented as an authenticity signature either. BIOS entries were retrieved from indexed results on the MSI domain; direct page access returned dynamic HTML without those entries. [Provenance record and limitations](sources/official-provenance.json).
 
-Las notas locales que acompañan .160, conservadas sin alterar y [copiadas como evidencia](sources/7C31v1x160.txt), tienen fecha interna 2024/08/02 y mencionan CVE-2024-36877 y LogoFAIL. El aviso de seguridad de MSI confirma la publicación de una corrección del SMM Handler para ese CVE. Esto fundamenta el motivo de seguridad; no documenta headless. [Avisos oficiales MSI](https://www.msi.com/support/security-advisory).
+The local notes accompanying .160, preserved unaltered and [copied as evidence](sources/7C31v1x160.txt), are internally dated 2024/08/02 and mention CVE-2024-36877 and LogoFAIL. MSI's security advisory confirms publication of an SMM Handler fix for that CVE. This supports the security rationale; it does not document headless operation. [Official MSI advisories](https://www.msi.com/support/security-advisory).
 
-**Límite temporal:** comparar únicamente los extremos .110 y .160 no identifica en qué actualización intermedia apareció cada diferencia. No se atribuye la rama nueva de AMITSE específicamente al parche de agosto de 2024 ni a LogoFAIL.
+**Temporal limitation:** comparing only versions .110 and .160 does not identify which intervening update introduced each difference. The new AMITSE branch is not specifically attributed to the August 2024 patch or LogoFAIL.
 
-## 2. Herramientas, método y cobertura
+## 2. Tools, method, and coverage
 
-Se reutilizaron los extractores de fase 1, 7-Zip 26.02, Universal IFR Extractor ya compilado y Ghidra 12.1.2 FLATPAK. No se instalaron dependencias. Los scripts anteriores se leyeron sin modificarlos; un wrapper cambia exclusivamente el archivo de entrada y el directorio de salida durante su ejecución. [Wrapper y procedencia](scripts/extract_versions.py), [hashes de herramientas e imágenes](evidence/extraction-provenance.json).
+The phase 1 extractors, 7-Zip 26.02, previously compiled Universal IFR Extractor, and Ghidra 12.1.2 FLATPAK were reused. No dependencies were installed. Earlier scripts were read without modification; a wrapper changes only the input file and output directory during execution. [Wrapper and provenance](scripts/extract_versions.py), [tool and image hashes](evidence/extraction-provenance.json).
 
-La extracción y decodificación de **ambas** imágenes se repitió en directorios separados `110/` y `160/`, sin escribir sobre los resultados anteriores. Los cinco volúmenes de cada imagen tienen checksum de cabecera válido y extracción 7-Zip con salida cero.
+Extraction and decoding of **both** images were repeated in separate `110/` and `160/` directories, without overwriting earlier results. All five volumes in each image have valid header checksums and completed 7-Zip extraction with exit code zero.
 
-El inventario compara GUID FFS completos. Dos GUID se repiten en distintos volúmenes; en esos casos se emparejan por GUID y volumen, sin fusionarlos. La asociación corrige el problema del prefijo `DE23ACEE`: PchInitDxe y SaInitDxe son módulos distintos. Todos los ejecutables extraídos de cada imagen quedaron asociados una sola vez a su registro FFS. [Comparador](scripts/compare_inventory.py).
+The inventory compares full FFS GUIDs. Two GUIDs repeat across volumes; those entries are paired by GUID and volume without merging them. This resolves the `DE23ACEE` prefix issue: PchInitDxe and SaInitDxe are distinct modules. Every executable extracted from each image was associated exactly once with its FFS record. [Comparator](scripts/compare_inventory.py).
 
-Se conservaron proyectos Ghidra nuevos `AMITSE160`, `Bds160` y `Support160`. La exportación examinada contiene 322 funciones de cinco módulos y **29031 registros de instrucciones contrastados contra sus bytes originales**, sin errores de decompilación en las funciones exportadas. Las direcciones antiguas no se usaron como semillas BDS de .160. [Validación](evidence/validation.json), [exportador](scripts/ExportPhase4.java).
+New Ghidra projects `AMITSE160`, `Bds160`, and `Support160` were preserved. The examined export contains 322 functions from five modules and **29,031 instruction records checked against their original bytes**, with no decompilation errors in exported functions. Old addresses were not used as .160 BDS seeds. [Validation](evidence/validation.json), [exporter](scripts/ExportPhase4.java).
 
-El log de importación AMITSE registra cuatro diagnósticos `Invalid GIF data` del detector automático de recursos. Se conservaron: esos objetos no se usaron para determinar el flujo gráfico ni se interpretan como prueba de una vulnerabilidad. La decompilación seleccionada y la comparación de sus instrucciones contra el PE finalizaron correctamente; no se afirma una importación sin diagnósticos de todo tipo.
+The AMITSE import log records four `Invalid GIF data` diagnostics from the automatic resource detector. They were preserved; those objects were not used to determine graphics flow and are not interpreted as evidence of a vulnerability. Selected decompilation and instruction comparison against the PE completed successfully; no claim is made that the import had no diagnostics of any kind.
 
-Las direcciones que siguen son RVA en el PE correspondiente, con base preferida cero para los módulos citados. No son offsets de la imagen SPI. Ghidra altera exclusivamente su propia base de análisis; no exporta firmware modificado. El cambio de hashes o tamaños no se interpreta automáticamente como cambio de comportamiento.
+Addresses below are RVAs in the corresponding PE, using preferred base zero for the cited modules. They are not offsets in the SPI image. Ghidra changes only its own analysis database; it does not export modified firmware. Changes in hashes or sizes are not automatically interpreted as behavioral changes.
 
-## 3. Inventario de módulos
+## 3. Module inventory
 
-| Medida | .110 | .160 |
+| Measure | .110 | .160 |
 |---|---:|---:|
-| Volúmenes FV detectados | 5 | 5 |
-| Archivos FFS, incluido padding | 447 | 452 |
-| Ejecutables extraídos EFI/TE | 344 | 350 |
-| Miembros asociados, excluidos archivos de padding | 562 | 574 |
-| Módulos con paquetes HII | 20 | 21 |
+| FV volumes detected | 5 | 5 |
+| FFS files, including padding | 447 | 452 |
+| EFI/TE executables extracted | 344 | 350 |
+| Associated members, excluding padding files | 562 | 574 |
+| Modules with HII packages | 20 | 21 |
 
-La comparación, excluyendo PAD, produce 170 registros con payloads asociados idénticos, 262 con payloads diferentes, 8 incorporaciones y 1 eliminación. Otros cinco registros se comparan solo por FFS: dos idénticos y tres distintos. Las diferencias de padding explican que el incremento total FFS sea cinco y no el neto de siete registros sin PAD. [Resumen](evidence/inventory-summary.json).
+Excluding PAD, the comparison yields 170 records with identical associated payloads, 262 with different payloads, 8 additions, and 1 removal. Five other records are compared only by FFS: two identical and three different. Padding differences explain why the total FFS increase is five rather than the net increase of seven non-PAD records. [Summary](evidence/inventory-summary.json).
 
-El [inventario completo](INVENTARIO_MODULOS.md) contiene GUID, tamaños FFS y estado. Los JSON [por versión](110/evidence/inventory.json), [de .160](160/evidence/inventory.json) y [comparativo](evidence/module-comparison.json) conservan SHA-256 completos del FFS y de sus miembros, tamaños descomprimidos y hashes de secciones PE.
+The [complete inventory](INVENTARIO_MODULOS.md) contains GUIDs, FFS sizes, and status. The [per-version JSON](110/evidence/inventory.json), [.160 JSON](160/evidence/inventory.json), and [comparison JSON](evidence/module-comparison.json) preserve full SHA-256 values for FFS files and their members, decompressed sizes, and PE section hashes.
 
-Entre las incorporaciones figuran TCMPEI, TCMDXE, AmiCspGlobalNvsDxe, SmmConfidentialMem, TpmNvmeSupport y NvmeRstPassword, además de recursos freeform. La eliminación corresponde a un recurso JPEG. Sus nombres no demuestran ninguna nueva política de arranque sin GPU.
+Additions include TCMPEI, TCMDXE, AmiCspGlobalNvsDxe, SmmConfidentialMem, TpmNvmeSupport, and NvmeRstPassword, along with freeform resources. The removed item is a JPEG resource. Their names do not establish a new boot policy for operation without a GPU.
 
-### Módulos relacionados con la investigación gráfica
+### Modules related to the graphics investigation
 
-| Módulo | GUID FFS | Bytes payload .110 → .160 | Resultado |
+| Module | FFS GUID | Payload bytes .110 → .160 | Result |
 |---|---|---:|---|
-| AMITSE | `b1da0adf-4f77-4070-a88e-bffe1c60529a` | 7908192 → 7943936 | PE y .text diferentes; cambio de error demostrado |
-| Bds | `8f4b8f82-9b91-4028-86e6-f4db7d4c1dff` | 106880 → 114976 | PE y .text diferentes; tabla de 71 → 73 etapas |
-| ClickBiosUi | `70718a53-e05e-41a4-8420-378bea75951f` | 260320 → 260320 | PE completo idéntico |
-| ClickBiosUiEx | `b232ade2-2b22-4fc1-a726-73752d38c76d` | 18912 → 18912 | PE completo idéntico |
-| GraphicsAlgorithm | `96f19fda-dfc3-4353-9fa8-63c09299518a` | 29664 → 29664 | PE completo idéntico |
-| GraphicsAlgorithmEx | `4d912afa-1045-46e7-ad9a-96109c1f248f` | 66048 → 66048 | PE completo idéntico |
-| GraphicsConsole | `43e7abdd-e352-4cfb-a230-4cdc1d350e5c` | 21664 → 21664 | PE completo idéntico |
-| GopDebugDxe | `b8fe3d49-dcf3-4cbb-8070-47b4f5a34559` | 1472 → 1472 | PE completo idéntico |
-| GraphicsOutputTools | `dd9978ae-fbab-4165-b50a-90be37156ef8` | 12640 → 12640 | Hash diferente; mismo tamaño no implica igualdad |
-| MsiFastBootDxe | `e65eba81-f97c-675c-3acd-3f7f588437b8` | 6368 → 6368 | PE diferente; espera F1/F2 idéntica |
-| SaInitDxe | `de23acee-cf55-4fb6-aa77-984ab53de811` | 51456 → 51520 | Cambia; conserva el guard local de dispositivo ausente |
-| NbPei | `79aa6086-035a-4ad9-a89a-a6d5aa27f0e2` | 14848 → 14160 | TE diferente; cambio semántico VGA no demostrado |
-| SiInit | `299d6f8b-2ec9-4e40-9ec6-ddaa7ebf5fd9` | 138056 → 143464 | TE diferente |
-| SiInitPreMem | `a8499e65-a6f6-48b0-96db-45c266030d83` | 360064 → 362376 | TE diferente |
-| PlatformInit | `59add62d-a1c0-44c5-a90f-a1168770468c` | 73912 → 77344 | TE diferente |
-| PlatformInitPreMem | `eeee611d-f78f-4fb9-b868-55907f169280` | 69504 → 73056 | TE diferente |
+| AMITSE | `b1da0adf-4f77-4070-a88e-bffe1c60529a` | 7908192 → 7943936 | PE and .text differ; error-handling change established |
+| Bds | `8f4b8f82-9b91-4028-86e6-f4db7d4c1dff` | 106880 → 114976 | PE and .text differ; table has 71 → 73 stages |
+| ClickBiosUi | `70718a53-e05e-41a4-8420-378bea75951f` | 260320 → 260320 | Entire PE identical |
+| ClickBiosUiEx | `b232ade2-2b22-4fc1-a726-73752d38c76d` | 18912 → 18912 | Entire PE identical |
+| GraphicsAlgorithm | `96f19fda-dfc3-4353-9fa8-63c09299518a` | 29664 → 29664 | Entire PE identical |
+| GraphicsAlgorithmEx | `4d912afa-1045-46e7-ad9a-96109c1f248f` | 66048 → 66048 | Entire PE identical |
+| GraphicsConsole | `43e7abdd-e352-4cfb-a230-4cdc1d350e5c` | 21664 → 21664 | Entire PE identical |
+| GopDebugDxe | `b8fe3d49-dcf3-4cbb-8070-47b4f5a34559` | 1472 → 1472 | Entire PE identical |
+| GraphicsOutputTools | `dd9978ae-fbab-4165-b50a-90be37156ef8` | 12640 → 12640 | Different hash; equal size does not imply equality |
+| MsiFastBootDxe | `e65eba81-f97c-675c-3acd-3f7f588437b8` | 6368 → 6368 | PE differs; F1/F2 wait is identical |
+| SaInitDxe | `de23acee-cf55-4fb6-aa77-984ab53de811` | 51456 → 51520 | Changes; retains local missing-device guard |
+| NbPei | `79aa6086-035a-4ad9-a89a-a6d5aa27f0e2` | 14848 → 14160 | TE differs; semantic VGA change not established |
+| SiInit | `299d6f8b-2ec9-4e40-9ec6-ddaa7ebf5fd9` | 138056 → 143464 | TE differs |
+| SiInitPreMem | `a8499e65-a6f6-48b0-96db-45c266030d83` | 360064 → 362376 | TE differs |
+| PlatformInit | `59add62d-a1c0-44c5-a90f-a1168770468c` | 73912 → 77344 | TE differs |
+| PlatformInitPreMem | `eeee611d-f78f-4fb9-b868-55907f169280` | 69504 → 73056 | TE differs |
 
-Los [hashes completos de estos módulos y Setup](HASHES_MODULOS_GRAFICOS.md) permiten verificar las identidades. Que varios PE gráficos sean idénticos demuestra que sus instrucciones no cambiaron; **no** demuestra que su contexto de ejecución sea idéntico, porque AMITSE, BDS, Setup y otros productores sí cambian.
+The [full hashes for these modules and Setup](HASHES_MODULOS_GRAFICOS.md) allow their identities to be verified. Identical graphics PEs show that their instructions did not change; **they do not** show that their execution context is identical, because AMITSE, BDS, Setup, and other producers changed.
 
-## 4. AMITSE: diferencia concreta ante GOP ausente
+## 4. AMITSE: specific change for missing GOP
 
 | Elemento | .110 | .160 |
 |---|---:|---:|
-| Rutina de adquisición | `0x4A1A0` | `0x4C598` |
+| Acquisition routine | `0x4A1A0` | `0x4C598` |
 | GOP global | `0x139560` | `0x142500` |
 | MSI UI global | `0x1398C8` | `0x142870` |
-| Literal GUID GOP | `0x1227F8` | `0x128418` |
-| Literal GUID MSI UI | `0x121888` | `0x127AD8` |
+| GOP GUID literal | `0x1227F8` | `0x128418` |
+| MSI UI GUID literal | `0x121888` | `0x127AD8` |
 | LoadFirmwareFile helper | `0x49FE8` | `0x4C3E0` |
-| Estado que controla la salida nueva | No se comprueba en la rama de fallo GOP | QWORD RAM `0x142540` |
+| State controlling the new exit | Not checked in GOP failure branch | RAM QWORD `0x142540` |
 
-Los GUID solicitados siguen siendo GOP `9042a9de-23dc-4a38-96fb-7aded080516a` y MSI UI `dc113a49-a77e-49f9-8d09-9dbf776c6711`. El cambio no consiste en pedir un protocolo gráfico distinto.
+The requested GUIDs remain GOP `9042a9de-23dc-4a38-96fb-7aded080516a` and MSI UI `dc113a49-a77e-49f9-8d09-9dbf776c6711`. The change does not request a different graphics protocol.
 
-### Hecho demostrado, confianza alta
+### Established fact, high confidence
 
-En .110, tras LocateProtocol(GOP) distinto de cero, se emite A1, se solicita Stall(100000 µs), se borra GOP y se vuelve al bucle. En .160 se inserta esta comprobación **antes** de A1/Stall:
+In .110, after LocateProtocol(GOP) returns nonzero, A1 is emitted, Stall(100000 µs) is requested, GOP is cleared, and execution returns to the loop. In .160, this check is inserted **before** A1/Stall:
 
 ```asm
 ; E7C31IMS.160, AMITSE
@@ -120,10 +120,10 @@ En .110, tras LocateProtocol(GOP) distinto de cero, se emite A1, se solicita Sta
 0004ce8a  0f8549ffffff        JNZ 0x4CDD9               ; bucle conservado
 ...
 0004d0ac  48b80600000000000080 MOV RAX,0x8000000000000006
-0004d0b6  ebe6                JMP 0x4D09E              ; epílogo: EFI_NOT_READY
+0004d0b6  ebe6                JMP 0x4D09E              ; epilogue: EFI_NOT_READY
 ```
 
-Pseudocódigo de la diferencia, sin reproducir la inicialización UI completa:
+Pseudocode for the difference, without reproducing full UI initialization:
 
 ```c
 status = LocateProtocol(GOP, &gop);
@@ -138,77 +138,77 @@ if (status != EFI_SUCCESS) {
 }
 ```
 
-No se transforma el bucle en una política general de tres intentos ni se agrega un timeout local para el estado 4. La rama tampoco cubre por sí misma el caso GOP disponible pero MSI UI ausente: ese reintento persiste después del helper de carga. La comparación inicial MSI sigue usando signo, mientras las pruebas del reintento usan status cero.
+The loop is not changed into a general three-attempt policy, and no local timeout is added for state 4. Nor does this branch cover the case where GOP is available but MSI UI is missing: that retry persists after the load helper. The initial MSI comparison still uses sign, while retry checks use status zero.
 
-La salida EFI_NOT_READY va directamente al epílogo: omite la continuación de configuración UI y callbacks de esa invocación. Que deje de esperar no significa que haya producido interfaces utilizables ni que sus llamadores puedan continuar sin completar esa inicialización.
+The EFI_NOT_READY exit goes directly to the epilogue, skipping UI configuration and callbacks for that invocation. Stopping the wait does not mean usable interfaces were produced or that callers can continue without completing that initialization.
 
-Fuentes: [C .160](evidence/ghidra/AMITSE.efi/0004c598.c), [Assembly](evidence/ghidra/AMITSE.efi/0004c598.asm), [CFG](evidence/ghidra/AMITSE.efi/0004c598-cfg.json), [rutina .110 preservada](../phase2/evidence/AMITSE.efi/0004a1a0.asm). El verificador contrasta expresamente los bytes de la comparación nueva, el salto de salida, el retorno EFI_NOT_READY y el backedge.
+Sources: [C for .160](evidence/ghidra/AMITSE.efi/0004c598.c), [Assembly](evidence/ghidra/AMITSE.efi/0004c598.asm), [CFG](evidence/ghidra/AMITSE.efi/0004c598-cfg.json), [preserved .110 routine](../phase2/evidence/AMITSE.efi/0004a1a0.asm). The verifier explicitly checks bytes for the new comparison, exit branch, EFI_NOT_READY return, and backedge.
 
-### Estado interno y alcance real de la mejora
+### Internal state and actual scope of the improvement
 
-**Hechos, confianza alta:**
+**Facts, high confidence:**
 
-- El servicio TSE de .160 está en `0x9D20`; su interfaz publicada en `0x12B660` contiene ese primer puntero. En `0xA771` escribe 4 en `0x142540` antes de escoger la interfaz gráfica `0x41764` o la alternativa `0x152D4`.
-- La rutina gráfica vuelve a escribir 4 en `0x4182F`, antes de llamar a adquisición en `0x41893`.
-- La alternativa `0x152D4` también escribe 4, en `0x15329`. Elegir esa alternativa no garantiza salir por EFI_NOT_READY si posteriormente se alcanza la adquisición bajo ese estado.
-- Hay otros productores del estado y otros valores. No se identifica este QWORD como una variable IFR/NVRAM «Headless»; su interpretación como estado de ejecución UI es una inferencia sustentada por esas escrituras.
+- The .160 TSE service is at `0x9D20`; its published interface at `0x12B660` contains this pointer as its first entry. At `0xA771`, it writes 4 to `0x142540` before choosing graphical interface `0x41764` or alternate interface `0x152D4`.
+- The graphics routine writes 4 again at `0x4182F`, before calling acquisition at `0x41893`.
+- Alternate path `0x152D4` also writes 4, at `0x15329`. Choosing this alternate path does not guarantee an EFI_NOT_READY exit if acquisition is later reached with that state.
+- There are other producers of the state and other values. This QWORD is not identified as a “Headless” IFR/NVRAM variable; interpreting it as UI runtime state is an inference supported by these writes.
 
-[Servicio TSE](evidence/ghidra/AMITSE.efi/00009d20.c), [GUI](evidence/ghidra/AMITSE.efi/00041764.c), [alternativa](evidence/ghidra/AMITSE.efi/000152d4.c), [referencias al estado](evidence/ghidra/AMITSE.efi/global-xrefs.json).
+[TSE service](evidence/ghidra/AMITSE.efi/00009d20.c), [GUI](evidence/ghidra/AMITSE.efi/00041764.c), [alternative](evidence/ghidra/AMITSE.efi/000152d4.c), [state references](evidence/ghidra/AMITSE.efi/global-xrefs.json).
 
-Las escrituras de 4 son hechos locales: si ese valor se conserva hasta la consulta GOP, se mantiene la espera. No se cerró el efecto de todos los hooks y callbacks intermedios sobre el estado, ni se observó su valor en el servidor.
+The writes of 4 are local facts: if that value persists until the GOP lookup, the wait remains. The effects of all intermediate hooks and callbacks on the state have not been resolved, and its value on the server was not observed.
 
-**Otro hecho que limita el bypass:** `0x82F44`, consumidor comparable a `0x80444` en .110, llama a adquisición en `0x8302C`, carga GOP y termina invocando su primer método en `0x83058`. No comprueba el EFI_STATUS de adquisición ni protege esa invocación frente a GOP NULL. La ruta está condicionada por su argumento y por Setup/alerta térmica; no se afirma que sea siempre alcanzada al retirar la GPU. [Assembly del consumidor](evidence/ghidra/AMITSE.efi/00082f44.asm).
+**Another fact limiting a bypass:** `0x82F44`, a consumer comparable to .110's `0x80444`, calls acquisition at `0x8302C`, loads GOP, and eventually invokes its first method at `0x83058`. It does not check the acquisition EFI_STATUS or guard that call against GOP NULL. The path is conditioned on its argument and Setup/thermal alert state; it is not claimed to run whenever the GPU is removed. [Consumer Assembly](evidence/ghidra/AMITSE.efi/00082f44.asm).
 
-**Inferencia, confianza media-alta:** la salida nueva puede evitar una espera en contextos distintos del estado 4, pero no garantiza que todos sus llamadores toleren recursos gráficos ausentes. Las rutas Setup conservan explícitamente la condición de espera. **Hipótesis pendiente:** que la secuencia real del servidor use un contexto beneficiado por el retorno nuevo y pueda llegar a BootOrder.
+**Inference, medium-high confidence:** the new exit may avoid a wait in contexts other than state 4, but does not guarantee all callers tolerate missing graphics resources. Setup paths explicitly retain the wait condition. **Open hypothesis:** the server's actual sequence uses a context that benefits from the new return and can reach BootOrder.
 
-## 5. BDS, ClickBiosUi y bloqueos anteriores
+## 5. BDS, ClickBiosUi, and earlier hangs
 
 ### BDS
 
-Las tablas se descubrieron por etiquetas y punteros de cada PE, comprobando terminadores, en lugar de trasladar offsets antiguos:
+The tables were located using labels and pointers in each PE, with terminators checked, rather than carrying over old offsets:
 
-| Elemento | .110 | .160 |
+| Item | .110 | .160 |
 |---|---:|---:|
-| Tabla de funciones | `0x13D40` | `0x15780` |
-| Tabla de etiquetas | `0x13F80` | `0x159D0` |
-| Etapas | 71 | 73 |
+| Function table | `0x13D40` | `0x15780` |
+| Label table | `0x13F80` | `0x159D0` |
+| Stages | 71 | 73 |
 | Dispatcher | `0x235C` | `0x2364` |
-| HandoffToTse | índice 69, `0x22A0` | índice 71, `0x22A8` |
-| ReadBootOptionAndBoot | índice 70, `0x2440` | índice 72, `0x2448` |
+| HandoffToTse | index 69, `0x22A0` | index 71, `0x22A8` |
+| ReadBootOptionAndBoot | index 70, `0x2440` | index 72, `0x2448` |
 
-Se agregan las etapas etiquetadas `AmiConnectPcieNvme` y `CollectSdioBbsDevices`. `StartUsbControllers`/`ConnectUsbConIn` pasan a etiquetas terminadas en `Ex`. El nombre de una etapa no basta para atribuirle política headless. [Tablas completas y diff](BDS_COMPARADO.md).
+Stages labeled `AmiConnectPcieNvme` and `CollectSdioBbsDevices` were added. `StartUsbControllers`/`ConnectUsbConIn` changed to labels ending in `Ex`. A stage name alone is insufficient to attribute a headless policy. [Complete tables and diff](BDS_COMPARADO.md).
 
-El núcleo del dispatcher .160 mantiene CALL indirecto en `0x242A`, carga la siguiente función e ignora el resultado anterior, como .110. Handoff .160 sigue localizando TSE y retorna cuando falla; si lo encuentra llama al primer método sin timeout local. Luego la tabla conserva el fallback BootOrder, que llama al helper UEFI `0xCD0` y puede alcanzar LoadImage/StartImage. No se encontró una nueva selección explícita «no hay GPU ⇒ saltear TSE» en ese handoff.
+The .160 dispatcher core retains the indirect CALL at `0x242A`, loads the next function, and ignores the previous result, as in .110. The .160 handoff still looks up TSE and returns if the lookup fails; if found, it calls the first method without a local timeout. The table then retains the BootOrder fallback, which calls UEFI helper `0xCD0` and may reach LoadImage/StartImage. No explicit new “no GPU ⇒ skip TSE” selection was found in that handoff.
 
-[Dispatcher .160](evidence/ghidra/Bds.efi/00002364.asm), [Handoff .160](evidence/ghidra/Bds.efi/000022a8.c), [fallback .160](evidence/ghidra/Bds.efi/00002448.c), [helper](evidence/ghidra/Bds.efi/00000cd0.c). La continuidad real sigue dependiendo de controladores, callbacks y del cargador; esta fase no ejecuta esas rutas.
+[Dispatcher .160](evidence/ghidra/Bds.efi/00002364.asm), [Handoff .160](evidence/ghidra/Bds.efi/000022a8.c), [fallback .160](evidence/ghidra/Bds.efi/00002448.c), [helper](evidence/ghidra/Bds.efi/00000cd0.c). Actual continuation still depends on drivers, callbacks, and the loader; this phase does not execute those paths.
 
-### ClickBiosUi y MsiFastBootDxe
+### ClickBiosUi and MsiFastBootDxe
 
-ClickBiosUi, ClickBiosUiEx, GraphicsAlgorithm, GraphicsAlgorithmEx y GraphicsConsole son idénticos en sus payloads completos. En particular, la dependencia de GOP de la entrada ClickBiosUi revisada anteriormente sigue presente, incluidas sus rutas de error; la igualdad del PE permite reutilizar esa evidencia con confianza alta. [Evidencia GOP de ClickBiosUi](../evidence/ClickBiosUi-GOP-required.txt).
+ClickBiosUi, ClickBiosUiEx, GraphicsAlgorithm, GraphicsAlgorithmEx, and GraphicsConsole have identical full payloads. In particular, the previously reviewed GOP dependency at the ClickBiosUi entry remains, including its error paths; PE identity allows that evidence to be reused with high confidence. [ClickBiosUi GOP evidence](../evidence/ClickBiosUi-GOP-required.txt).
 
-MsiFastBootDxe cambia de hash global, pero las funciones `0x31C`, `0x2E4` y `0x2A8` son idénticas byte a byte: **920, 56 y 59 bytes**, respectivamente. La primera conserva la búsqueda de SimpleTextOut y la condición de nibble CMOS `0xDA == 1`, seguida de aviso y espera F1/F2 sin timeout local. Los helpers conservan las lecturas/escrituras de CMOS extendido observadas estáticamente. [C .160](evidence/ghidra/MsiFastBootDxe.efi/0000031c.c), [comparación de bytes](evidence/validation.json). Nada de esas operaciones se ejecutó sobre hardware.
+MsiFastBootDxe's overall hash changes, but functions `0x31C`, `0x2E4`, and `0x2A8` are byte-for-byte identical: **920, 56, and 59 bytes**, respectively. The first retains the SimpleTextOut lookup and CMOS nibble condition `0xDA == 1`, followed by the F1/F2 prompt and wait with no local timeout. The helpers retain statically observed extended CMOS reads/writes. [C for .160](evidence/ghidra/MsiFastBootDxe.efi/0000031c.c), [byte comparison](evidence/validation.json). None of these operations was performed on hardware.
 
-### System Agent y PEI
+### System Agent and PEI
 
-SaInitDxe conserva un guard de lectura `0xE0010000 == 0xFFFFFFFF` que omite el cuerpo de IntelGraphicsMem y retorna localmente con éxito. La función se desplaza de `0x1BC4` a `0x1B90`; el salto relevante de .160 está en `0x1C42`. [C nuevo](evidence/ghidra/SaInitDxe.efi/00001b90.c), [Assembly](evidence/ghidra/SaInitDxe.efi/00001b90.asm). Su interpretación como ausencia de IGD bajo el mapeo ECAM usado es consistente con el análisis anterior; no demuestra que todos los callbacks SA toleren ausencia de cualquier GPU.
+SaInitDxe retains a read guard `0xE0010000 == 0xFFFFFFFF` that skips the IntelGraphicsMem body and returns locally with success. The function moves from `0x1BC4` to `0x1B90`; the relevant .160 branch is at `0x1C42`. [New C](evidence/ghidra/SaInitDxe.efi/00001b90.c), [Assembly](evidence/ghidra/SaInitDxe.efi/00001b90.asm). Interpreting this as IGD absence under the ECAM mapping used is consistent with earlier analysis; it does not establish that all SA callbacks tolerate the absence of any GPU.
 
-NbPei, SiInit, SiInitPreMem y módulos de plataforma cambian en tamaño/hash. Esta fase no reconstruye completamente sus grafos y esperas de hardware para .160. **No se demuestra ni se descarta una eliminación de un bloqueo VGA anterior a AMITSE en esos módulos.** Diferencias por recompilación, direcciones o estructura de configuración no bastan para atribuirles una política nueva.
+NbPei, SiInit, SiInitPreMem, and platform modules change in size/hash. This phase does not fully reconstruct their graphs and hardware waits for .160. **Whether these modules remove a VGA-related hang before AMITSE is neither established nor ruled out.** Differences from recompilation, addresses, or configuration structure are not enough to attribute a new policy to them.
 
-## 6. Formularios IFR y configuración
+## 6. IFR forms and configuration
 
-| Medida | .110 | .160 |
+| Measure | .110 | .160 |
 |---|---:|---:|
-| Preguntas HII decodificadas | 4797 | 4866 |
-| Preguntas de Setup | 4386 | 4455 |
-| Errores de decodificación de strings HII | 0 | 0 |
+| HII questions decoded | 4797 | 4866 |
+| Setup questions | 4386 | 4455 |
+| HII string decoding errors | 0 | 0 |
 
-El Universal IFR Extractor independiente coincide con los **32395 opcodes** Setup de .160, sin diferencias en bytes. [Resumen y validación cruzada](evidence/ifr-summary.json).
+The independent Universal IFR Extractor matches all **32,395 Setup opcodes** in .160, with no byte differences. [Summary and cross-validation](evidence/ifr-summary.json).
 
-Hay una renumeración extensa de QuestionIds, FormIds y offsets de variables. La comparación exacta por identificadores arroja numerosas altas/bajas estructurales; **no se interpretan como miles de opciones nuevas o eliminadas**. Se agrega una vista lógica por módulo, GUID FormSet, título de formulario, texto de pregunta y variable, con ordinal para duplicados. Es un emparejamiento heurístico, declarado como tal, que conserva las expresiones originales para revisión. [IFR gráfico comparado](IFR_GRAFICOS.md), comparación exacta (`evidence/ifr-comparison.json`, artefacto del archivo local completo), vista lógica (`evidence/ifr-logical-comparison.json`, artefacto del archivo local completo).
+QuestionIds, FormIds, and variable offsets are extensively renumbered. Exact comparison by identifiers yields many structural additions/removals; **these are not interpreted as thousands of new or removed options**. A logical view is also provided, matching by module, FormSet GUID, form title, question text, and variable, with an ordinal for duplicates. This is a heuristic match, identified as such, that preserves the original expressions for review. [Compared graphics IFR](IFR_GRAFICOS.md), exact comparison (`evidence/ifr-comparison.json`, an artifact in the complete local archive), logical view (`evidence/ifr-logical-comparison.json`, an artifact in the complete local archive).
 
-### Opciones representativas y offsets
+### Representative options and offsets
 
-| Opción | Offset Setup .110 → .160 | Opciones / diferencia demostrada |
+| Option | Setup offset .110 → .160 | Options / established difference |
 |---|---|---|
 | Initiate Graphic Adapter | `0x8B3 → 0x8B7` | PEG=1, IGD=0, conservadas; aparece en dos formularios |
 | Internal Graphics | `0x8BF → 0x8C3` | Auto=2, Disabled=0, Enabled=1, conservadas |
@@ -216,46 +216,46 @@ Hay una renumeración extensa de QuestionIds, FormIds y offsets de variables. La
 | Windows 10 WHQL Support | `0x1207 → 0x1210` | CSM=0, UEFI=1, conservadas |
 | CSM Support | `0x1242 → 0x124C` | Disabled=0, Enabled=1, conservadas |
 | Above 4G memory/Crypto Currency mining | `0x1216 → 0x121F` | Sigue presente |
-| Re-Size BAR Support | Ausente → `0x1220` | Disabled=0 / Enabled=1, dos apariciones verificadas |
+| Re-Size BAR Support | Absent → `0x1220` | Disabled=0 / Enabled=1, two verified occurrences |
 
-Los offsets anteriores **no son intercambiables entre versiones**. Esta tabla documenta el cambio de esquema; no se usan para escribir variables ni se ofrecen como instrucciones de configuración.
+The offsets above **are not interchangeable across versions**. This table documents schema changes; they are not used to write variables or provided as configuration instructions.
 
-### Condiciones de ocultamiento/deshabilitación
+### Suppression/disable conditions
 
-- WHQL y la segunda aparición de Initiate Graphic Adapter conservan GRAY_OUT_IF sobre SystemAccess+0 == 1; el QuestionId de esa referencia pasa de `0xF03` a `0xF2E`.
-- Internal Graphics conserva SUPPRESS_IF sobre SetupVolatileData+2 == 32; el QuestionId referido pasa de `0xF66` a `0xF92`.
-- CSM Support conserva una condición sobre SecureBoot+0 == 1, con referencia `0xF5C → 0xF87`, además de un SUPPRESS_IF con expresión constante UINT64(1).
-- VGA Support conserva una condición sobre Fast Boot == 0, referencia `0xC30 → 0xC55`, y otro SUPPRESS_IF con constante UINT64(1).
-- Re-Size BAR aparece bajo GRAY_OUT_IF sobre la referencia SystemAccess de .160.
+- WHQL and the second Initiate Graphic Adapter occurrence retain GRAY_OUT_IF on SystemAccess+0 == 1; the referenced QuestionId changes from `0xF03` to `0xF2E`.
+- Internal Graphics retains SUPPRESS_IF on SetupVolatileData+2 == 32; the referenced QuestionId changes from `0xF66` to `0xF92`.
+- CSM Support retains a condition on SecureBoot+0 == 1, with reference `0xF5C → 0xF87`, as well as SUPPRESS_IF with constant expression UINT64(1).
+- VGA Support retains a condition on Fast Boot == 0, reference `0xC30 → 0xC55`, and another SUPPRESS_IF with constant UINT64(1).
+- Re-Size BAR appears under GRAY_OUT_IF on the .160 SystemAccess reference.
 
-Estos son hechos sobre el árbol IFR y sus operandos. La interpretación de una opción como visible o editable en una sesión concreta requiere el estado real y el comportamiento del browser OEM; no se infiere solo de que una cadena exista. Los JSON conservan scopes, opcodes, valores, opciones, defaults y varstores de ambas versiones.
+These are facts about the IFR tree and its operands. Determining whether an option is visible or editable in a specific session requires actual state and OEM browser behavior; it is not inferred only from the existence of a string. The JSON files preserve scopes, opcodes, values, options, defaults, and varstores for both versions.
 
-Las búsquedas sobre prompts de **todos los módulos HII decodificados** no encuentran Headless, VGA Detection, Halt On Error, Wait for F1 ni redirección serie en ninguna versión, según los patrones registrados. [Búsquedas negativas](evidence/ifr-negative-searches.json). Esto no demuestra ausencia de política interna o formularios construidos dinámicamente. En particular, la espera F1/F2 existe en código aunque no haya aparecido una pregunta configurable equivalente.
+Searches across **all decoded HII modules** found no Headless, VGA Detection, Halt On Error, Wait for F1, or serial redirection prompts in either version, according to the recorded patterns. [Negative searches](evidence/ifr-negative-searches.json). This does not prove that internal policies or dynamically constructed forms are absent. In particular, the F1/F2 wait exists in code even though no equivalent configurable question was found.
 
-Re-Size BAR y Above 4G no se identifican como una solución a la ausencia de hardware gráfico. Tampoco habilitar Internal Graphics puede crear la iGPU que no tiene el i5-9400F del contexto de este proyecto.
+Re-Size BAR and Above 4G are not identified as solutions for missing graphics hardware. Enabling Internal Graphics also cannot create the iGPU that the i5-9400F in this project context does not have.
 
-## 7. Separación de evidencia e incertidumbre
+## 7. Separating evidence and uncertainty
 
-| Afirmación | Clase / confianza | Alcance |
+| Claim | Class / confidence | Scope |
 |---|---|---|
-| Las imágenes locales tienen los hashes registrados y se preservaron | Hecho / alta | Integridad local; autenticidad contra descarga pendiente |
-| AMITSE .160 agrega retorno EFI_NOT_READY condicionado al estado | Hecho / alta | Instrucciones, CFG y bytes validados |
-| El estado 4 conserva el bucle GOP | Hecho / alta | No hay nuevo timeout local en ese trayecto |
-| TSE y Setup escriben 4 antes de las rutas UI | Hecho / alta | El nuevo retorno no cubre incondicionalmente Setup |
-| La salida nueva puede ayudar fuera de Setup | Inferencia / media-alta | Depende de estado y de consumidores posteriores |
-| La .160 garantiza headless con i5-9400F y sin GPU | Hipótesis no demostrada | No hay captura física ni arranque observado |
-| ClickBiosUi y otros PE gráficos permanecen idénticos | Hecho / alta | Igualdad byte a byte; no igualdad de contexto |
-| La espera F1/F2 fue eliminada | Refutado en la función revisada / alta | Función .31C idéntica de 920 bytes |
-| Se agregó una opción Headless en los IFR extraídos | Sin evidencia | Búsquedas negativas con cobertura declarada |
-| Se corrigió un bloqueo PEI VGA específico | Pendiente | No se completó la reconstrucción semántica de los TE nuevos |
-| Las diferencias se introdujeron exactamente en 2024 | No determinado | Solo se compararon los dos extremos |
-| Actualizar tiene una razón de seguridad independiente de headless | Inferencia sustentada en aviso del fabricante / alta | No equivale a auditoría propia de las correcciones CVE/LogoFAIL |
+| Local images have the recorded hashes and were preserved | Fact / high | Local integrity; download authenticity still pending |
+| AMITSE .160 adds a state-conditioned EFI_NOT_READY return | Fact / high | Instructions, CFG, and bytes validated |
+| State 4 retains the GOP loop | Fact / high | No new local timeout on that path |
+| TSE and Setup write 4 before UI paths | Fact / high | The new return does not unconditionally cover Setup |
+| The new exit may help outside Setup | Inference / medium-high | Depends on state and later consumers |
+| .160 guarantees headless operation with an i5-9400F and no GPU | Unproven hypothesis | No physical capture or observed boot |
+| ClickBiosUi and other graphics PEs remain identical | Fact / high | Byte-for-byte identity; not identical context |
+| The F1/F2 wait was removed | Refuted in reviewed function / high | Function .31C is identical, 920 bytes |
+| A Headless option was added to extracted IFR | No evidence | Negative searches with stated coverage |
+| A specific PEI VGA hang was fixed | Pending | Semantic reconstruction of new TEs is incomplete |
+| Differences were introduced exactly in 2024 | Undetermined | Only the two endpoints were compared |
+| Updating has a security rationale independent of headless operation | Inference supported by manufacturer advisory / high | Not equivalent to an independent audit of CVE/LogoFAIL fixes |
 
-Para el problema específico, la respuesta es: **hay una mejora parcial y verificable del flujo de error, pero persisten condiciones que impiden afirmar compatibilidad headless**. La evidencia más discriminante pendiente sería establecer qué estado y qué fase alcanza la máquina real. Esta fase conserva ese punto como incertidumbre y no lo sustituye con resultados del modelo C de la fase anterior.
+For the specific problem, the answer is: **there is a partial, verifiable improvement to the error path, but conditions remain that prevent claiming headless compatibility**. The most discriminating missing evidence would establish which state and phase the actual machine reaches. This phase preserves that uncertainty rather than replacing it with results from the prior phase's C model.
 
-## 8. Reproducción y preservación
+## 8. Reproduction and preservation
 
-Todo el trabajo nuevo está en `analysis/phase4/`. Scripts, registros y proyectos Ghidra acompañan el informe. Las herramientas originales y las fases 1–3 permanecen intactas; se comprobaron sus cuatro manifiestos, incluido el laboratorio AMITSE.
+All new work is under `analysis/phase4/`. Scripts, logs, and Ghidra projects accompany the report. The original tools and phases 1–3 remain intact; their four manifests, including the AMITSE lab manifest, were checked.
 
 ```bash
 cd .
@@ -270,4 +270,4 @@ sha256sum --check --quiet analysis/phase3/AMITSE_LAB_SHA256SUMS
 sha256sum --check --quiet analysis/phase4/SHA256SUMS
 ```
 
-Para repetir la extracción desde cero, `scripts/extract_versions.py` lee ambas imágenes y escribe únicamente en los subdirectorios de esta fase. La validación IFR usa la salida independiente guardada de `ifrextract`; su comando y las invocaciones Ghidra quedan documentados en [REPRODUCIR.md](REPRODUCIR.md). No se generaron imágenes instalables ni se realizó una prueba de arranque.
+To repeat extraction from scratch, `scripts/extract_versions.py` reads both images and writes only to this phase's subdirectories. IFR validation uses the saved independent output from `ifrextract`; its command and Ghidra invocations are documented in [REPRODUCIR.md](REPRODUCIR.md). No installable images were generated and no boot test was performed.

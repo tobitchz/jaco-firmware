@@ -1,90 +1,90 @@
-# Análisis de AMITSE con Ghidra para el arranque sin GPU
+# Ghidra analysis of AMITSE for booting without a GPU
 
 MSI B365M PRO-VH MS-7C31 · BIOS E7C31IMS.110 · 26 de noviembre de 2026
 
-## Resultado y alcance de la conclusión
+## Result and scope of the conclusion
 
-**Ghidra confirma un bucle de adquisición de protocolos gráficos sin límite local de reintentos en `AMITSE+0x4A1A0`.** Cuando no existen el protocolo de interfaz MSI y un GOP, su ruta de fallo vuelve a intentar obtener GOP después de una espera de 100 ms. Esa espera no es un timeout. Si el código alcanza esa ruta y los protocolos siguen ausentes, no retorna.
+**Ghidra confirms a graphics protocol acquisition loop with no local retry limit at `AMITSE+0x4A1A0`.** When both the MSI interface protocol and GOP are missing, its failure path retries GOP acquisition after a 100 ms wait. That wait is not a timeout. If execution reaches this path and the protocols remain unavailable, it does not return.
 
-Se identificaron **siete llamadas directas**, una conexión de Bds con el servicio de AMITSE y consumidores posteriores que requieren punteros gráficos válidos. **Eliminar sólo el salto de repetición no constituye una solución headless:** puede convertir la espera en una llamada a través de `NULL` o en una interfaz parcialmente inicializada.
+**Seven direct calls**, a connection from Bds to the AMITSE service, and later consumers that require valid graphics pointers were identified. **Removing only the retry branch is not a headless solution:** it may turn the wait into a call through `NULL` or leave the interface partially initialized.
 
-También existe una selección interna entre una ruta de interfaz gráfica y otra de texto. Su presencia no demuestra soporte de arranque sin GPU: la ruta alternativa conserva caminos de llamadas hacia código gráfico y no se ha probado su seguridad sin GOP.
+There is also an internal selection between a graphical interface path and a text path. Its presence does not demonstrate support for booting without a GPU: the alternate path retains call paths into graphics code, and its safety without GOP has not been tested.
 
-**No puede determinarse con estos archivos si el equipo real se detiene antes de entrar en AMITSE, dentro del bucle o en otra rutina.** Sí puede demostrarse que el servicio de AMITSE invocado desde Bds tiene caminos hacia el bucle. Las condiciones efectivas del arranque —valores de variables, protocolos instalados, callbacks, errores y hardware— no están contenidas por completo en esta imagen.
+**These files cannot establish whether the actual system stops before entering AMITSE, inside the loop, or in another routine.** They do establish that the AMITSE service invoked from Bds has paths to the loop. The effective boot conditions—variable values, installed protocols, callbacks, errors, and hardware—are not fully represented in this image.
 
-## Método, herramientas y preservación
+## Method, tools, and preservation
 
-Se utilizó **Ghidra 12.1.2 FLATPAK**, revisión `c0f584bf229fffba61b36431f3ce30c0c3e4e682`, instalado en el sistema. El lanzador estándar de la instalación no encontró `support/launch.properties`; se inició su analizador headless mediante `Utility.jar` y `ghidra.GhidraClassLoader`, usando Java 21. No se instalaron dependencias.
+The system-installed **Ghidra 12.1.2 FLATPAK**, revision `c0f584bf229fffba61b36431f3ce30c0c3e4e682`, was used. The standard launcher could not find `support/launch.properties`; its headless analyzer was started through `Utility.jar` and `ghidra.GhidraClassLoader` using Java 21. No dependencies were installed.
 
-Todos los proyectos, preferencias, temporales y exportaciones se crearon bajo `analysis/phase2/`. Se importaron los PE con el loader Portable Executable, lenguaje `x86:LE:64:default`, ABI `windows` y base de imagen `0`. Se analizaron AMITSE, Bds y ClickBiosUi; MsiFastBootDxe y StatusCodeDxe se importaron adicionalmente para consultar sus funciones y referencias, sin exportar decompilaciones seleccionadas en esta fase.
+All projects, preferences, temporary files, and exports were created under `analysis/phase2/`. The PEs were imported with the Portable Executable loader, language `x86:LE:64:default`, ABI `windows`, and image base `0`. AMITSE, Bds, and ClickBiosUi were analyzed; MsiFastBootDxe and StatusCodeDxe were also imported to inspect their functions and references, without exporting selected decompilations in this phase.
 
-El script [ExportFirmware.java](scripts/ExportFirmware.java) crea nombres y tipos parciales en la **base de análisis**, exporta referencias, bloques de control, instrucciones y C del decompilador. No escribe bytes en los PE ni exporta ejecutables modificados. Los nombres terminados en `_inferred`, y los nombres descriptivos de este informe, son nombres del analista, no símbolos originales recuperados.
+The [ExportFirmware.java](scripts/ExportFirmware.java) script creates partial names and types in the **analysis database**, and exports references, control-flow blocks, instructions, and decompiler C. It does not write bytes to the PEs or export modified executables. Names ending in `_inferred`, along with descriptive names in this report, are analyst-assigned names, not recovered original symbols.
 
-La detección automática omitió algunas funciones alcanzadas mediante tablas. Se añadieron entradas verificadas en `0x156D0`, `0x3F974`, `0x63AEC`, `0x9DA4`, `0x4124`, `0x3F480` y `0x71B44`; después de esa delimitación, Ghidra enumeró 1.939 funciones en AMITSE. Este número no constituye una garantía de descubrimiento exhaustivo de todo el código.
+Automatic analysis missed some functions reached through tables. Verified entry points were added at `0x156D0`, `0x3F974`, `0x63AEC`, `0x9DA4`, `0x4124`, `0x3F480`, and `0x71B44`; after this refinement, Ghidra enumerated 1,939 functions in AMITSE. This number does not guarantee exhaustive discovery of all code.
 
-| Archivo | SHA-256 |
+| File | SHA-256 |
 |---|---|
-| Imagen original, 16 MiB | `5118adcb111729bea81a195266be82b62a986205cbf2c0ccc3505afcfc567412` |
+| Original image, 16 MiB | `5118adcb111729bea81a195266be82b62a986205cbf2c0ccc3505afcfc567412` |
 | AMITSE.efi descomprimido | `2c74ddf4ff7d549aa043e0d256aa095b888802bad0c3014fd7bb2830413c1c2a` |
 | Bds.efi | `d8f9c3815db61776c60cba600ed68eeb1a836bbac09edc68957ff5a09ec1bce7` |
 | ClickBiosUi.efi | `ca689340ae1b705443eac346d699c9547a10b1806791c0b9693f652f816bd91b` |
 
-AMITSE corresponde al FFS `b1da0adf-4f77-4070-a88e-bffe1c60529a`, situado en `0x846700` de la imagen original. **Las direcciones de este informe son RVA dentro de cada PE descomprimido**, salvo indicación expresa. No se pueden sumar directamente al offset FFS para obtener una posición de parche en la imagen comprimida.
+AMITSE corresponds to FFS `b1da0adf-4f77-4070-a88e-bffe1c60529a`, located at `0x846700` in the original image. **Addresses in this report are RVAs within each decompressed PE**, unless explicitly stated otherwise. They cannot be added directly to the FFS offset to obtain a patch location in the compressed image.
 
-No se ejecutó firmware, no se accedió a dispositivos y no se escribieron variables UEFI/NVRAM. Algunas funciones examinadas contienen escrituras de variables y puertos como parte del firmware: se documentan como instrucciones del binario, no como operaciones realizadas durante el análisis.
+No firmware was executed, no devices were accessed, and no UEFI/NVRAM variables were written. Some examined functions contain variable and port writes as part of the firmware; these are documented as binary instructions, not operations performed during the analysis.
 
-## Criterios de confianza
+## Confidence criteria
 
-- **Alta:** bytes e instrucciones verificados en el PE, referencias de Ghidra o correspondencia estructural inequívoca con una interfaz UEFI.
-- **Media:** función o significado inferidos por la combinación de llamadores, datos y consumidores, sin símbolos ni tipos originales completos.
-- **No determinado:** comportamiento real del servidor, viabilidad de un parche o una condición que necesita estado de ejecución ausente.
+- **High:** bytes and instructions verified in the PE, Ghidra references, or an unambiguous structural match to a UEFI interface.
+- **Medium:** a function or meaning inferred from callers, data, and consumers, without complete original symbols or types.
+- **Undetermined:** actual server behavior, patch feasibility, or a condition that requires missing runtime state.
 
-El C exportado puede incluir tipos incompletos, variables de pila separadas artificialmente y avisos del decompilador. El pseudocódigo siguiente simplifica esos detalles; las instrucciones y bytes de los archivos `.asm` son la evidencia de referencia.
+The exported C may include incomplete types, artificially separated stack variables, and decompiler warnings. The pseudocode below simplifies these details; the instructions and bytes in the `.asm` files are the reference evidence.
 
-## Rutina de adquisición de gráficos
+## Graphics acquisition routine
 
-Ghidra delimita `AcquireMsiGraphics_inferred` entre `0x4A1A0` y `0x4AD76`. La función inicializa tablas de configuración de la interfaz, intenta conseguir protocolos y, al terminar, configura variables de interfaz y callbacks. Su retorno normal es **siempre cero**, mediante `XOR EAX,EAX` en `0x4AD67` y `RET` en `0x4AD76`.
+Ghidra bounds `AcquireMsiGraphics_inferred` between `0x4A1A0` and `0x4AD76`. The function initializes interface configuration tables, attempts to acquire protocols, and then configures interface variables and callbacks. Its normal return is **always zero**, via `XOR EAX,EAX` at `0x4AD67` and `RET` at `0x4AD76`.
 
-Los dos globales de Boot Services usados por ella se identifican con confianza alta:
+The two Boot Services globals it uses are identified with high confidence:
 
-| Global AMITSE | Significado | Evidencia |
+| AMITSE global | Meaning | Evidence |
 |---|---|---|
-| `0x1394F0` | `EFI_BOOT_SERVICES *` | Inicialización desde `EFI_SYSTEM_TABLE+0x60` en `0x362`–`0x36C`; reasignación desde el segundo global en `0x3A84` |
-| `0x144E40` | Segundo global del mismo servicio | Inicialización desde el argumento SystemTable en `0x3A84` |
-| `0x139560` | `EFI_GRAPHICS_OUTPUT_PROTOCOL *`, GOP | Salida de LocateProtocol con GUID GOP; consumidores usan QueryMode, SetMode y Mode |
-| `0x1398C8` | Interfaz MSI principal | Salida de LocateProtocol con GUID `dc113a49…`; consumidores llaman métodos de esa interfaz |
-| `0x74E28D` | Indicador transitorio durante la carga de ClickBiosUi | Se pone a 1 antes del helper de carga y a 0 después |
+| `0x1394F0` | `EFI_BOOT_SERVICES *` | Initialized from `EFI_SYSTEM_TABLE+0x60` at `0x362`–`0x36C`; reassigned from the second global at `0x3A84` |
+| `0x144E40` | Second global for the same service | Initialized from the SystemTable argument at `0x3A84` |
+| `0x139560` | `EFI_GRAPHICS_OUTPUT_PROTOCOL *`, GOP | Output from LocateProtocol with GOP GUID; consumers use QueryMode, SetMode, and Mode |
+| `0x1398C8` | Main MSI interface | LocateProtocol output with GUID `dc113a49…`; consumers call methods on this interface |
+| `0x74E28D` | Transient flag during ClickBiosUi loading | Set to 1 before the load helper and to 0 afterward |
 
-Las posiciones `BootServices+0x140` y `+0xF8` corresponden a `LocateProtocol` y `Stall` en x64. Las estructuras y el GUID estándar se contrastaron con las copias de [UefiSpec.h](../sources/UefiSpec.h) y [GraphicsOutput.h](../sources/GraphicsOutput.h) conservadas en la primera fase.
+The `BootServices+0x140` and `+0xF8` offsets correspond to `LocateProtocol` and `Stall` on x64. Structures and the standard GUID were cross-checked against the copies of [UefiSpec.h](../sources/UefiSpec.h) and [GraphicsOutput.h](../sources/GraphicsOutput.h) preserved in phase 1.
 
-### GUID solicitados y archivos cargados
+### Requested GUIDs and loaded files
 
-| Uso | GUID completo | Ubicación/evidencia | Confianza |
+| Use | Full GUID | Location/evidence | Confidence |
 |---|---|---|---|
-| GOP estándar solicitado | `9042a9de-23dc-4a38-96fb-7aded080516a` | Literal AMITSE `0x1227F8`, solicitado en `0x4AA01` | Alta |
-| Interfaz MSI principal solicitada | `dc113a49-a77e-49f9-8d09-9dbf776c6711` | Literal AMITSE `0x121888`; búsquedas `0x4A9D2` y `0x4AA78`; ClickBiosUi la instala | Alta para identidad y productor; media para el nombre descriptivo |
-| Extensión MSI solicitada después del bucle | `dc113a4a-a77e-49f9-8d09-9dbf776c6700` | Construida en pila en `0x4AA8A`–`0x4AADF`; búsqueda `0x4AAEC`; literal ClickBiosUiEx `0x2E0` | Alta |
-| Archivo FFS ClickBiosUi, no GUID de protocolo | `70718a53-e05e-41a4-8420-378bea75951f` | Literal AMITSE `0x122808`; argumento de carga en `0x4AA55` | Alta |
-| Archivo FFS ClickBiosUiEx, no GUID de protocolo | `b232ade2-2b22-4fc1-a726-73752d38c76d` | Literal AMITSE `0x122818`; carga en `0x4AB0A` | Alta |
+| Requested standard GOP | `9042a9de-23dc-4a38-96fb-7aded080516a` | AMITSE literal `0x1227F8`, requested at `0x4AA01` | High |
+| Requested main MSI interface | `dc113a49-a77e-49f9-8d09-9dbf776c6711` | AMITSE literal `0x121888`; lookups at `0x4A9D2` and `0x4AA78`; installed by ClickBiosUi | High for identity and producer; medium for descriptive name |
+| MSI extension requested after the loop | `dc113a4a-a77e-49f9-8d09-9dbf776c6700` | Constructed on the stack at `0x4AA8A`–`0x4AADF`; lookup at `0x4AAEC`; ClickBiosUiEx literal at `0x2E0` | High |
+| ClickBiosUi FFS file, not a protocol GUID | `70718a53-e05e-41a4-8420-378bea75951f` | AMITSE literal `0x122808`; load argument at `0x4AA55` | High |
+| ClickBiosUiEx FFS file, not a protocol GUID | `b232ade2-2b22-4fc1-a726-73752d38c76d` | AMITSE literal `0x122818`; loaded at `0x4AB0A` | High |
 
-En `0x4A9B5` se **instala**, en lugar de solicitarse, una interfaz de callbacks con GUID `4f65aa53-2532-45d0-a6cd-2930c042eb7f`, almacenado en `0x115EA0`. Los GUID de archivos, de protocolos y de namespaces de variables cumplen funciones diferentes y no se tratan como intercambiables.
+At `0x4A9B5`, a callback interface with GUID `4f65aa53-2532-45d0-a6cd-2930c042eb7f`, stored at `0x115EA0`, is **installed** rather than requested. File, protocol, and variable namespace GUIDs serve different purposes and are not treated as interchangeable.
 
-Las ocurrencias literales en módulos extraídos están en [protocol-guid-literals.json](evidence/protocol-guid-literals.json). El GUID de extensión se construye en pila dentro de AMITSE y por eso su ausencia como literal contiguo en ese PE no contradice la decompilación.
+Literal occurrences in extracted modules are listed in [protocol-guid-literals.json](evidence/protocol-guid-literals.json). The extension GUID is constructed on the stack inside AMITSE, so its absence as a contiguous literal in that PE does not contradict the decompilation.
 
 ### Assembly decisivo
 
 ```asm
-; AMITSE: evitar adquisición si la interfaz MSI ya está en memoria
+; AMITSE: skip acquisition if the MSI interface is already in memory
 0004A96D  CMP  qword ptr [0x1398C8],RBP    ; RBP = 0
 0004A974  JNZ  0x4AB0F
 
-; Búsqueda inicial del protocolo MSI
+; Initial lookup of the MSI protocol
 0004A9C9  LEA  RCX,[0x121888]
 0004A9D2  CALL qword ptr [RAX+0x140]      ; LocateProtocol
 0004A9D8  CMP  RAX,RBP
-0004A9DB  JGE  0x4AA8A                   ; estado sin bit de error
+0004A9DB  JGE  0x4AA8A                   ; status without error bit
 
-; Repetición
+; Retry
 0004A9E1  CMP  qword ptr [0x139560],RBP
 0004A9E8  JNZ  0x4AA3B
 0004A9F8  LEA  RCX,[0x1227F8]            ; GUID GOP
@@ -94,7 +94,7 @@ Las ocurrencias literales en módulos extraídos están en [protocol-guid-litera
 0004AA0F  MOV  EDX,0x80
 0004AA14  MOV  AL,0xA1
 0004AA16  OUT  DX,AL
-0004AA1E  MOV  ECX,0x186A0               ; 100000 microsegundos
+0004AA1E  MOV  ECX,0x186A0               ; 100000 microseconds
 0004AA23  CALL qword ptr [RDX+0xF8]      ; Stall
 0004AA29  MOV  qword ptr [0x139560],RBP
 0004AA30  JMP  0x4AA81
@@ -102,7 +102,7 @@ Las ocurrencias literales en módulos extraídos están en [protocol-guid-litera
 0004AA32  CMP  qword ptr [0x139560],RBP
 0004AA39  JZ   0x4AA8A
 
-; Con GOP, cargar ClickBiosUi y volver a pedir la interfaz MSI
+; With GOP, load ClickBiosUi and look up the MSI interface again
 0004AA48  MOV  byte ptr [0x74E28D],0x1
 0004AA55  CALL 0x49FE8
 0004AA71  MOV  byte ptr [0x74E28D],BPL
@@ -112,11 +112,11 @@ Las ocurrencias literales en módulos extraídos están en [protocol-guid-litera
 0004AA84  JNZ  0x4A9E1                  ; bytes 0F 85 57 FF FF FF
 ```
 
-En la ruta sin GOP, el estado de error se conserva en RBX desde `0x4AA07`. La llamada Stall puede cambiar RAX, pero eso no convierte el fallo en éxito: el test del salto hacia atrás utiliza **RBX**. Confianza alta.
+On the no-GOP path, the error status is preserved in RBX from `0x4AA07`. The Stall call may change RAX, but that does not turn the failure into success: the backward-branch test uses **RBX**. High confidence.
 
-El código `0xA1` es una escritura al puerto POST `0x80`. **No es una lectura realizada del hardware y no se equipara al LED VGA.**
+Code `0xA1` is a write to POST port `0x80`. **It is not a hardware reading and is not equated with the VGA LED.**
 
-### Pseudocódigo C reconstruido
+### Reconstructed C pseudocode
 
 ```c
 if (msi_ui == NULL) {
@@ -133,7 +133,7 @@ if (msi_ui == NULL) {
                     goto test_retry;
                 }
                 if (gop == NULL)
-                    break;  /* éxito anómalo sin interfaz válida */
+                    break;  /* anomalous success without a valid interface */
             }
             loading_ui = 1;
             LoadFirmwareFile(CLICKBIOSUI_FILE_GUID);
@@ -150,145 +150,145 @@ configure_ui_variables_and_callbacks();
 return EFI_SUCCESS;
 ```
 
-La reconstrucción completa con direcciones está en [graphics_retry_reconstructed.c](graphics_retry_reconstructed.c); el C producido directamente por Ghidra está en [0004a1a0.c](evidence/AMITSE.efi/0004a1a0.c).
+The complete reconstruction with addresses is in [graphics_retry_reconstructed.c](graphics_retry_reconstructed.c); the C produced directly by Ghidra is in [0004a1a0.c](evidence/AMITSE.efi/0004a1a0.c).
 
-### Grafo del bucle
+### Loop graph
 
 ```mermaid
 flowchart TD
-    A["4A96D: interfaz MSI ya existe"] -->|sí| Z["4AB0F: configuración final"]
+    A["4A96D: MSI interface already exists"] -->|yes| Z["4AB0F: final configuration"]
     A -->|no| B["4A9D2: LocateProtocol MSI UI"]
-    B -->|sin error| X["4AA8A: extensión MSI opcional"]
-    B -->|error| C["4A9E1: existe GOP en caché"]
-    C -->|sí| F["4AA3B: cargar ClickBiosUi"]
+    B -->|no error| X["4AA8A: optional MSI extension"]
+    B -->|error| C["4A9E1: cached GOP exists"]
+    C -->|yes| F["4AA3B: load ClickBiosUi"]
     C -->|no| D["4AA01: LocateProtocol GOP"]
-    D -->|fallo| E["OUT A1; Stall 100 ms; GOP = NULL"]
-    D -->|éxito y puntero válido| F
-    D -->|éxito y NULL anómalo| X
+    D -->|failure| E["OUT A1; Stall 100 ms; GOP = NULL"]
+    D -->|success and valid pointer| F
+    D -->|anomalous success and NULL| X
     F --> G["4AA78: LocateProtocol MSI UI"]
-    G --> H["4AA81: estado igual a cero"]
+    G --> H["4AA81: status equals zero"]
     E --> H
     H -->|no| C
-    H -->|sí| X
+    H -->|yes| X
     X --> Z
 ```
 
-El CFG exportado contiene los bloques y sus destinos reales en [graphics-retry-cfg.json](evidence/graphics-retry-cfg.json). El diagrama combina la comprobación de estado y de puntero de `0x4AA32`; el JSON conserva ambos bloques separados.
+The exported CFG contains the blocks and their actual destinations in [graphics-retry-cfg.json](evidence/graphics-retry-cfg.json). The diagram combines the status and pointer checks at `0x4AA32`; the JSON preserves them as separate blocks.
 
-## Salidas, timeouts y alternativas
+## Exits, timeouts, and alternatives
 
-| Caso | Comportamiento estático | Confianza |
+| Case | Static behavior | Confidence |
 |---|---|---|
-| `msi_ui != NULL` al entrar | Salta a `0x4AB0F`; omite adquisición y búsqueda de extensión | Alta |
-| Primera búsqueda MSI devuelve estado sin bit de error | Salta a `0x4AA8A`; la comprobación inicial es por signo, no igualdad estricta a cero | Alta |
-| GOP disponible y ClickBiosUi consigue publicar la interfaz MSI | La búsqueda MSI devuelve cero y sale del bucle | Alta |
-| GOP ausente de forma persistente | Repite búsqueda, emite A1 y espera 100 ms; no hay contador o plazo local | Alta, condicionada a alcanzar la ruta |
-| GOP presente pero ClickBiosUi no publica la interfaz MSI | Repite carga/búsqueda; no se ve un plazo global del bucle | Alta |
-| LocateProtocol devuelve éxito pero GOP queda `NULL` | Salida excepcional en `0x4AA39`; viola la expectativa de una interfaz válida y no es una alternativa headless utilizable | Alta para la rama, no viable como solución demostrada |
-| Extensión MSI no encontrada después del bucle | Intenta cargar ClickBiosUiEx una vez; no repite la misma búsqueda en otro bucle local | Alta |
-| Timeout de arranque, eventos o watchdog externos | No se demuestra que puedan sacar a esta rutina de la espera; podrían existir efectos externos como un reinicio | No determinado |
+| `msi_ui != NULL` on entry | Branches to `0x4AB0F`; skips acquisition and extension lookup | High |
+| Initial MSI lookup returns a status with no error bit | Branches to `0x4AA8A`; initial check uses sign, not strict equality to zero | High |
+| GOP is available and ClickBiosUi publishes the MSI interface | MSI lookup returns zero and exits the loop | High |
+| GOP remains unavailable | Repeats lookup, emits A1, and waits 100 ms; no local counter or deadline | High, conditional on reaching the path |
+| GOP is available but ClickBiosUi does not publish the MSI interface | Repeats load/lookup; no overall loop deadline is visible | High |
+| LocateProtocol returns success but GOP is `NULL` | Exceptional exit at `0x4AA39`; violates the expectation of a valid interface and is not a usable headless alternative | High for the branch; not demonstrated as viable solution |
+| MSI extension is not found after the loop | Tries to load ClickBiosUiEx once; does not repeat the same lookup in another local loop | High |
+| External boot timeout, events, or watchdog | No evidence they can release this routine from the wait; external effects such as a reset may exist | Undetermined |
 
-El helper `0x49FE8` carga un archivo de firmware mediante `LoadImage` en `0x4A153` y `StartImage` en `0x4A16A`. El bucle **ignora su estado de retorno** y vuelve a consultar el protocolo. Una carga fallida no da lugar a un retorno de error de `0x4A1A0`.
+Helper `0x49FE8` loads a firmware file through `LoadImage` at `0x4A153` and `StartImage` at `0x4A16A`. The loop **ignores its return status** and looks up the protocol again. A failed load does not cause `0x4A1A0` to return an error.
 
-ClickBiosUi tiene una comprobación propia de GOP: entrada `0x18DD0` → inicializador `0x197C0` → LocateProtocol en `0x1984A`. Ante fallo, emite `0x41`, espera 1,5 segundos y retorna el error sin instalar la interfaz MSI principal. Su instalación está más adelante, en `0x19C8D`. Esto explica por qué intentar cargarlo explícitamente no resuelve la falta de un proveedor GOP. Confianza alta; evidencia en [decompilación ClickBiosUi](evidence/ClickBiosUi.efi/000197c0.c).
+ClickBiosUi has its own GOP check: entry `0x18DD0` → initializer `0x197C0` → LocateProtocol at `0x1984A`. On failure, it emits `0x41`, waits 1.5 seconds, and returns an error without installing the main MSI interface. Installation occurs later, at `0x19C8D`. This explains why explicitly loading it does not resolve the lack of a GOP provider. High confidence; see the [ClickBiosUi decompilation](evidence/ClickBiosUi.efi/000197c0.c).
 
-## Llamadores y referencias cruzadas
+## Callers and cross-references
 
-Las siete instrucciones `CALL 0x4A1A0` coinciden entre Ghidra y el desensamblado independiente de la primera fase. Se conservan en [callers-4a1a0.json](evidence/callers-4a1a0.json).
+The seven `CALL 0x4A1A0` instructions match between Ghidra and the independent disassembly from phase 1. They are preserved in [callers-4a1a0.json](evidence/callers-4a1a0.json).
 
-| Función que contiene la llamada | Dirección de CALL | Condición/contexto comprobado | Confianza |
+| Function containing the call | CALL address | Verified condition/context | Confidence |
 |---|---|---|---|
-| `0xEF44` | `0xFC0A` | Ruta de intento de carga de una opción de arranque; en ese punto se elige esta adquisición cuando `byte[0x13955C] == 0`, y `0x546BC` en la otra rama | Alta para llamada/condición; media para la función completa |
-| `0x127CC` | `0x12A1F` | Llama si `byte[0x13955E] != 0`; el servicio principal la usa en una ruta de comprobación de contraseña | Alta para llamada/flag; media para el nombre funcional |
-| `0x156D0` | `0x15764` | Después de una búsqueda de protocolo exitosa y con `byte[0x13955E] != 0`; referencia de datos a esta función en `0x1164D8` | Alta |
-| `0x3F974` | `0x3FAA3` | Ruta de interfaz de Setup gráfica, antes de construir/usar el entorno MSI | Alta para llamada; media para el nombre de la función |
-| `0x63AEC` | `0x63B15` | Si la comprobación de EnterMFlashMode no da 1; pone `byte[0x13955E] = 1`; referencia de tabla en `0x1163C0` | Alta |
-| `0x7CC1C` | `0x7CCD7` | Inicialización protegida por un indicador de ejecución única `0x74B660`; su dirección se instala en una interfaz en `0x132ED0` desde `0x7D68C` | Alta |
-| `0x80444` | `0x8052A` | Ruta de aviso térmico, condicionada por parámetro y configuración de Setup; después usa GOP | Alta para llamada; media para interpretación del aviso |
+| `0xEF44` | `0xFC0A` | Boot option load attempt path; this acquisition is selected when `byte[0x13955C] == 0`, with `0x546BC` used in the other branch | High for call/condition; medium for the full function |
+| `0x127CC` | `0x12A1F` | Called when `byte[0x13955E] != 0`; the main service uses it on a password-check path | High for call/flag; medium for functional name |
+| `0x156D0` | `0x15764` | After a successful protocol lookup and when `byte[0x13955E] != 0`; data reference to this function at `0x1164D8` | High |
+| `0x3F974` | `0x3FAA3` | Graphical Setup interface path, before building/using the MSI environment | High for call; medium for function name |
+| `0x63AEC` | `0x63B15` | If the EnterMFlashMode check is not 1; sets `byte[0x13955E] = 1`; table reference at `0x1163C0` | High |
+| `0x7CC1C` | `0x7CCD7` | Initialization guarded by one-time flag `0x74B660`; its address is installed in an interface at `0x132ED0` from `0x7D68C` | High |
+| `0x80444` | `0x8052A` | Thermal warning path, conditioned on a parameter and Setup configuration; then uses GOP | High for call; medium for interpretation of the warning |
 
-El byte de Setup usado en la condición inicial de `0x80444` corresponde a `Setup+0x1362`, identificado por IFR como **CPU Over Temperature Alert**. Por tanto, ese llamador demuestra una obligación de seguridad del puntero GOP, pero **no se presenta como la ruta que necesariamente ocurre al retirar una GPU**.
+The Setup byte used by the initial condition at `0x80444` corresponds to `Setup+0x1362`, identified by IFR as **CPU Over Temperature Alert**. This caller therefore demonstrates a GOP pointer safety requirement, but **is not presented as a path that necessarily runs when a GPU is removed**.
 
-La rutina `0x546BC`, elegida como alternativa en `0xFC11`, también usa GOP cuando está disponible y trabaja con un buffer de imagen. No hay evidencia para llamarla “arranque headless” o asignarle la función de una consola de texto.
+Routine `0x546BC`, selected as the alternative at `0xFC11`, also uses GOP when available and works with an image buffer. There is no evidence to call it “headless boot” or assign it the function of a text console.
 
-### Tablas de callbacks
+### Callback tables
 
-La tabla que comienza en `0x116120` agrupa funciones bajo identificadores como `0xFFFF0005`, `0xFFFF0010` y `0xFFFF001B`. `0x4124` localiza el grupo y `0x41A0` ejecuta indirectamente sus funciones. Esto explica parte de las referencias de datos que no aparecen como una cadena de CALL directos.
+The table starting at `0x116120` groups functions under identifiers such as `0xFFFF0005`, `0xFFFF0010`, and `0xFFFF001B`. `0x4124` locates the group and `0x41A0` calls its functions indirectly. This explains some data references that do not appear as a sequence of direct CALL instructions.
 
-El inicializador `0x3A84` ejecuta el grupo `0xFFFF0005` en `0x3C5F`. Dentro de ese grupo está el puntero `0x1161F0 → 0x3F480`, que establece `byte[0x13955E] = 1`. **Es un indicador interno de selección gráfica, no una variable IFR/NVRAM identificada como Headless Mode.** Confianza alta para la escritura; media para su denominación como selección gráfica, respaldada por la rama siguiente.
+Initializer `0x3A84` runs group `0xFFFF0005` at `0x3C5F`. That group contains pointer `0x1161F0 → 0x3F480`, which sets `byte[0x13955E] = 1`. **This is an internal graphics selection flag, not an IFR/NVRAM variable identified as Headless Mode.** Confidence is high for the write and medium for its interpretation as graphics selection, supported by the following branch.
 
-La rama del servicio principal en `0xA802`–`0xA81C` comprueba ese byte:
+The main service branch at `0xA802`–`0xA81C` checks this byte:
 
 ```asm
 0000A802  CMP byte ptr [0x13955E],R12B     ; R12B = 0
 0000A809  JZ  0xA817
-0000A810  CALL 0x3F974                    ; ruta gráfica MSI
+0000A810  CALL 0x3F974                    ; MSI graphics path
 0000A815  JMP 0xA821
-0000A81C  CALL 0x15064                    ; ruta alternativa
+0000A81C  CALL 0x15064                    ; alternate path
 ```
 
-La interpretación de la segunda ruta como interfaz de texto es de confianza media. No equivale a ausencia de todo dispositivo de consola. Además, el grafo directo contiene `0x15064 → 0x25AA0 → 0x4E15C → 0x80444`, que puede volver a pedir gráficos bajo sus propias condiciones.
+Interpreting the second path as a text interface has medium confidence. It does not mean that all console devices are absent. In addition, the direct call graph contains `0x15064 → 0x25AA0 → 0x4E15C → 0x80444`, which may request graphics again under its own conditions.
 
-## Relación entre Bds, la entrada de AMITSE y el bucle
+## Relationship between Bds, AMITSE entry, and the loop
 
-Es necesario distinguir tres hitos: cargar/inicializar AMITSE, invocar su servicio desde Bds y llegar a la rutina gráfica.
+Three milestones must be distinguished: loading/initializing AMITSE, invoking its service from Bds, and reaching the graphics routine.
 
-1. **Entrada PE:** `AMITSE+0x300` inicializa el entorno en `0x34C` y llama a `0x3A84`.
-2. **Publicación del servicio:** `0x3A84` llama a `0x9C04`, que publica el protocolo `8a91b1e1-56c7-4adc-abeb-1c2ca1729eff`. La interfaz está en `AMITSE+0x125950` y su primer puntero vale `0x9DA4`.
-3. **Bds entrega el control:** su tabla de funciones contiene `Bds+0x13F68 → 0x22A0`, asociado a la etiqueta `HandoffToTse`. Esta función solicita el mismo GUID en `Bds+0x2344` y, si lo encuentra, llama al primer método de la interfaz en `Bds+0x2354`.
-4. **Servicio principal:** `AMITSE+0x9DA4` decide entre opciones de arranque, comprobación de contraseña, entrada a Setup y otros caminos. Tiene una llamada a `0x127CC` en `0xA422` y otra a `0x3F974` en `0xA810`; ambas funciones pueden alcanzar `0x4A1A0`.
+1. **PE entry:** `AMITSE+0x300` initializes the environment at `0x34C` and calls `0x3A84`.
+2. **Service publication:** `0x3A84` calls `0x9C04`, which publishes protocol `8a91b1e1-56c7-4adc-abeb-1c2ca1729eff`. The interface is at `AMITSE+0x125950`, and its first pointer is `0x9DA4`.
+3. **Bds handoff:** its function table contains `Bds+0x13F68 → 0x22A0`, associated with label `HandoffToTse`. This function requests the same GUID at `Bds+0x2344` and, if found, calls the interface's first method at `Bds+0x2354`.
+4. **Main service:** `AMITSE+0x9DA4` selects among boot options, password checking, entering Setup, and other paths. It calls `0x127CC` at `0xA422` and `0x3F974` at `0xA810`; both functions can reach `0x4A1A0`.
 
-La lectura del puntero `AMITSE+0x125950` y la coincidencia del GUID dan confianza alta a la relación entre módulos, **si Bds encuentra ese servicio publicado por este AMITSE**. Otra implementación del mismo protocolo o un fallo de inicialización cambiarían el resultado.
+The pointer at `AMITSE+0x125950` and matching GUID provide high confidence in the relationship between modules, **if Bds finds the service published by this AMITSE**. Another implementation of the same protocol or an initialization failure would change the result.
 
 ```text
 Bds dispatcher 0x235C
-  └─ tabla 0x13F68 → HandoffToTse 0x22A0
+  └─ table 0x13F68 → HandoffToTse 0x22A0
        └─ LocateProtocol(8a91b1e1-56c7-4adc-abeb-1c2ca1729eff)
             └─ CALL [Interface] en Bds+0x2354
-                 └─ AMITSE interfaz 0x125950 → servicio 0x9DA4
+                 └─ AMITSE interface 0x125950 → service 0x9DA4
                       ├─ CALL 0x127CC en 0xA422
-                      │    └─ CALL 0x4A1A0 en 0x12A1F, si flag gráfico
-                      └─ CALL 0x3F974 en 0xA810, si entrada a Setup gráfica
+                      │    └─ CALL 0x4A1A0 at 0x12A1F, if graphics flag is set
+                      └─ CALL 0x3F974 at 0xA810, if entering graphical Setup
                            └─ CALL 0x4A1A0 en 0x3FAA3
 ```
 
-La comprobación de contraseña del servicio consulta `Setup+0x120A`, que los IFR identifican como **Password Check**. La selección de Setup también depende de otros estados, incluido `PostMsgF1key` y el indicador interno `0x13955C`. No se demuestra que un error VGA los establezca de una forma concreta.
+The service's password check queries `Setup+0x120A`, which IFR identifies as **Password Check**. Setup selection also depends on other state, including `PostMsgF1key` and internal flag `0x13955C`. No evidence shows that a VGA error sets them in a particular way.
 
-**El grafo de CALL directos desde la entrada PE `0x300` no llega por sí solo al bucle.** El enlace de la interfaz publicada y las tablas de callbacks son necesarios para comprender su invocación. Eso evita confundir el inicio del módulo con una llamada incondicional a la inicialización gráfica.
+**The direct CALL graph from PE entry `0x300` does not reach the loop on its own.** The published interface link and callback tables are needed to understand how it is invoked. This prevents confusing module startup with an unconditional call to graphics initialization.
 
-El siguiente elemento de la tabla Bds es `0x13F70 → 0x2440`, cuya etiqueta es `ReadBootOptionAndBoot`. El C de `0x2440` enumera BootOrder y opciones Boot####. Es una alternativa estructural posterior al handoff, no una prueba de que sea seguro omitir AMITSE.
+The next entry in the Bds table is `0x13F70 → 0x2440`, labeled `ReadBootOptionAndBoot`. The C for `0x2440` enumerates BootOrder and Boot#### options. It is a structural alternative after the handoff, not proof that skipping AMITSE is safe.
 
-### Qué puede afirmarse sobre el equipo real
+### What can be established about the actual system
 
-| Afirmación | Resultado |
+| Claim | Result |
 |---|---|
-| El mecanismo de espera está dentro de AMITSE | Confirmado, confianza alta |
-| Bds tiene una ruta que invoca el servicio de este AMITSE | Confirmado condicionalmente a la resolución del protocolo, confianza alta |
-| Hay rutas del servicio principal hacia el bucle | Confirmado, confianza alta |
-| Todos los arranques sin GPU deben ejecutar ese bucle | No demostrado |
-| El servidor observado ya alcanzó AMITSE | No determinado con análisis estático |
-| El LED VGA permite elegir entre detención anterior o posterior a AMITSE | No; no se recuperó una relación exclusiva entre ese LED y un punto de ejecución |
+| The wait mechanism is inside AMITSE | Confirmed, high confidence |
+| Bds has a path that invokes this AMITSE's service | Confirmed conditionally on protocol resolution, high confidence |
+| Main service paths reach the loop | Confirmed, high confidence |
+| Every boot without a GPU must execute that loop | Not established |
+| The observed server reached AMITSE | Undetermined by static analysis |
+| The VGA LED distinguishes a halt before or after AMITSE | No; no exclusive relationship between the LED and an execution point was recovered |
 
-El A1 del bucle, el 41 de ClickBiosUi y el aviso F1 de MsiFastBootDxe son **marcadores distintos**. No se dispone de una captura física de ninguno de ellos y no se realizaron lecturas de puertos, trazas o ensayos de arranque en esta fase.
+The loop's A1, ClickBiosUi's 41, and MsiFastBootDxe's F1 prompt are **distinct markers**. No physical capture of any of them is available, and no port reads, traces, or boot tests were performed in this phase.
 
-## Consecuencias de continuar sin protocolos gráficos
+## Consequences of continuing without graphics protocols
 
-Hay al menos dos fallos concretos que impiden considerar suficiente un bypass local:
+At least two concrete failure paths mean a local bypass cannot be considered sufficient:
 
-**Consumo de GOP sin protección completa.** En `0x80444`, después de llamar a la adquisición en `0x8052A`, se comprueba GOP para leer el modo, pero la llamada posterior a QueryMode queda fuera de esa protección:
+**GOP use without complete protection.** At `0x80444`, after calling the acquisition routine at `0x8052A`, GOP is checked to read the mode, but the later QueryMode call is outside that guard:
 
 ```asm
 0008052F  MOV R11,qword ptr [0x139560]
 00080536  CMP R11,R14                     ; R14 = 0
 00080539  JZ  0x80543
-; lectura del modo sólo si hay GOP
+; read the mode only if GOP is available
 00080553  MOV EDX,R12D
 00080556  MOV RCX,R11
-00080559  CALL qword ptr [R11]            ; necesita GOP válido
+00080559  CALL qword ptr [R11]            ; requires valid GOP
 ```
 
-Si se fuerza el retorno de `0x4A1A0` con `gop == NULL` y esta ruta se ejecuta, la llamada no dispone de una tabla válida. En UEFI eso puede causar una excepción, una detención o un comportamiento dependiente de los manejadores y del mapeo de memoria. El acceso inválido es demostrable; su manifestación física exacta no lo es.
+If `0x4A1A0` is forced to return with `gop == NULL` and this path executes, the call has no valid table. Under UEFI, this may cause an exception, a halt, or behavior dependent on handlers and memory mapping. The invalid access is demonstrable; its exact physical manifestation is not.
 
-**Consumo de la interfaz MSI.** La ruta gráfica `0x3F974` utiliza el método en offset `0x110` del puntero global de interfaz MSI:
+**MSI interface use.** Graphical path `0x3F974` calls the method at offset `0x110` from the global MSI interface pointer:
 
 ```asm
 0003FF89  MOV RAX,qword ptr [0x1398C8]
@@ -296,69 +296,69 @@ Si se fuerza el retorno de `0x4A1A0` con `gop == NULL` y esta ruta se ejecuta, l
 0003FFA9  CALL qword ptr [RAX+0x110]
 ```
 
-No hay una protección local contra `NULL` entre esa carga y la llamada. Obtener GOP no sustituye a esa interfaz privada. De igual forma, forzar el test de “interfaz ya inicializada” sin crearla deja consumidores inválidos. Confianza alta.
+There is no local `NULL` guard between that load and the call. Obtaining GOP does not provide this private interface. Similarly, forcing the “interface already initialized” check without creating the interface leaves invalid consumers. High confidence.
 
-La rutina de adquisición además configura variables de interfaz y registra callbacks antes de retornar. Una salida temprana que elimine todo su cuerpo también omitiría esas inicializaciones. Por tanto, un diseño headless correcto tendría que evitar o adaptar las funciones de presentación, propagar un estado de ausencia de consola y verificar las rutas de contraseña, errores, boot manager y callbacks. No basta con devolver EFI_SUCCESS.
+The acquisition routine also configures interface variables and registers callbacks before returning. An early exit that removes its entire body would skip those initializations too. A correct headless design would therefore need to avoid or adapt presentation functions, propagate a no-console state, and verify password, error, boot manager, and callback paths. Returning EFI_SUCCESS alone is not enough.
 
-## Puntos de parcheo identificados sin aplicar cambios
+## Patch points identified; no changes applied
 
-La confianza de esta tabla se refiere a la **identificación del punto y su efecto local**. La viabilidad como solución headless permanece sin demostrar. No se generaron bytes de reemplazo, scripts de parcheo ni imágenes modificadas.
+Confidence in this table refers to **identifying the point and its local effect**. Feasibility as a headless solution remains unproven. No replacement bytes, patch scripts, or modified images were produced.
 
-| Punto | Instrucción/dato original | Posible objetivo conceptual | Consecuencias y evaluación |
+| Point | Original instruction/data | Possible conceptual goal | Consequences and assessment |
 |---|---|---|---|
-| AMITSE `0x4AA84` | `0F 85 57 FF FF FF`, `JNZ 0x4A9E1` | Añadir una salida acotada al fallo de adquisición | Alta confianza local. Requiere un retorno de error y manejo en llamadores; omitir sólo el salto permite seguir con punteros nulos |
-| AMITSE `0x4A974` | `JNZ 0x4AB0F` tras comprobar la interfaz MSI | Omitir la adquisición | Alta confianza local. Forzar esta ruta no crea la interfaz ni GOP; riesgo demostrado en consumidores |
-| AMITSE `0x3FAA3`, `0x12A1F`, `0x63B15`, etc. | CALL a `0x4A1A0` | Evitar entrar a presentación cuando no hay consola | Alta confianza en las siete direcciones. Cada llamador necesita análisis de sus usos posteriores; un CALL suprimido no elimina esas dependencias |
-| AMITSE `0xA809` y selección `0xA810`/`0xA81C` | Rama sobre `byte[0x13955E]` | Elegir una ruta de interfaz alternativa | Alta confianza en la rama; media en la interpretación de texto. No garantiza ausencia de gráficos en callbacks o alertas |
-| AMITSE `0x3F489` | Escritura de 1 en `0x13955E` durante el grupo de inicialización | Cambiar la política inicial de interfaz | Alta confianza local. Es un dato interno de RAM; otras rutas vuelven a escribir el indicador. No es un offset UEFI para configurar Headless |
-| Bds `0x13F68` y función `0x22A0` | Puntero a HandoffToTse; búsqueda y llamada al servicio en `0x2344`/`0x2354` | Evitar la entrega a TSE y estudiar el siguiente boot manager | Alta confianza estructural. El siguiente método `0x2440` consume BootOrder, pero la equivalencia completa con AMITSE —incluidos flujos especiales y callbacks— no está establecida |
-| ClickBiosUi `0x19856` | Rama de éxito/fallo tras LocateProtocol GOP | Forzar inicialización de UI sin GOP | Alta confianza local y baja viabilidad: saltear esa comprobación no implementa QueryMode, SetMode, Blt ni la información de modo requerida |
+| AMITSE `0x4AA84` | `0F 85 57 FF FF FF`, `JNZ 0x4A9E1` | Add a bounded exit on acquisition failure | High local confidence. Requires an error return and caller handling; skipping only the branch allows execution to continue with null pointers |
+| AMITSE `0x4A974` | `JNZ 0x4AB0F` after checking the MSI interface | Skip acquisition | High local confidence. Forcing this path does not create the interface or GOP; consumer risks are demonstrated |
+| AMITSE `0x3FAA3`, `0x12A1F`, `0x63B15`, etc. | CALL to `0x4A1A0` | Avoid presentation when no console is available | High confidence in all seven addresses. Each caller's later use needs analysis; suppressing a CALL does not remove those dependencies |
+| AMITSE `0xA809` and selection at `0xA810`/`0xA81C` | Branch on `byte[0x13955E]` | Select an alternate interface path | High confidence in the branch; medium in the text-path interpretation. Does not guarantee graphics are absent from callbacks or alerts |
+| AMITSE `0x3F489` | Write 1 to `0x13955E` during initialization group | Change the initial interface policy | High local confidence. This is internal RAM state; other paths write the flag again. It is not a UEFI offset for configuring Headless |
+| Bds `0x13F68` and function `0x22A0` | HandoffToTse pointer; service lookup and call at `0x2344`/`0x2354` | Skip TSE handoff and study the next boot manager | High structural confidence. The next method `0x2440` consumes BootOrder, but full equivalence with AMITSE—including special flows and callbacks—is not established |
+| ClickBiosUi `0x19856` | Success/failure branch after GOP LocateProtocol | Force UI initialization without GOP | High local confidence, low feasibility: skipping this check does not implement QueryMode, SetMode, Blt, or the required mode information |
 
-No se selecciona ninguno como parche recomendado. Los candidatos con más interés arquitectónico están **antes de entrar en la presentación gráfica**, con una política explícita de ausencia de consola. Los candidatos que sólo fuerzan éxito son los que tienen contradicciones más claras con los consumidores examinados.
+None is selected as a recommended patch. The candidates with the most architectural interest are **before entering graphical presentation**, with an explicit no-console policy. Candidates that merely force success have the clearest conflicts with the examined consumers.
 
-## Matriz de hallazgos
+## Findings matrix
 
-| ID | Hallazgo | Confianza | Evidencia principal |
+| ID | Finding | Confidence | Main evidence |
 |---|---|---|---|
-| G01 | Bucle local sin límite de reintentos; espera de 100 ms | Alta | `0x4A9E1`–`0x4AA84`, CFG y Assembly |
-| G02 | GUID exactos de GOP, interfaz MSI y extensión | Alta | Literales, construcción en pila y llamadas de LocateProtocol |
-| G03 | La carga de ClickBiosUi necesita GOP también al iniciarse explícitamente | Alta | `ClickBiosUi+0x1984A` y retorno de error |
-| G04 | Siete CALL directos al inicializador | Alta | Xrefs Ghidra y coincidencia independiente con objdump |
-| G05 | Handoff Bds → protocolo TSE → `AMITSE+0x9DA4` | Alta, condicional a interfaz encontrada | GUID compartido, interfaz `0x125950`, Bds `0x2354` |
-| G06 | Selección interna de interfaz gráfica/alternativa | Alta para rama; media para semántica de texto | `0xA802`–`0xA81C`, tabla de inicialización |
-| G07 | Un bypass local puede dejar llamadas GOP/MSI inválidas | Alta, condicionada a esos consumidores | `0x80559`, `0x3FFA9` |
-| G08 | Hay rutas de arranque que no entran de inmediato a Setup gráfico | Alta para estructura; ejecución no determinada | Servicio `0x9DA4` y sus condiciones |
-| G09 | El fallo observado ocurre exactamente en el bucle | No determinado | Falta evidencia de ejecución del servidor |
-| G10 | Un punto de parche propuesto permitiría arrancar sin GPU | No determinado | No se modificó ni ejecutó ninguna variante |
+| G01 | Local loop with no retry limit; 100 ms wait | High | `0x4A9E1`–`0x4AA84`, CFG, and Assembly |
+| G02 | Exact GUIDs for GOP, MSI interface, and extension | High | Literals, stack construction, and LocateProtocol calls |
+| G03 | ClickBiosUi also requires GOP when explicitly started | High | `ClickBiosUi+0x1984A` and error return |
+| G04 | Seven direct CALLs to the initializer | High | Ghidra Xrefs and independent match with objdump |
+| G05 | Bds handoff → TSE protocol → `AMITSE+0x9DA4` | High, conditional on interface being found | Shared GUID, interface `0x125950`, Bds `0x2354` |
+| G06 | Internal selection of graphical/alternate interface | High for branch; medium for text semantics | `0xA802`–`0xA81C`, initialization table |
+| G07 | A local bypass may leave invalid GOP/MSI calls | High, conditional on those consumers | `0x80559`, `0x3FFA9` |
+| G08 | Some boot paths do not immediately enter graphical Setup | High for structure; execution undetermined | Service `0x9DA4` and its conditions |
+| G09 | The observed failure occurs exactly in the loop | Undetermined | Runtime evidence from the server is missing |
+| G10 | A proposed patch point would allow booting without a GPU | Undetermined | No variant was modified or run |
 
-## Artefactos y reproducción
+## Artifacts and reproduction
 
-Los proyectos pueden abrirse desde Ghidra:
+The projects can be opened in Ghidra:
 
-- FirmwarePhase2.gpr (`ghidra-project/FirmwarePhase2.gpr`, artefacto del archivo local completo): AMITSE con anotaciones y tipos parciales.
-- SupportPhase2.gpr (`ghidra-project/SupportPhase2.gpr`, artefacto del archivo local completo): Bds, ClickBiosUi y módulos de apoyo.
+- FirmwarePhase2.gpr (`ghidra-project/FirmwarePhase2.gpr`, an artifact in the complete local archive): AMITSE with annotations and partial types.
+- SupportPhase2.gpr (`ghidra-project/SupportPhase2.gpr`, an artifact in the complete local archive): Bds, ClickBiosUi, and supporting modules.
 
-Cada archivo `.gpr` necesita su carpeta `.rep` contigua. Los proyectos contienen bases de análisis; los archivos PE originales siguen en las extracciones de la fase anterior.
+Each `.gpr` file requires its adjacent `.rep` directory. The projects contain analysis databases; the original PE files remain in the previous phase's extractions.
 
-| Artefacto | Contenido |
+| Artifact | Contents |
 |---|---|
-| [ExportFirmware.java](scripts/ExportFirmware.java) | Script Ghidra para funciones, referencias, Assembly, C y CFG |
-| [run_ghidra.sh](scripts/run_ghidra.sh) | Lanzamiento headless sobre la instalación encontrada; configuración aislada |
-| [validate_phase2.py](scripts/validate_phase2.py) | Verifica bytes contra secciones PE, hashes y las siete llamadas |
-| [validation.json](evidence/validation.json) | Resultado de validación y caminos de llamadas |
-| [AMITSE metadata](evidence/AMITSE.efi/metadata.json) | Funciones exportadas y referencias de entrada |
-| [AMITSE global-xrefs](evidence/AMITSE.efi/global-xrefs.json) | Referencias a punteros, GUID y flags |
-| [0004a1a0.asm](evidence/AMITSE.efi/0004a1a0.asm) | Rutina completa con bytes originales |
-| [0004a1a0.c](evidence/AMITSE.efi/0004a1a0.c) | Salida original del decompilador Ghidra |
-| [00009da4.c](evidence/AMITSE.efi/00009da4.c) | Servicio TSE invocado desde Bds |
-| [0003f974.c](evidence/AMITSE.efi/0003f974.c) | Ruta gráfica de Setup |
-| [00080444.c](evidence/AMITSE.efi/00080444.c) | Consumidor con llamada GOP no protegida completamente |
-| [Bds 000022a0.c](evidence/Bds.efi/000022a0.c) | Handoff y resolución del servicio TSE |
-| [Bds 00002440.c](evidence/Bds.efi/00002440.c) | Método posterior que recorre BootOrder |
+| [ExportFirmware.java](scripts/ExportFirmware.java) | Ghidra script for functions, references, Assembly, C, and CFG |
+| [run_ghidra.sh](scripts/run_ghidra.sh) | Headless launch using the discovered installation; isolated configuration |
+| [validate_phase2.py](scripts/validate_phase2.py) | Checks bytes against PE sections, hashes, and the seven calls |
+| [validation.json](evidence/validation.json) | Validation result and call paths |
+| [AMITSE metadata](evidence/AMITSE.efi/metadata.json) | Exported functions and incoming references |
+| [AMITSE global-xrefs](evidence/AMITSE.efi/global-xrefs.json) | References to pointers, GUIDs, and flags |
+| [0004a1a0.asm](evidence/AMITSE.efi/0004a1a0.asm) | Complete routine with original bytes |
+| [0004a1a0.c](evidence/AMITSE.efi/0004a1a0.c) | Original Ghidra decompiler output |
+| [00009da4.c](evidence/AMITSE.efi/00009da4.c) | TSE service invoked from Bds |
+| [0003f974.c](evidence/AMITSE.efi/0003f974.c) | Graphical Setup path |
+| [00080444.c](evidence/AMITSE.efi/00080444.c) | Consumer with an incompletely guarded GOP call |
+| [Bds 000022a0.c](evidence/Bds.efi/000022a0.c) | TSE service handoff and resolution |
+| [Bds 00002440.c](evidence/Bds.efi/00002440.c) | Later method that traverses BootOrder |
 
-Se verificaron 7.327 registros de instrucciones exportados de AMITSE, 333 de Bds y 230 de ClickBiosUi contra los bytes originales de sus secciones PE. Algunos registros corresponden a una misma función exportada en distintas consultas; no se presenta esa cuenta como cantidad de instrucciones únicas del firmware. No hubo fallos de decompilación en las funciones exportadas. Los logs registran avisos de alineación PE y errores del detector de GIF sobre recursos; no se usaron esos recursos para deducir el flujo de control.
+The 7,327 exported instruction records from AMITSE, 333 from Bds, and 230 from ClickBiosUi were checked against the original bytes in their PE sections. Some records refer to the same function exported in different queries; these totals are not presented as counts of unique firmware instructions. No decompilation failures occurred in the exported functions. Logs record PE alignment warnings and GIF detector errors on resources; those resources were not used to infer control flow.
 
-Para volver a exportar el análisis final de AMITSE sin reimportar el PE:
+To re-export the final AMITSE analysis without reimporting the PE:
 
 ```bash
 bash analysis/phase2/scripts/run_ghidra.sh \
@@ -372,6 +372,6 @@ bash analysis/phase2/scripts/run_ghidra.sh \
 python3 analysis/phase2/scripts/validate_phase2.py
 ```
 
-El script modifica únicamente la base de análisis y sus exportaciones. Si Ghidra se encuentra en otra ruta, puede indicarse mediante `JACO_GHIDRA_DIR`. No se debe ejecutar ninguno de los PE extraídos.
+The script modifies only the analysis database and its exports. If Ghidra is installed elsewhere, set `JACO_GHIDRA_DIR` to that path. None of the extracted PEs should be executed.
 
-La primera importación, el análisis automático y las ejecuciones de refinamiento están registrados en `evidence/headless-*.stdout.txt` y `evidence/ghidra-*.log`. El manifiesto SHA256SUMS (`SHA256SUMS`, artefacto del archivo local completo) identifica el estado final de entrega y se verifica desde la raíz del workspace con `sha256sum -c analysis/phase2/SHA256SUMS`. No incluye los temporales ni la caché de Ghidra.
+The initial import, automatic analysis, and refinement runs are recorded in `evidence/headless-*.stdout.txt` and `evidence/ghidra-*.log`. The SHA256SUMS manifest (`SHA256SUMS`, an artifact in the complete local archive) identifies the final delivered state and is verified from the workspace root with `sha256sum -c analysis/phase2/SHA256SUMS`. It excludes temporary files and the Ghidra cache.

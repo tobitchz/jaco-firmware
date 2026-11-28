@@ -1,25 +1,25 @@
-# Alcance de esta distribución
+# Scope of this distribution
 
-Esta es una copia seleccionada para publicar y conservar la investigación. El archivo de trabajo completo permanece separado e intacto.
+This is a selected copy for publishing and preserving the research. The complete working archive remains separate and intact.
 
-Se copiaron artefactos UTF-8 de hasta 2 MiB, excepto directorios de extracción, binarios, herramientas vendorizadas/compiladas, bases y perfiles Ghidra, caches, volcados masivos de strings/preguntas y manifiestos del archivo privado completo. El inventario por GUID y los hashes del firmware se conservan; las imágenes no se distribuyen.
+UTF-8 artifacts up to 2 MiB were copied, except extraction directories, binaries, vendored or compiled tools, Ghidra databases and profiles, caches, bulk string/question dumps, and manifests for the complete private archive. The GUID inventory and firmware hashes are preserved; the images are not distributed.
 
-En las copias se quitaron prefijos de rutas del equipo de trabajo, se sustituyó el nombre de usuario local por un identificador genérico y se normalizaron finales de línea a LF. Los enlaces hacia archivos omitidos se convirtieron en referencias explícitas al archivo completo. Ninguna de estas ediciones se aplicó a las fases originales.
+Workstation path prefixes were removed from the copies, the local username was replaced with a generic identifier, and line endings were normalized to LF. Links to omitted files were converted into explicit references to the complete archive. None of these edits were applied to the original phases.
 
-`publication/PROVENANCE.json` registra el SHA-256 de cada fuente copiada y el de su representación publicada; `publication/SELECTION.json` documenta las exclusiones y los enlaces omitidos. Los campos de procedencia identifican bytes, no una firma de autenticidad del fabricante.
+`publication/PROVENANCE.json` records the SHA-256 of each copied source and its published representation; `publication/SELECTION.json` documents exclusions and omitted links. Provenance fields identify bytes; they are not a manufacturer authenticity signature.
 
-Los informes se preservan como evidencia de la sesión: los comandos de verificación histórica requieren archivos privados ausentes en esta copia. El manifiesto raíz verifica únicamente la distribución seleccionada. Los resultados de nuevas ejecuciones del laboratorio pueden diferir en su serialización o logs, sin cambiar necesariamente el comportamiento comprobado.
+The reports are preserved as evidence from the session: historical verification commands require private files that are absent from this copy. The root manifest verifies only the selected distribution. Results from new laboratory runs may differ in serialization or logs without necessarily changing the behavior being checked.
 
-## Subir a GitHub
+## Uploading to GitHub
 
-El repositorio local está preparado, sin remoto ni publicaciones. Crear un repositorio vacío en la cuenta deseada y, desde esta carpeta, ejecutar:
+The local repository is prepared, with no remote or publication configured. Create an empty repository in the desired account and run the following from this directory:
 
 ```bash
 git status --short
 git add .
 git commit -m "Archive static MSI MS-7C31 firmware research"
-git remote add origin URL_DEL_REPOSITORIO
+git remote add origin REPOSITORY_URL
 git push -u origin main
 ```
 
-No incluir los directorios originales del archivo de trabajo al subir esta carpeta. La licencia general queda sin asignar; esta preparación no agrega una licencia a materiales del fabricante ni a fuentes de terceros.
+Do not include the original working archive directories when uploading this folder. No general license has been assigned; this preparation does not add a license to manufacturer materials or third-party sources.

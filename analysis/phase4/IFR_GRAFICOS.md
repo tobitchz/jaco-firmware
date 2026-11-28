@@ -1,6 +1,6 @@
-# Preguntas IFR relacionadas con gráficos y POST
+# IFR questions related to graphics and POST
 
-Vista lógica: emparejamiento heurístico por módulo, GUID FormSet, título de formulario, texto de pregunta y variable; ordinal para duplicados. Added/removed_candidate no demuestra por sí solo altas/bajas semánticas. Las expresiones de ocultamiento se conservan en el JSON; no se evalúan con NVRAM real. La comparación exacta por identificadores se conserva separadamente en ifr-comparison.json.
+Logical view: heuristic matching by module, FormSet GUID, form title, question text, and variable; ordinal is used for duplicates. `added_candidate`/`removed_candidate` alone does not prove semantic additions or removals. Suppression expressions are preserved in the JSON; they are not evaluated against real NVRAM. The exact comparison by identifiers is preserved separately in `ifr-comparison.json`.
 
 | Estado | Pregunta | QuestionId .110 → .160 | VarOffset .110 → .160 |
 |---|---|---|---|

@@ -1,12 +1,12 @@
-# Tablas BDS comparadas
+# Compared BDS tables
 
-Direcciones RVA en los PE respectivos; no offsets SPI. Descubrimiento por la tabla de etiquetas, terminador y punteros; sin reutilizar direcciones de .110 como si pertenecieran a .160.
+RVA addresses within the respective PEs; not SPI offsets. Tables were located using their labels, terminator, and pointers; .110 addresses were not reused as if they belonged to .160.
 
 ## .110
 
-Tabla `0x13d40`, etiquetas `0x13f80`, 71 entradas.
+Table `0x13d40`, labels at `0x13f80`, 71 entries.
 
-| Índice | Función | Etiqueta |
+| Index | Function | Label |
 |---:|---:|---|
 | 0 | `0xba64` | BeforeBdsFlow |
 | 1 | `0x1760` | ConnectRootBridgeHandlesBeforeEndOfDxe |
@@ -82,9 +82,9 @@ Tabla `0x13d40`, etiquetas `0x13f80`, 71 entradas.
 
 ## .160
 
-Tabla `0x15780`, etiquetas `0x159d0`, 73 entradas.
+Table `0x15780`, labels at `0x159d0`, 73 entries.
 
-| Índice | Función | Etiqueta |
+| Index | Function | Label |
 |---:|---:|---|
 | 0 | `0xd0a8` | BeforeBdsFlow |
 | 1 | `0x1784` | ConnectRootBridgeHandlesBeforeEndOfDxe |
@@ -160,7 +160,7 @@ Tabla `0x15780`, etiquetas `0x159d0`, 73 entradas.
 | 71 | `0x22a8` | HandoffToTse |
 | 72 | `0x2448` | ReadBootOptionAndBoot |
 
-## Diferencias de secuencia
+## Sequence differences
 
 ```diff
 --- 110

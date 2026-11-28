@@ -1,8 +1,8 @@
-# Tabla del dispatcher BDS
+# BDS dispatcher table
 
-Extraída de bytes originales y contrastada con Ghidra. Índices desde cero. Direcciones RVA en Bds.efi, base preferida 0. Los nombres proceden de la tabla ASCII del propio firmware y no prueban por sí solos el comportamiento.
+Extracted from the original bytes and cross-checked against Ghidra. Indices are zero-based. Addresses are RVAs in Bds.efi, preferred base 0. Names come from the firmware's own ASCII table and do not, by themselves, prove behavior.
 
-| Índice | Puntero | Función RVA | Etiqueta del firmware |
+| Index | Pointer | Function RVA | Firmware label |
 |---:|---:|---:|---|
 | 0 | `0x13d40` | [`0xBA64`](evidence/Bds.efi/0000ba64.c) | BeforeBdsFlow |
 | 1 | `0x13d48` | [`0x1760`](evidence/Bds.efi/00001760.c) | ConnectRootBridgeHandlesBeforeEndOfDxe |
@@ -76,31 +76,31 @@ Extraída de bytes originales y contrastada con Ghidra. Índices desde cero. Dir
 | 69 | `0x13f68` | [`0x22A0`](evidence/Bds.efi/000022a0.c) | HandoffToTse |
 | 70 | `0x13f70` | [`0x2440`](evidence/Bds.efi/00002440.c) | ReadBootOptionAndBoot |
 
-Terminador QWORD cero: `0x13F78`. Tabla paralela de punteros a etiquetas: `0x13F80..0x141B0`.
+Zero QWORD terminator: `0x13F78`. Parallel table of label pointers: `0x13F80..0x141B0`.
 
-## Tablas secundarias
+## Secondary tables
 
 ### 0x12ec8
 
-Terminador: `0x12ed0`.
+Terminator: `0x12ed0`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x12ec8` | [`0xDE04`](evidence/Bds.efi/0000de04.c) FUN_0000de04 |
 
 ### 0x12f00
 
-Terminador: `0x12f08`.
+Terminator: `0x12f08`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x12f00` | [`0xC4E0`](evidence/Bds.efi/0000c4e0.c) FUN_0000c4e0 |
 
 ### 0x12f28
 
-Terminador: `0x12f40`.
+Terminator: `0x12f40`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x12f28` | [`0xDC2C`](evidence/Bds.efi/0000dc2c.c) FUN_0000dc2c |
 | 1 | `0x12f30` | [`0xDC7C`](evidence/Bds.efi/0000dc7c.c) FUN_0000dc7c |
@@ -108,9 +108,9 @@ Terminador: `0x12f40`.
 
 ### 0x12f50
 
-Terminador: `0x12fe0`.
+Terminator: `0x12fe0`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x12f50` | [`0xBFB0`](evidence/Bds.efi/0000bfb0.c) FUN_0000bfb0 |
 | 1 | `0x12f58` | [`0xC008`](evidence/Bds.efi/0000c008.c) FUN_0000c008 |
@@ -133,18 +133,18 @@ Terminador: `0x12fe0`.
 
 ### 0x13170
 
-Terminador: `0x13180`.
+Terminator: `0x13180`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x13170` | [`0x95E4`](evidence/Bds.efi/000095e4.c) FUN_000095e4 |
 | 1 | `0x13178` | [`0xA1E4`](evidence/Bds.efi/0000a1e4.c) FUN_0000a1e4 |
 
 ### 0x13ab0
 
-Terminador: `0x13ad8`.
+Terminator: `0x13ad8`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x13ab0` | [`0x5404`](evidence/Bds.efi/00005404.c) FUN_00005404 |
 | 1 | `0x13ab8` | [`0x5500`](evidence/Bds.efi/00005500.c) FUN_00005500 |
@@ -154,9 +154,9 @@ Terminador: `0x13ad8`.
 
 ### 0x13c60
 
-Terminador: `0x13ca0`.
+Terminator: `0x13ca0`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x13c60` | [`0x4160`](evidence/Bds.efi/00004160.c) FUN_00004160 |
 | 1 | `0x13c68` | [`0x41DC`](evidence/Bds.efi/000041dc.c) FUN_000041dc |
@@ -169,17 +169,17 @@ Terminador: `0x13ca0`.
 
 ### 0x13ca8
 
-Terminador: `0x13cb0`.
+Terminator: `0x13cb0`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x13ca8` | [`0x4850`](evidence/Bds.efi/00004850.c) FUN_00004850 |
 
 ### 0x13cd0
 
-Terminador: `0x13cf8`.
+Terminator: `0x13cf8`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x13cd0` | [`0x11058`](evidence/Bds.efi/00011058.c) FUN_00011058 |
 | 1 | `0x13cd8` | [`0x4E34`](evidence/Bds.efi/00004e34.c) FUN_00004e34 |
@@ -189,9 +189,9 @@ Terminador: `0x13cf8`.
 
 ### 0x13d00
 
-Terminador: `0x13d20`.
+Terminator: `0x13d20`.
 
-| Índice | Puntero | Función |
+| Index | Pointer | Function |
 |---:|---:|---|
 | 0 | `0x13d00` | [`0x5A20`](evidence/Bds.efi/00005a20.c) FUN_00005a20 |
 | 1 | `0x13d08` | [`0x59A8`](evidence/Bds.efi/000059a8.c) FUN_000059a8 |

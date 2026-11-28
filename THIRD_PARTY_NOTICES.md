@@ -1,9 +1,9 @@
-# Procedencia de terceros
+# Third-party provenance
 
-- El firmware y las marcas MSI/AMI/Intel se identifican con fines de documentación. No se distribuyen las imágenes de BIOS ni sus módulos PE/TE.
-- Las citas, fragmentos de Assembly, pseudocódigo y metadatos documentan el análisis estático; su inclusión no asigna una licencia nueva al firmware de origen.
-- Los headers EDK II conservados en `analysis/sources/` mantienen sus avisos originales. Sus referencias están en `edk2-sources.json` dentro de ese directorio.
-- Universal IFR Extractor procede de [LongSoft/Universal-IFR-Extractor](https://github.com/LongSoft/Universal-IFR-Extractor). Se conserva su procedencia en `analysis/sources/tool-sources.json`; su código y binarios vendorizados se excluyeron de esta distribución.
-- Ghidra, 7-Zip y las herramientas de compilación no se distribuyen aquí. Los informes identifican las versiones utilizadas.
+- The firmware and MSI/AMI/Intel trademarks are identified for documentation purposes. BIOS images and their PE/TE modules are not distributed.
+- Citations, Assembly excerpts, pseudocode, and metadata document the static analysis; their inclusion does not assign a new license to the original firmware.
+- The EDK II headers retained in `analysis/sources/` keep their original notices. Their references are in `edk2-sources.json` in that directory.
+- Universal IFR Extractor comes from [LongSoft/Universal-IFR-Extractor](https://github.com/LongSoft/Universal-IFR-Extractor). Its provenance is recorded in `analysis/sources/tool-sources.json`; its vendored code and binaries were excluded from this distribution.
+- Ghidra, 7-Zip, and the build tools are not distributed here. The reports identify the versions used.
 
-No se agregó un archivo LICENSE general a esta copia.
+No general LICENSE file was added to this copy.

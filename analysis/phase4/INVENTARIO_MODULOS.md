@@ -1,8 +1,8 @@
-# Comparación del inventario FFS
+# FFS inventory comparison
 
-Emparejamiento por GUID completo; PAD excluido de la comparación por GUID. Hashes completos, tamaños de payload y secciones en `evidence/module-comparison.json`.
+Files are paired by full GUID; PAD files are excluded from GUID matching. Full hashes, payload sizes, and sections are in `evidence/module-comparison.json`.
 
-| GUID | Nombre(s) | Estado | FFS bytes .110 → .160 |
+| GUID | Name(s) | Status | FFS bytes .110 → .160 |
 |---|---|---|---|
 | `00364a4c-6a0a-4f08-8ffd-0937f3dbb13e` | IdeBusBoard.efi | identical_payload | 1285 → 1285 |
 | `0135229a-ebb5-4a21-957d-1d20057cf751` | TCMPEI.te | added | — → 3218 |

@@ -1,10 +1,10 @@
-# Resultados medidos del modelo C
+# Measured results from the C model
 
-Presupuesto externo: 12 pasos semánticos; política acotada: 3 intentos. Tiempo virtual, sin esperas reales. «Suspendido» no es un retorno ni timeout del modelo original.
+External budget: 12 semantic steps; bounded policy: 3 attempts. Virtual time, with no real waits. “Suspended” is not a return or timeout from the original model.
 
-| Escenario | Modelo | Resultado | Intentos | A1 | Stall | µs virtuales | GOP/UI |
+| Scenario | Model | Result | Attempts | A1 | Stall | Virtual µs | GOP/UI |
 |---|---|---|---:|---:|---:|---:|---|
-| gop_absent | original | Suspendido por observador | 11 | 11 | 11 | 1100000 | 0/0 |
+| gop_absent | original | Observer suspended | 11 | 11 | 11 | 1100000 | 0/0 |
 | gop_absent | bounded | EFI_TIMEOUT | 3 | 0 | 2 | 200000 | 0/0 |
 | gop_late | original | EFI_SUCCESS | 3 | 2 | 2 | 200000 | 1/1 |
 | gop_late | bounded | EFI_SUCCESS | 3 | 0 | 2 | 200000 | 1/1 |
@@ -12,29 +12,29 @@ Presupuesto externo: 12 pasos semánticos; política acotada: 3 intentos. Tiempo
 | gop_too_late | bounded | EFI_TIMEOUT | 3 | 0 | 2 | 200000 | 0/0 |
 | normal | original | EFI_SUCCESS | 1 | 0 | 0 | 0 | 1/1 |
 | normal | bounded | EFI_SUCCESS | 1 | 0 | 0 | 0 | 1/1 |
-| gop_device_error | original | Suspendido por observador | 11 | 11 | 11 | 1100000 | 0/0 |
+| gop_device_error | original | Observer suspended | 11 | 11 | 11 | 1100000 | 0/0 |
 | gop_device_error | bounded | EFI_DEVICE_ERROR | 1 | 0 | 0 | 0 | 0/0 |
-| load_device_error | original | Suspendido por observador | 11 | 0 | 0 | 0 | 1/0 |
+| load_device_error | original | Observer suspended | 11 | 0 | 0 | 0 | 1/0 |
 | load_device_error | bounded | EFI_DEVICE_ERROR | 1 | 0 | 0 | 0 | 1/0 |
 | load_transient | original | EFI_SUCCESS | 2 | 0 | 0 | 0 | 1/1 |
 | load_transient | bounded | EFI_SUCCESS | 2 | 0 | 1 | 100000 | 1/1 |
-| ui_absent | original | Suspendido por observador | 11 | 0 | 0 | 0 | 1/0 |
+| ui_absent | original | Observer suspended | 11 | 0 | 0 | 0 | 1/0 |
 | ui_absent | bounded | EFI_TIMEOUT | 3 | 0 | 2 | 200000 | 1/0 |
 | ui_late | original | EFI_SUCCESS | 3 | 0 | 0 | 0 | 1/1 |
 | ui_late | bounded | EFI_SUCCESS | 3 | 0 | 2 | 200000 | 1/1 |
 | install_error | original | EFI_SUCCESS | 1 | 0 | 0 | 0 | 1/1 |
 | install_error | bounded | EFI_DEVICE_ERROR | 0 | 0 | 0 | 0 | 0/0 |
-| stall_error | original | Suspendido por observador | 11 | 11 | 11 | 0 | 0/0 |
+| stall_error | original | Observer suspended | 11 | 11 | 11 | 0 | 0/0 |
 | stall_error | bounded | EFI_DEVICE_ERROR | 1 | 0 | 1 | 0 | 0/0 |
 | success_null_gop | original | EFI_SUCCESS | 1 | 0 | 0 | 0 | 0/0 |
 | success_null_gop | bounded | EFI_PROTOCOL_ERROR | 1 | 0 | 0 | 0 | 0/0 |
 | success_null_ui | original | EFI_SUCCESS | 1 | 0 | 0 | 0 | 1/0 |
 | success_null_ui | bounded | EFI_PROTOCOL_ERROR | 1 | 0 | 0 | 0 | 1/0 |
-| warning_gop | original | Suspendido por observador | 11 | 11 | 11 | 1100000 | 0/0 |
+| warning_gop | original | Observer suspended | 11 | 11 | 11 | 1100000 | 0/0 |
 | warning_gop | bounded | EFI_SUCCESS | 1 | 0 | 0 | 0 | 1/1 |
 | warning_ui_initial | original | EFI_SUCCESS | 0 | 0 | 0 | 0 | 0/1 |
 | warning_ui_initial | bounded | EFI_TIMEOUT | 3 | 0 | 2 | 200000 | 0/0 |
-| warning_ui_retry | original | Suspendido por observador | 11 | 0 | 0 | 0 | 1/1 |
+| warning_ui_retry | original | Observer suspended | 11 | 0 | 0 | 0 | 1/1 |
 | warning_ui_retry | bounded | EFI_SUCCESS | 1 | 0 | 0 | 0 | 1/1 |
 | cached_ui_no_gop | original | EFI_SUCCESS | 0 | 0 | 0 | 0 | 0/1 |
 | cached_ui_no_gop | bounded | EFI_TIMEOUT | 3 | 0 | 2 | 200000 | 0/1 |

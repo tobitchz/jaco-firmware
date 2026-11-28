@@ -1,57 +1,57 @@
-# Fase 3: laboratorio independiente de adquisición gráfica de AMITSE
+# Phase 3: independent AMITSE graphics acquisition lab
 
-Fecha: 2026-11-26. Proyecto jaco-firmware, MSI E7C31IMS.110. El [laboratorio reproducible](amitse-lab/README.md) está íntegramente bajo `analysis/phase3/amitse-lab/`. Se preservaron el [informe BDS previo](INFORME_FASE3_BDS.md), sus proyectos, su manifiesto y las fases anteriores.
+Date: 2026-11-26. jaco-firmware project, MSI E7C31IMS.110. The [reproducible lab](amitse-lab/README.md) is entirely under `analysis/phase3/amitse-lab/`. The [previous BDS report](INFORME_FASE3_BDS.md), its projects and manifest, and earlier phases were preserved.
 
-## Resultado
+## Result
 
-Se construyeron dos modelos C con servicios UEFI simulados: una reconstrucción del flujo original de adquisición y una política experimental con reintentos acotados y propagación de errores. Pasaron **38 combinaciones de escenario/modelo y 223 comprobaciones**. Las pruebas incluyen ausencia permanente de GOP, disponibilidad tardía, fallos de carga/inicialización, errores de servicios, punteros NULL y diferencias entre warnings y errores EFI.
+Two C models using simulated UEFI services were built: a reconstruction of the original acquisition flow and an experimental policy with bounded retries and error propagation. **38 scenario/model combinations and 223 checks passed.** Cases include permanently missing GOP, late availability, load/initialization failures, service errors, NULL pointers, and differences between warnings and EFI errors.
 
-La simulación reproduce dos comportamientos diferentes: ausencia de GOP causa reintentos con A1 y Stall; disponibilidad de GOP sin interfaz MSI causa reintentos sin pausa. La política experimental devuelve un error y no marca la continuación cuando no satisface su contrato de interfaces presentes. **Esto no demuestra que AMITSE real pueda continuar sin GPU ni produce un parche de firmware.**
+The simulation reproduces two distinct behaviors: missing GOP causes retries with A1 and Stall; GOP availability without the MSI interface causes retries without a pause. The experimental policy returns an error and does not mark continuation when its present-interface contract is not met. **This does not demonstrate that real AMITSE can continue without a GPU, and it does not produce a firmware patch.**
 
-## 1. Procedencia y revisión de evidencias
+## 1. Provenance and evidence review
 
-Se revisaron las exportaciones de los proyectos Ghidra de las fases anteriores, sus metadatos, Assembly, pseudocódigo, CFG y grafo de llamadas; se comprobó la presencia de los proyectos `FirmwarePhase2`, `SupportPhase2`, `BdsArchitecture`, `EarlyDxe` y `EarlyStages`. Las bases de datos se conservaron sin reabrirlas para escritura. El laboratorio utiliza sus exportaciones existentes y vuelve a contrastar las instrucciones con el PE original, evitando depender exclusivamente del pseudocódigo del decompilador.
+Exports from earlier Ghidra projects were reviewed, including metadata, Assembly, pseudocode, CFGs, and call graphs; the presence of projects `FirmwarePhase2`, `SupportPhase2`, `BdsArchitecture`, `EarlyDxe`, and `EarlyStages` was verified. The databases were preserved without reopening them for writing. The lab uses their existing exports and rechecks instructions against the original PE, avoiding sole reliance on decompiler pseudocode.
 
-| Fuente | Identificación |
+| Source | Identification |
 |---|---|
-| Imagen original | SHA-256 `5118adcb111729bea81a195266be82b62a986205cbf2c0ccc3505afcfc567412` |
-| AMITSE original | SHA-256 `2c74ddf4ff7d549aa043e0d256aa095b888802bad0c3014fd7bb2830413c1c2a` |
-| Rutina | RVA `0x4A1A0`, base preferida PE cero |
-| Subflujo modelado | Selección y adquisición `0x4A96D..0x4AB0F`; continuación representada por un marcador |
+| Original image | SHA-256 `5118adcb111729bea81a195266be82b62a986205cbf2c0ccc3505afcfc567412` |
+| Original AMITSE | SHA-256 `2c74ddf4ff7d549aa043e0d256aa095b888802bad0c3014fd7bb2830413c1c2a` |
+| Routine | RVA `0x4A1A0`, PE preferred base zero |
+| Modeled subflow | Selection and acquisition `0x4A96D..0x4AB0F`; continuation represented by a marker |
 | GOP global | `0x139560` |
-| Interfaz MSI global | `0x1398C8` |
-| Servicios | `gBS=0x1394F0`, segundo puntero BS `0x144E40` |
+| MSI interface global | `0x1398C8` |
+| Services | `gBS=0x1394F0`, second BS pointer `0x144E40` |
 
-El [verificador independiente](amitse-lab/tests/check_evidence.py) valida todos los registros de instrucciones exportados de la rutina, diez anclas de rama/llamada y tres GUID literales. También comprueba las aristas del grafo que conectan la ruta alternativa con el consumidor gráfico. Su [resultado JSON](amitse-lab/results/evidence-check.json) conserva cantidades, direcciones y hashes.
+The [independent verifier](amitse-lab/tests/check_evidence.py) validates all exported instruction records for the routine, ten branch/call anchors, and three literal GUIDs. It also checks the graph edges connecting the alternate path to the graphics consumer. Its [JSON result](amitse-lab/results/evidence-check.json) records counts, addresses, and hashes.
 
-| Recurso | GUID / literal |
+| Resource | GUID / literal |
 |---|---|
 | GOP, literal `0x1227F8` | `9042a9de-23dc-4a38-96fb-7aded080516a` |
 | MSI UI, literal `0x121888` | `dc113a49-a77e-49f9-8d09-9dbf776c6711` |
-| Archivo UI principal, literal `0x122808` | `70718a53-e05e-41a4-8420-378bea75951f` |
-| Extensión opcional, construida en stack | `dc113a4a-a77e-49f9-8d09-9dbf776c6700` |
+| Main UI file, literal `0x122808` | `70718a53-e05e-41a4-8420-378bea75951f` |
+| Optional extension, constructed on the stack | `dc113a4a-a77e-49f9-8d09-9dbf776c6700` |
 
-La extensión se modela con el flujo ya comprobado en fase 2; la comprobación literal automatizada nueva cubre los tres recursos almacenados en el PE de la tabla anterior. [Assembly original exportado](../phase2/evidence/AMITSE.efi/0004a1a0.asm).
+The extension is modeled using the flow already checked in phase 2; the new automated literal check covers the three resources stored in the PE listed above. [Exported original Assembly](../phase2/evidence/AMITSE.efi/0004a1a0.asm).
 
-## 2. Modelo original: correspondencia con las instrucciones
+## 2. Original model: instruction correspondence
 
-El código nuevo en [model.c](amitse-lab/src/model.c) no incorpora código máquina, ni enlaza contra módulos de firmware. La función `original_step` ejecuta un paso semántico por llamada. El observador puede interrumpir la simulación entre pasos; ese presupuesto no participa en las decisiones del modelo original.
+The new code in [model.c](amitse-lab/src/model.c) contains no machine code and does not link against firmware modules. Function `original_step` performs one semantic step per call. The observer can interrupt the simulation between steps; this budget does not affect decisions in the original model.
 
-| Instrucción original | Comportamiento reconstruido |
+| Original instruction | Reconstructed behavior |
 |---|---|
-| `0x4A974 JNZ 0x4AB0F` | MSI UI previamente almacenada saltea adquisición y extensión |
-| `0x4A9B5 CALL [BS+0x80]` | Instalar callbacks; retorno ignorado |
-| `0x4A9D2`, `0x4A9DB JGE` | Consulta inicial de MSI UI: acepta status sin bit de error, incluidos warnings |
-| `0x4AA01`, `0x4AA0D JZ` | Consulta GOP: solo status exactamente cero acepta el resultado |
-| `0x4AA16 OUT DX,AL` | En el laboratorio se registra un evento A1; no se ejecuta OUT |
-| `0x4AA23 CALL [BS+0xF8]` | Stall de 100000 µs, retorno ignorado |
-| `0x4AA29` | Limpia GOP después de un status distinto de cero |
-| `0x4AA39 JZ 0x4AA8A` | Éxito con GOP NULL sale excepcionalmente hacia extensión |
-| `0x4AA55` | Carga helper de UI principal; retorno ignorado |
-| `0x4AA78`, `0x4AA84 JNZ 0x4A9E1` | Reconsulta MSI UI y repite si status distinto de cero, sin Stall en esta rama |
-| `0x4AAEC/0x4AAF5` | Si la extensión da error, intenta cargarla una vez; sin bucle equivalente |
+| `0x4A974 JNZ 0x4AB0F` | Cached MSI UI skips acquisition and extension |
+| `0x4A9B5 CALL [BS+0x80]` | Installs callbacks; return value ignored |
+| `0x4A9D2`, `0x4A9DB JGE` | Initial MSI UI lookup: accepts status without error bit, including warnings |
+| `0x4AA01`, `0x4AA0D JZ` | GOP lookup: accepts the result only when status is exactly zero |
+| `0x4AA16 OUT DX,AL` | Lab records an A1 event; it does not execute OUT |
+| `0x4AA23 CALL [BS+0xF8]` | Stall for 100000 µs; return value ignored |
+| `0x4AA29` | Clears GOP after a nonzero status |
+| `0x4AA39 JZ 0x4AA8A` | Success with NULL GOP exits exceptionally to the extension path |
+| `0x4AA55` | Calls main UI load helper; return value ignored |
+| `0x4AA78`, `0x4AA84 JNZ 0x4A9E1` | Looks up MSI UI again and retries on nonzero status, without Stall on this branch |
+| `0x4AAEC/0x4AAF5` | If extension lookup fails, tries one load; no equivalent loop |
 
-Pseudocódigo resumido:
+Condensed pseudocode:
 
 ```c
 if (cached_ui) goto continuation;
@@ -63,127 +63,127 @@ if (EFI_ERROR(status)) {
             status = locate_gop();
             if (status != EFI_SUCCESS) {
                 record_A1(); stall_virtual(100000); cached_gop = NULL;
-                continue;
+                    continue;
             }
-            if (!cached_gop) break;          // rama excepcional del original
+            if (!cached_gop) break;          // original's exceptional branch
         }
-        load_ui_file();                     // retorno ignorado
+        load_ui_file();                     // return value ignored
         status = locate_msi_ui();
     } while (status != EFI_SUCCESS);
 }
 try_optional_extension();
-continuation_marker();                      // no ejecuta la continuación real
+continuation_marker();                      // does not execute the real continuation
 ```
 
-El código C completo conserva separadamente el estado de entrada, reintento, extensión y continuación. No aplica la equivalencia incorrecta «cualquier status no negativo siempre termina el reintento»: la comparación inicial MSI usa signo, pero GOP y MSI dentro del bucle comparan contra cero.
+The complete C code keeps entry, retry, extension, and continuation state separate. It does not make the incorrect assumption that “any nonnegative status always ends the retry”: the initial MSI check uses sign, while GOP and MSI lookups inside the loop compare against zero.
 
-**Hecho estático, confianza alta:** no aparece un contador de reintentos ni timeout local en ese subflujo. **Resultado del modelo:** con respuestas permanentemente negativas el estado sigue en reintento hasta que el observador suspende la prueba. El número finito de iteraciones observado no se presenta como una medición del firmware real.
+**Static fact, high confidence:** no retry counter or local timeout appears in this subflow. **Model result:** with permanently negative responses, the state remains in retry until the observer suspends the test. The observed finite iteration count is not presented as a measurement of real firmware.
 
-## 3. Servicios simulados y control del experimento
+## 3. Simulated services and experiment control
 
-Los modelos reciben una tabla `Services` con funciones de localizar protocolos, cargar el archivo UI, instalar callbacks, Stall y registrar POST. El mock no recibe rutas de firmware ni ejecuta cargas PE. Los identificadores de interfaz son objetos opacos locales: permiten comprobar presencia, no implementar QueryMode, Blt o métodos privados MSI.
+The models receive a `Services` table with functions to locate protocols, load the UI file, install callbacks, Stall, and record POST events. The mock receives no firmware paths and does not execute PE images. Interface identifiers are local opaque objects: they allow presence checks but do not implement QueryMode, Blt, or private MSI methods.
 
-`gop_after=3` significa que la tercera consulta simulada devuelve GOP; `ui_after_loads=3` hace aparecer la interfaz después del tercer intento de carga exitoso aplicable. Estos calendarios dependen de solicitudes, no de un dispositivo ni de un driver ejecutándose en paralelo. Los errores pueden ser permanentes o transitorios según el escenario.
+`gop_after=3` means the third simulated lookup returns GOP; `ui_after_loads=3` makes the interface appear after the third applicable successful load attempt. These schedules depend on requests, not on a device or concurrently running driver. Errors may be permanent or transient depending on the scenario.
 
-Stall solo incrementa `virtual_us`. Si el mock de Stall falla, se registra el tiempo solicitado pero no se avanza el reloj virtual. Los eventos A1 son líneas JSON, no E/S del procesador. Los escenarios son deterministas y no usan aleatoriedad ni pausas reales.
+Stall only increments `virtual_us`. If the Stall mock fails, the requested duration is recorded but the virtual clock does not advance. A1 events are JSON lines, not processor I/O. Scenarios are deterministic and use neither randomness nor real delays.
 
-El presupuesto predeterminado de **12 pasos externos** deja observar 11 iteraciones de reintento después de la entrada. No mide instrucciones de CPU. El estado terminal del original es `NOT_RETURNED` cuando el observador lo interrumpe, nunca un EFI_TIMEOUT inventado.
+The default budget of **12 external steps** allows observation of 11 retry iterations after entry. It does not measure CPU instructions. The original model's terminal state is `NOT_RETURNED` when the observer interrupts it, never an invented EFI_TIMEOUT.
 
-Los warnings de LocateProtocol, los errores inyectados de servicios y el éxito con puntero NULL son pruebas adversariales del manejo de respuestas. No se afirma que un LocateProtocol conforme deba producirlas: éxito con NULL viola la expectativa de interfaz válida. Sus resultados caracterizan las comparaciones y precondiciones del modelo, no prueban un fallo reproducible del firmware en uso normal.
+LocateProtocol warnings, injected service errors, and success with a NULL pointer are adversarial tests of response handling. They are not presented as outputs expected from a conforming LocateProtocol: success with NULL violates the valid-interface expectation. Their results characterize the model's comparisons and preconditions; they do not establish a reproducible failure in normal firmware operation.
 
-## 4. Política experimental acotada
+## 4. Bounded experimental policy
 
-`bounded_step` implementa una política nueva, expresamente distinta del firmware:
+`bounded_step` implements a new policy, explicitly different from the firmware:
 
-- Requiere GOP y MSI UI no NULL antes del marcador de continuación, incluso si MSI UI estaba almacenada previamente.
-- Propaga errores de instalación, errores definitivos de adquisición/carga y errores de Stall.
-- Reintenta EFI_NOT_FOUND, EFI_NOT_READY y EFI_TIMEOUT; trata EFI_DEVICE_ERROR como definitivo.
-- Limita a tres intentos por defecto y solicita 100 ms virtuales entre reintentos, también cuando falta MSI UI con GOP disponible.
-- Acepta warnings acompañados de una interfaz no NULL; éxito o warning con interfaz NULL devuelve EFI_PROTOCOL_ERROR.
-- Al agotar intentos transitorios devuelve EFI_TIMEOUT; cero intentos configurados devuelve EFI_INVALID_PARAMETER.
-- Conserva el intento opcional de extensión como operación no fatal. No emite A1 porque su diagnóstico es el resultado estructurado del laboratorio.
+- Requires non-NULL GOP and MSI UI before the continuation marker, even if MSI UI was previously cached.
+- Propagates installation errors, definitive acquisition/load errors, and Stall errors.
+- Retries EFI_NOT_FOUND, EFI_NOT_READY, and EFI_TIMEOUT; treats EFI_DEVICE_ERROR as definitive.
+- Defaults to three attempts and requests 100 ms of virtual time between retries, including when MSI UI is missing while GOP is available.
+- Accepts warnings accompanied by a non-NULL interface; success or warning with a NULL interface returns EFI_PROTOCOL_ERROR.
+- Returns EFI_TIMEOUT when transient attempts are exhausted; zero configured attempts returns EFI_INVALID_PARAMETER.
+- Keeps the optional extension attempt as a nonfatal operation. It does not emit A1 because its diagnostic is the lab's structured result.
 
-La clasificación transitorio/definitivo y el presupuesto son elecciones de laboratorio, **no opciones descubiertas en Setup ni un algoritmo atribuido a AMI**. Tampoco constituye una implementación headless: falla explícitamente cuando faltan recursos gráficos. Su contrato verifica punteros presentes, no la integridad completa de sus tablas de métodos.
+The transient/definitive classification and retry budget are lab choices, **not options discovered in Setup or an algorithm attributed to AMI**. This is not a headless implementation either: it explicitly fails when graphics resources are missing. Its contract checks for present pointers, not the full integrity of their method tables.
 
-El límite acota el número de intentos **si cada servicio retorna**. No es un timeout de tiempo real que pueda interrumpir un servicio colgado. Un mock que no retorne impediría avanzar ese paso; las pruebas actuales usan servicios que siempre retornan.
+The limit bounds the number of attempts **if each service returns**. It is not a real-time timeout that can interrupt a hung service. A mock that did not return would prevent the step from advancing; current tests use services that always return.
 
-## 5. Resultados medidos
+## 5. Measured results
 
-La [tabla completa](amitse-lab/RESULTADOS.md) contiene 19 escenarios por dos modelos, con trazas JSONL y [datos JSON](amitse-lab/results/results.json). Selección de resultados predeterminados:
+The [complete table](amitse-lab/RESULTADOS.md) contains 19 scenarios for two models, with JSONL traces and [JSON data](amitse-lab/results/results.json). Selected default results:
 
-| Escenario | Modelo original reconstruido | Modelo acotado |
+| Scenario | Reconstructed original model | Bounded model |
 |---|---|---|
-| GOP permanentemente ausente | Observador suspende tras 11 reintentos, 11 A1 y 1,1 s virtuales solicitados/cumplidos | EFI_TIMEOUT tras 3 intentos; 2 pausas, 0,2 s virtuales |
-| GOP disponible en tercera consulta | Continúa; 2 A1 y 2 pausas | Continúa; 2 pausas; ambos recursos presentes |
-| GOP disponible recién en cuarta consulta | Continúa en el cuarto intento | Agota los 3 intentos y devuelve EFI_TIMEOUT |
-| Error definitivo al inicializar/cargar UI | Sigue cargando: 11 intentos observados sin pausa | EFI_DEVICE_ERROR después de la primera carga |
-| Primer error de carga EFI_NOT_READY | Repite y continúa sin pausa | Repite tras una pausa y continúa |
-| GOP presente, MSI UI permanentemente ausente | 11 cargas observadas sin pausa; no retorna | EFI_TIMEOUT después de 3 cargas con pausas |
-| MSI UI disponible tras tercera carga | Continúa sin pausas entre esas cargas | Continúa después de 2 pausas |
-| Error al instalar callbacks | Retorno ignorado; puede continuar en este escenario | Error propagado antes de consultar GOP |
-| Error de Stall con GOP ausente | Repite; 11 solicitudes, reloj virtual queda en cero | EFI_DEVICE_ERROR tras primer Stall |
-| Éxito con GOP NULL o con MSI UI NULL | Puede marcar continuación exitosa sin satisfacer el contrato gráfico | EFI_PROTOCOL_ERROR; no continúa |
-| Warning en GOP con puntero presente | Repite y limpia GOP porque compara contra cero | Acepta la interfaz y continúa |
-| Warning de MSI UI dentro del reintento | Repite sin pausa, aunque el puntero esté presente | Acepta la interfaz y continúa |
-| MSI UI previamente almacenada, sin GOP | Continúa sin consultar GOP ni extensión | No saltea la adquisición de GOP; termina con EFI_TIMEOUT |
+| GOP permanently absent | Observer suspends after 11 retries, 11 A1 events, and 1.1 s of requested/completed virtual time | EFI_TIMEOUT after 3 attempts; 2 pauses, 0.2 s virtual time |
+| GOP available on third lookup | Continues; 2 A1 events and 2 pauses | Continues; 2 pauses; both resources present |
+| GOP available only on fourth lookup | Continues on fourth attempt | Exhausts 3 attempts and returns EFI_TIMEOUT |
+| Definitive UI initialization/load error | Keeps loading: 11 observed attempts without pauses | EFI_DEVICE_ERROR after first load |
+| First load error is EFI_NOT_READY | Retries and continues without a pause | Retries after one pause and continues |
+| GOP present, MSI UI permanently absent | 11 loads observed without pauses; does not return | EFI_TIMEOUT after 3 loads with pauses |
+| MSI UI available after third load | Continues without pauses between those loads | Continues after 2 pauses |
+| Callback installation error | Return ignored; may continue in this scenario | Error propagated before GOP lookup |
+| Stall error with GOP absent | Retries; 11 requests, virtual clock remains at zero | EFI_DEVICE_ERROR after first Stall |
+| Success with NULL GOP or NULL MSI UI | May mark continuation successful without meeting the graphics contract | EFI_PROTOCOL_ERROR; does not continue |
+| GOP warning with a present pointer | Retries and clears GOP because it compares against zero | Accepts interface and continues |
+| MSI UI warning during retry | Retries without a pause even if pointer is present | Accepts interface and continues |
+| Cached MSI UI, no GOP | Continues without looking up GOP or extension | Does not skip GOP acquisition; ends with EFI_TIMEOUT |
 
-Las pruebas verifican además invariantes: ampliar el presupuesto externo aumenta los reintentos originales pero no cambia el resultado terminal de la política acotada; modificar su límite entre uno y seis cambia coherentemente el número de consultas y pausas. Dos oráculos validan el orden de eventos normal y de ausencia de GOP contra la secuencia de instrucciones revisada. No son pruebas del hardware ni ejecución de los bytes originales.
+Tests also verify invariants: increasing the external budget adds retries to the original model but does not change the bounded policy's terminal result; changing its limit from one to six coherently changes the number of lookups and pauses. Two oracles validate normal and no-GOP event order against the reviewed instruction sequence. These are not hardware tests or execution of the original bytes.
 
-**Comprobaciones realizadas:**
+**Checks performed:**
 
-| Comprobación | Resultado |
+| Check | Result |
 |---|---|
-| Compilación C11, `-Wall -Wextra -Wpedantic -Werror` | Correcta |
-| Pruebas del ejecutable C | 38 combinaciones, 223 comprobaciones, PASS |
-| GCC `-fanalyzer` | Finalizó sin diagnósticos; [log](amitse-lab/results/static-analysis.log) |
-| Bytes, anclas, GUID y aristas de llamadas originales | PASS; [evidencia](amitse-lab/results/evidence-check.json) |
-| ASan/UBSan | **No ejecutado**: falla de enlace por bibliotecas ausentes; [log](amitse-lab/results/sanitizer-build.log) |
-| Manifiestos de fases 1, 2 y BDS previo | Coinciden; preservación verificada |
+| C11 build, `-Wall -Wextra -Wpedantic -Werror` | Passed |
+| C executable tests | 38 combinations, 223 checks, PASS |
+| GCC `-fanalyzer` | Completed with no diagnostics; [log](amitse-lab/results/static-analysis.log) |
+| Original bytes, anchors, GUIDs, and call edges | PASS; [evidence](amitse-lab/results/evidence-check.json) |
+| ASan/UBSan | **Not run**: link failed because libraries were unavailable; [log](amitse-lab/results/sanitizer-build.log) |
+| Phase 1, 2, and previous BDS manifests | Match; preservation verified |
 
-No se instalaron bibliotecas para resolver el fallo de enlace. La comprobación estática adicional no reemplaza sanitizadores ni demuestra ausencia universal de errores de memoria.
+No libraries were installed to resolve the link failure. The additional static check does not replace sanitizers or prove the universal absence of memory errors.
 
-## 6. Dependencias de la ruta alternativa de texto
+## 6. Dependencies of the alternate text path
 
-**Hechos, confianza alta:** el servicio TSE en `0x9DA4` comprueba el byte RAM `0x13955E` en `0xA802`. Si está activo, `0xA810` llama a `0x3F974`; en la otra rama `0xA81C` llama a `0x15064`. El inicializador `0x3F480`, referenciado por la tabla del grupo `0xFFFF0005`, escribe 1 en ese byte en `0x3F489`. No se ha identificado ese byte como una variable NVRAM «Headless».
+**Facts, high confidence:** the TSE service at `0x9DA4` checks RAM byte `0x13955E` at `0xA802`. If set, `0xA810` calls `0x3F974`; the other branch at `0xA81C` calls `0x15064`. Initializer `0x3F480`, referenced by the `0xFFFF0005` group table, writes 1 to that byte at `0x3F489`. This byte has not been identified as a “Headless” NVRAM variable.
 
-La función alternativa `0x15064` publica una interfaz, inicializa estado UI y usa objetos/tablas de métodos y un bucle de interacción. Su exportación conserva llamadas indirectas a métodos de esos objetos y callbacks por grupos. Que su pantalla principal sea textual no implica que esos objetos, protocolos o dispositivos de consola puedan faltar. [Pseudocódigo revisado](../phase2/evidence/AMITSE.efi/00015064.c).
+Alternate function `0x15064` publishes an interface, initializes UI state, and uses objects/method tables and an interaction loop. Its export retains indirect calls to those object methods and grouped callbacks. A text-based main screen does not imply that those objects, protocols, or console devices can be absent. [Reviewed pseudocode](../phase2/evidence/AMITSE.efi/00015064.c).
 
-El grafo directo comprobado contiene:
+The verified direct call graph contains:
 
 ```text
 0x15064 → 0x25AA0 → 0x4E15C → 0x80444 → 0x4A1A0
-                                               adquisición gráfica
+                                               graphics acquisition
 ```
 
-`0x80444` puede volver a activar `0x13955E`, adquirir gráficos y llamar a QueryMode mediante GOP. El CALL `0x80559` no tiene un guard NULL que cubra la invocación. Su ruta depende, entre otros estados, del argumento recibido y de la lectura de Setup; fase 2 relacionó Setup+`0x1362` con **CPU Over Temperature Alert**. Por ello el camino es una dependencia potencial comprobada, **no una afirmación de que toda entrada textual ejecute una alerta térmica o se bloquee**. [Consumidor](../phase2/evidence/AMITSE.efi/00080444.c), [Assembly](../phase2/evidence/AMITSE.efi/00080444.asm).
+`0x80444` may set `0x13955E` again, acquire graphics, and call QueryMode through GOP. CALL `0x80559` has no NULL guard covering the invocation. Its path depends, among other state, on the received argument and a Setup read; phase 2 linked Setup+`0x1362` to **CPU Over Temperature Alert**. This is therefore a verified potential dependency, **not a claim that every text-interface entry triggers a thermal alert or hangs**. [Consumer](../phase2/evidence/AMITSE.efi/00080444.c), [Assembly](../phase2/evidence/AMITSE.efi/00080444.asm).
 
-Otro consumidor, en la ruta GUI, invoca un método MSI UI en `0x3FFA9`. La existencia de retorno EFI_SUCCESS en la adquisición no garantiza por sí misma punteros utilizables: los casos NULL y UI preexistente del laboratorio ilustran esa diferencia. El laboratorio registra la precondición incumplida; no provoca una desreferencia NULL ni simula esa llamada como si hubiera tenido éxito.
+Another consumer, on the GUI path, calls an MSI UI method at `0x3FFA9`. An EFI_SUCCESS return from acquisition does not by itself guarantee usable pointers: the lab's NULL and cached-UI cases illustrate this distinction. The lab records the unmet precondition; it does not trigger a NULL dereference or simulate that call as if it had succeeded.
 
-**Inferencia, confianza media-alta:** elegir la rama alternativa no basta para demostrar funcionamiento sin GOP. Deben cerrarse las dependencias de consola, eventos, objetos UI, alertas y callbacks indirectos.
+**Inference, medium-high confidence:** selecting the alternate branch is not enough to demonstrate operation without GOP. Dependencies involving the console, events, UI objects, alerts, and indirect callbacks must be resolved.
 
-**Pendiente:** reconstruir completamente los métodos de consola/objetos alcanzables desde `0x15064`, sus condiciones y protocolos concretos; validar qué alertas son alcanzables con el estado real de Setup. El laboratorio actual no implementa una consola textual ficticia ni anuncia haber ejecutado esa ruta completa.
+**Pending:** fully reconstruct console/object methods reachable from `0x15064`, their conditions, and specific protocols; validate which alerts are reachable with actual Setup state. The current lab does not implement a mock text console or claim to have executed that full path.
 
-## 7. Diferencias y límites frente al firmware real
+## 7. Differences and limits compared with real firmware
 
-| Aspecto | Laboratorio | Límite de la conclusión |
+| Aspect | Lab | Limitation of the conclusion |
 |---|---|---|
-| Ejecución | Programa C independiente del host | No es emulación p-code/x86 ni ejecución del PE |
-| Servicios UEFI | Contratos simplificados con contexto y enums | No reproduce ABI EFIAPI, TPL ni todas las estructuras UEFI |
-| Carga de UI | Contador/estado del mock | No ejecuta LoadImage/StartImage, verificaciones de seguridad ni inicializadores reales |
-| GOP e interfaz MSI | Tokens no NULL | No valida Mode, QueryMode, Blt ni vtables privadas |
-| Fallo de LocateProtocol | Mock limpia el output de forma determinista | No estudia todos los casos de punteros anteriores conservados tras fallo |
-| Disponibilidad tardía | Umbral por consultas/cargas | No prueba despacho asíncrono de DXE, temporización PCI ni llegada real de eventos |
-| Stall | Reloj virtual | No mide tiempo de POST ni garantiza un plazo de arranque |
-| Continuación `0x4AB0F..0x4AD76` | Marcador y resultado del modelo | Omite configuración UI, variables y callbacks reales; no garantiza su retorno |
-| Extensión opcional | Consulta y una carga simuladas | No valida efectos secundarios ni servicios que pueda publicar |
-| Ausencia de GPU | GOP no disponible en el mock | GPU física ausente y protocolo ausente no son estados equivalentes en toda la plataforma |
-| Ruta alternativa | Evidencia estática de dependencias | No se ejecuta el motor de texto ni sus callbacks |
+| Execution | Standalone host C program | Not p-code/x86 emulation or PE execution |
+| UEFI services | Simplified contracts with context and enums | Does not reproduce EFIAPI ABI, TPL, or all UEFI structures |
+| UI loading | Mock counter/state | Does not run LoadImage/StartImage, security checks, or real initializers |
+| GOP and MSI interface | Non-NULL tokens | Does not validate Mode, QueryMode, Blt, or private vtables |
+| LocateProtocol failure | Mock deterministically clears output | Does not study every case where prior pointers remain after failure |
+| Late availability | Threshold by lookups/loads | Does not test asynchronous DXE dispatch, PCI timing, or real event arrival |
+| Stall | Virtual clock | Does not measure POST time or guarantee a boot deadline |
+| Continuation `0x4AB0F..0x4AD76` | Model marker and result | Omits real UI configuration, variables, and callbacks; does not guarantee their return |
+| Optional extension | Simulated lookup and one load | Does not validate side effects or services it may publish |
+| Missing GPU | GOP unavailable in mock | A physically missing GPU and an unavailable protocol are not equivalent states on every platform |
+| Alternate path | Static dependency evidence | Text engine and callbacks are not executed |
 
-**Hechos demostrados:** el flujo estático tiene las ramas y comparaciones documentadas; el C reproduce los escenarios definidos; los originales conservaron sus hashes. **Inferencia:** una política de errores explícita evita que este modelo continúe con recursos ausentes. **Hipótesis pendiente:** esa política podría integrarse en una arquitectura real de arranque sin romper contratos; no se valida ni se aplica aquí.
+**Established facts:** the static flow has the documented branches and comparisons; the C code reproduces the defined scenarios; the original files retained their hashes. **Inference:** an explicit error policy prevents this model from continuing with missing resources. **Open hypothesis:** that policy might be integrated into a real boot architecture without breaking contracts; this is neither validated nor applied here.
 
-La conclusión práctica del laboratorio es acotada: el manejo de errores y el límite de reintentos son estudiables y comparables sin tocar el firmware, pero devolver un error tampoco hace que los llamadores reales lo gestionen. Para avanzar hacia emulación real sería necesario ejecutar bytes originales con servicios interceptados y observar las dependencias posteriores, manteniendo esa evidencia separada de los resultados de este modelo.
+The lab's practical conclusion is limited: error handling and retry limits can be studied and compared without touching firmware, but returning an error does not ensure that real callers handle it. Moving toward real emulation would require executing original bytes with intercepted services and observing later dependencies, keeping that evidence separate from this model's results.
 
-## 8. Reproducción y preservación
+## 8. Reproduction and preservation
 
 ```bash
 cd .
@@ -195,4 +195,4 @@ sha256sum --check --quiet analysis/phase3/SHA256SUMS
 sha256sum --check --quiet analysis/phase3/AMITSE_LAB_SHA256SUMS
 ```
 
-Las herramientas ya presentes son GCC 15.3.1 y Python 3.14.7. Los artefactos nuevos tienen un manifiesto propio `AMITSE_LAB_SHA256SUMS`; no se sobrescribió el manifiesto BDS anterior. Los únicos ejecutables nuevos son programas de análisis para el host, no imágenes UEFI ni firmware instalable. No se modificaron binarios originales, variables NVRAM ni dispositivos físicos.
+The tools already available are GCC 15.3.1 and Python 3.14.7. New artifacts have their own `AMITSE_LAB_SHA256SUMS` manifest; the previous BDS manifest was not overwritten. The only new executables are host analysis programs, not UEFI images or installable firmware. No original binaries, NVRAM variables, or physical devices were modified.

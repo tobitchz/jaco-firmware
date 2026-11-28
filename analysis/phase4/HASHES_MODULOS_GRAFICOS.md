@@ -1,8 +1,8 @@
-# Hashes de módulos relevantes
+# Hashes of relevant modules
 
-Payloads descomprimidos, no hash del contenedor FFS. Los hashes completos de ambos niveles y todas las secciones están en los JSON del inventario.
+Decompressed payloads, not hashes of the FFS container. Full hashes for both levels and all sections are in the inventory JSON files.
 
-| Módulo | GUID FFS | Versión | Bytes | SHA-256 payload |
+| Module | FFS GUID | Version | Bytes | Payload SHA-256 |
 |---|---|---|---:|---|
 | SiInit.te | `299d6f8b-2ec9-4e40-9ec6-ddaa7ebf5fd9` | .110 | 138056 | `1171d45d32ae90d40a8747b47bf21acadf0f5777c718c9020154441dc09d470d` |
 | SiInit.te | `299d6f8b-2ec9-4e40-9ec6-ddaa7ebf5fd9` | .160 | 143464 | `35918decbcc392f9576a8ee06870518deaf983d312127e3a8ebc167bb15c5c7f` |
