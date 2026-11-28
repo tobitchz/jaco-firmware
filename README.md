@@ -30,6 +30,7 @@ Results report status, attempt counts, state and virtual timing. GCC static anal
 - [Technical report](analysis/INFORME_TECNICO.md)
 - [Ghidra analysis](analysis/phase2/INFORME_FASE2_GHIDRA.md)
 - [BDS analysis](analysis/phase3/INFORME_FASE3_BDS.md)
+- [POST analysis without a GPU](analysis/phase5/INFORME_POST_VGA.md)
 - [Behavioral laboratory](analysis/phase3/amitse-lab/README.md)
 - [Firmware comparison](analysis/phase4/INFORME_COMPARATIVO.md)
 
@@ -46,4 +47,14 @@ Verify the published snapshot before regenerating laboratory results. See [publi
 
 ## Status
 
-Research is temporarily archived. Functional headless boot has not been demonstrated. The bounded model is not a firmware patch; no patched image was produced or flashed as part of this research.
+This is an ongoing reverse-engineering investigation. Functional headless boot has not been demonstrated. The bounded model is not a firmware patch; no patched image was produced or flashed as part of this research.
+
+## Community review
+
+Technical review is welcome, especially on:
+
+- Whether the ConSplitter callback can block before the AMITSE handoff on this board.
+- How to interpret POST-code captures and identify safe, board-specific LPC observation points.
+- Findings from other MS-7C31 BIOS versions or similar systems.
+
+Please include the BIOS version and supporting evidence, and distinguish observations from hypotheses. Issues with specific corrections or evidence are especially useful. This repository does not currently grant a general license; check before reusing its code or other materials.
