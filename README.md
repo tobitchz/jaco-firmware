@@ -1,55 +1,49 @@
-# jaco-firmware
+# Jaco Firmware
 
-Investigación estática del firmware AMI UEFI de la **MSI B365M PRO-VH (MS-7C31)**, motivada por un servidor con Intel Core i5-9400F que no arranca sin GPU dedicada.
+Static reverse engineering of MSI AMI UEFI firmware for the B365M PRO-VH (MS-7C31), investigating boot failure without a dedicated GPU on a system with an Intel Core i5-9400F.
 
-**Estado: archivado temporalmente.** La investigación no demuestra todavía un arranque headless funcional. No se generaron parches ni se flashearon dispositivos.
+## Analysis
 
-## Resultado principal
+The investigation focuses on AMITSE, GOP, setup initialization and BDS through firmware extraction, GUID inventories, IFR analysis and Ghidra disassembly. Comparison of E7C31IMS.110 and E7C31IMS.160 identifies an additional EFI_NOT_READY return under certain conditions, while the setup retry behavior remains.
 
-La comparación E7C31IMS.110 → E7C31IMS.160 identifica una salida nueva de AMITSE con `EFI_NOT_READY` cuando falta GOP en determinados estados. El bucle persiste en el estado de Setup; también permanece la espera condicionada de F1/F2. Actualizar tiene un motivo de seguridad documentado, pero **no constituye una solución headless confirmada**.
+## Behavioral model
 
-Los informes separan hechos comprobados, inferencias e hipótesis pendientes. La integridad de las imágenes locales está registrada; su autenticación contra el objeto de descarga oficial quedó pendiente.
+The standalone C11 laboratory in `analysis/phase3/amitse-lab` reconstructs selected initialization semantics without embedding firmware bytes. `model.c` implements state transitions and protocol acquisition; `mock.c` provides deterministic protocol availability, mock services and virtual time; `main.c` selects scenarios, observer budgets and JSON output.
 
-## Recorrido de la investigación
+Function pointers represent protocol location, loading, installation, stalls and POST logging. The `original` model reproduces the observed retry behavior; `bounded` is an experimental alternative with limited attempts, error propagation and interface validation. Scenarios cover absent or delayed GOP, service failures, cached interfaces, warnings and null pointers. The observer budget is not an original firmware retry limit.
 
-| Trabajo | Documento |
-|---|---|
-| Fase 1: extracción, módulos e IFR | [Informe técnico](analysis/INFORME_TECNICO.md) |
-| Fase 2: adquisición gráfica AMITSE en Ghidra | [Informe Ghidra](analysis/phase2/INFORME_FASE2_GHIDRA.md) |
-| Fase 3: dispatcher BDS y BootOrder | [Arquitectura BDS](analysis/phase3/INFORME_FASE3_BDS.md) |
-| Laboratorio C independiente de AMITSE | [Informe](analysis/phase3/INFORME_LABORATORIO_AMITSE.md) · [Código y uso](analysis/phase3/amitse-lab/README.md) |
-| Fase 4: BIOS .110 frente a .160 | [Informe comparativo](analysis/phase4/INFORME_COMPARATIVO.md) |
+The model operates entirely in process memory and does not reproduce a complete hardware POST.
 
-## Ejecutar el laboratorio sin firmware
-
-Requisitos: compilador C11, make y Python 3. Solo se usan funciones mock y memoria del proceso.
+## Build and run
 
 ```bash
-make -C analysis/phase3/amitse-lab test
-make -C analysis/phase3/amitse-lab analyze  # GCC -fanalyzer
+make -C analysis/phase3/amitse-lab
 ./analysis/phase3/amitse-lab/build/amitse-lab original gop_absent 12 3 trace
 ./analysis/phase3/amitse-lab/build/amitse-lab bounded gop_late 12 3 trace
+make -C analysis/phase3/amitse-lab test
 ```
 
-Se validaron **38 combinaciones de escenario/modelo y 223 comprobaciones**. Se estudian ausencia permanente de GOP, disponibilidad tardía, fallos de inicialización, warnings y resultados NULL anómalos. El modelo C es una reconstrucción semántica: **no ejecuta los bytes de AMITSE ni emula el POST completo**.
+Results report status, attempt counts, state and virtual timing. GCC static analysis and sanitizer targets are available; sanitizer execution requires the corresponding runtime libraries.
 
-`make verify` requiere el archivo privado completo: accede a los PE originales y al inventario de proyectos Ghidra. La CI pública ejecuta las pruebas del modelo y el análisis estático, sin firmware. ASan/UBSan no se ejecutaron en la sesión original porque faltaban sus bibliotecas; los logs lo registran.
+## Research documents
 
-## Qué contiene esta copia
+- [Technical report](analysis/INFORME_TECNICO.md)
+- [Ghidra analysis](analysis/phase2/INFORME_FASE2_GHIDRA.md)
+- [BDS analysis](analysis/phase3/INFORME_FASE3_BDS.md)
+- [Behavioral laboratory](analysis/phase3/amitse-lab/README.md)
+- [Firmware comparison](analysis/phase4/INFORME_COMPARATIVO.md)
 
-Informes, scripts, inventarios, hashes, exports seleccionados de Ghidra y resultados del laboratorio. Se excluyen imágenes de BIOS, PE/TE extraídos, bases Ghidra, perfiles, cachés, herramientas compiladas y volcados masivos regenerables. Los hashes de los originales se conservan como referencias.
+## Publication integrity
 
-Los documentos históricos incluyen comandos y referencias al archivo local completo que no están disponibles en esta distribución. Los enlaces a artefactos omitidos se presentan como referencias de archivo, no como descargas. Para repetir el análisis completo hay que obtener las imágenes por separado y reconstruir las herramientas según su procedencia; consultar [reproducción de fase 4](analysis/phase4/REPRODUCIR.md).
-
-La copia de publicación normaliza las rutas locales y el nombre de usuario; no modifica el archivo de investigación original. [Política y selección](publication/SELECTION.json), [procedencia por archivo](publication/PROVENANCE.json), [alcance de la distribución](PUBLICATION.md).
-
-## Integridad
+This selected archive contains reports, source code, inventories, hashes and Ghidra exports. Original firmware images, executable modules and complete Ghidra databases are excluded.
 
 ```bash
 python3 scripts/audit_publication.py
 sha256sum --check --quiet SHA256SUMS
 ```
 
-`SHA256SUMS` corresponde a esta copia. Los manifiestos históricos completos no se incluyen, porque abarcan archivos privados y generados ausentes. Ejecutar herramientas que regeneren resultados puede cambiar sus hashes; conservar una copia del snapshot antes de hacerlo.
+Verify the published snapshot before regenerating laboratory results. See [publication notes](PUBLICATION.md), [third-party notices](THIRD_PARTY_NOTICES.md), [provenance](publication/PROVENANCE.json) and [selection](publication/SELECTION.json). Full historical evidence verification requires the private archive.
 
-No se ha asignado una licencia general nueva. Las fuentes y materiales de terceros conservan sus avisos y procedencia: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## Status
+
+Research is temporarily archived. Functional headless boot has not been demonstrated. The bounded model is not a firmware patch; no patched image was produced or flashed as part of this research.
