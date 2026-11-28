@@ -1,41 +1,41 @@
-# Laboratorio reproducible de adquisición gráfica de AMITSE
+# Reproducible AMITSE Graphics Acquisition Lab
 
-Modelo C independiente, ejecutable en el host, derivado de evidencias estáticas de E7C31IMS.110. **No ejecuta ni emula instrucciones del firmware.** Los únicos servicios son funciones mock en memoria. No hay acceso a dispositivos, CMOS, NVRAM, efivarfs ni carga de archivos PE.
+An independent C model that runs on the host, derived from static evidence from E7C31IMS.110. **It does not execute or emulate firmware instructions.** Its only services are in-memory mocks. It does not access devices, CMOS, NVRAM, efivarfs, or load PE files.
 
-Este laboratorio agrega trabajo a `analysis/phase3/`; conserva el [informe BDS existente](../INFORME_FASE3_BDS.md), sus proyectos y su manifiesto. El [informe del laboratorio](../INFORME_LABORATORIO_AMITSE.md) explica correspondencia, resultados y límites.
+This lab adds work to `analysis/phase3/`; it preserves the [existing BDS report](../INFORME_FASE3_BDS.md), its projects, and its manifest. The [lab report](../INFORME_LABORATORIO_AMITSE.md) explains the correspondence, results, and limitations.
 
-## Reproducir
+## Reproduce
 
-Requisitos: compilador C11, make y Python 3 con biblioteca estándar. No requiere paquetes Python ni privilegios.
+Requirements: a C11 compiler, make, and Python 3 with its standard library. No Python packages or elevated privileges are required.
 
 ```bash
 cd analysis/phase3/amitse-lab
 make verify test
-make analyze                   # comprobación estática adicional, GCC -fanalyzer
+make analyze                   # additional static check with GCC -fanalyzer
 python3 tests/render_results.py
 ./build/amitse-lab original gop_absent 12 3 trace
 ./build/amitse-lab bounded gop_late 12 3 trace
 ```
 
-Interfaz: `original|bounded escenario [presupuesto=12] [intentos=3] [trace]`. La salida es JSON; con `trace`, hay eventos JSONL antes del resumen. El código de proceso 0 indica que el experimento se ejecutó: el EFI_STATUS del modelo se encuentra en `result`. Un original interrumpido por el observador muestra `NOT_RETURNED`, no EFI_TIMEOUT.
+Interface: `original|bounded scenario [budget=12] [attempts=3] [trace]`. Output is JSON; with `trace`, JSONL events appear before the summary. Process exit code 0 means the experiment ran: the model's EFI_STATUS is in `result`. An original model interrupted by the observer shows `NOT_RETURNED`, not EFI_TIMEOUT.
 
-`make sanitize` es una comprobación opcional con ASan/UBSan. En este Fedora falló el enlace por ausencia de `libasan.so.8.0.0` y `libubsan.so.1.0.0`; no se instalaron dependencias. La prueba funcional y GCC -fanalyzer sí finalizaron correctamente. [Log del intento](results/sanitizer-build.log).
+`make sanitize` is an optional ASan/UBSan check. On this Fedora system, linking failed because `libasan.so.8.0.0` and `libubsan.so.1.0.0` were unavailable; no dependencies were installed. The functional tests and GCC -fanalyzer completed successfully. [Attempt log](results/sanitizer-build.log).
 
-## Archivos
+## Files
 
-| Archivo | Función |
+| File | Purpose |
 |---|---|
-| [src/model.c](src/model.c) | Máquina de estados original y política acotada, independientes de los mocks |
-| [src/mock.c](src/mock.c) | Servicios simulados, 19 escenarios, tiempo virtual y registro POST |
-| [src/main.c](src/main.c) | Observador con presupuesto externo; no agrega un timeout al modelo original |
-| [src/lab.h](src/lab.h) | Contratos simplificados y tipos EFI_STATUS de 64 bits |
-| [tests/run_tests.py](tests/run_tests.py) | Pruebas sobre el ejecutable C, oráculos de traza y propiedades |
-| [tests/check_evidence.py](tests/check_evidence.py) | Verificación de bytes/ramas/GUID/grafo frente a exportaciones Ghidra y PE original |
-| [RESULTADOS.md](RESULTADOS.md) | Tabla generada de las 38 ejecuciones principales |
-| [results/results.json](results/results.json) | Mediciones de todas las combinaciones |
-| [results/test-summary.json](results/test-summary.json) | Estado y cantidad de comprobaciones |
-| `results/*-original.jsonl`, `*-bounded.jsonl` | Eventos individuales y resumen por experimento |
+| [src/model.c](src/model.c) | Original state machine and bounded policy, independent of the mocks |
+| [src/mock.c](src/mock.c) | Simulated services, 19 scenarios, virtual time, and POST log |
+| [src/main.c](src/main.c) | Observer with an external budget; does not add a timeout to the original model |
+| [src/lab.h](src/lab.h) | Simplified contracts and 64-bit EFI_STATUS types |
+| [tests/run_tests.py](tests/run_tests.py) | Tests for the C executable, trace oracles, and properties |
+| [tests/check_evidence.py](tests/check_evidence.py) | Checks bytes/branches/GUID/graph against Ghidra exports and the original PE |
+| [RESULTADOS.md](RESULTADOS.md) | Generated table of the 38 main runs |
+| [results/results.json](results/results.json) | Measurements for all combinations |
+| [results/test-summary.json](results/test-summary.json) | Status and number of checks |
+| `results/*-original.jsonl`, `*-bounded.jsonl` | Individual events and summary for each experiment |
 
-`make clean` elimina solamente `build/` dentro del laboratorio. Los scripts no escriben en fases anteriores ni abren las bases Ghidra para modificarlas.
+`make clean` removes only `build/` inside the lab. The scripts do not write to earlier phases or modify the Ghidra databases.
 
-Los escenarios de disponibilidad tardía cuentan solicitudes de GOP o intentos de cargar la interfaz: no hay hilos, temporizadores reales ni despacho asíncrono de drivers. La pausa de 100 ms solo incrementa un contador virtual. Los tokens de interfaz solo permiten verificar presencia/no presencia; no implementan los métodos completos de GOP o MSI.
+Late-availability scenarios count GOP requests or attempts to load the interface: there are no threads, real timers, or asynchronous driver dispatch. The 100 ms pause only increments a virtual counter. Interface tokens only check presence/absence; they do not implement the full GOP or MSI methods.
