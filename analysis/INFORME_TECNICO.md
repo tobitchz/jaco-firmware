@@ -1,18 +1,18 @@
 # Booting the MSI B365M PRO-VH MS-7C31 without a GPU
 
-Analysis date: November 26, 2026. Image: `7C31v11/E7C31IMS.110`. Analysis environment: Fedora 43 x86-64. System described by the user: Intel Core i5-9400F and Ubuntu Server 24.04 LTS.
+Analysis date: November 26, 2026. Image: `7C31v11/E7C31IMS.110`. Environment: Fedora 43 x86-64. Test system: Intel Core i5-9400F and Ubuntu Server 24.04 LTS.
 
 ## Result
 
-**No verifiable configuration solution was identified that would retain the i5-9400F and this BIOS while booting without any graphics device.** No IFR questions or `Headless`, `VGA Detection`, or `VGA Card Detection` strings were found. Nor were F1-wait or halt-on-POST-error options found under the searched names. This describes what was observed in this image; it does not prove that every other boot path is impossible or that another firmware version behaves the same way.
+I did not identify a setting in this BIOS that allows the i5-9400F to boot without graphics. Searches of IFR questions and strings found no `Headless`, `VGA Detection`, `VGA Card Detection`, or F1-wait and halt-on-POST-error options under the names examined.
 
-The most relevant finding is a specific graphics dependency in AMITSE: **a loop retries acquisition of GOP and an MSI interface protocol with no visible retry limit**. The ClickBiosUi module that this code tries to load requires GOP and returns an error when GOP is unavailable. This static finding is consistent with a system remaining before OS startup after its only GPU is removed. Whether this path executes on the user's system has not been demonstrated.
+AMITSE contains a loop that keeps trying to acquire GOP and an MSI interface protocol, with no visible retry limit. The ClickBiosUi module it loads requires GOP and returns an error when GOP is unavailable. This could explain why the system stops before the OS starts when its only GPU is removed. A boot trace is needed to confirm whether the test system enters this loop.
 
 The graphics options found select an adapter, memory, or initialization behavior for existing graphics hardware. None of those examined offers a way to ignore a missing GPU. Although hidden, `VGA Support` selects the graphics driver loading policy; it is not an error-tolerance policy.
 
 ## Scope and preservation
 
-Only regular files were analyzed. Compiled tools, scripts, and derived artifacts were written under `analysis/`. No firmware code was executed, no physical devices were accessed, the system's NVRAM was neither read nor written, the image was not modified, and no flashing was performed. No dependencies were installed with elevated privileges.
+The analysis covered regular files only. Tools and derived artifacts were written under `analysis/`. I did not execute firmware, access physical devices, read or write NVRAM, modify the image, or flash the board. No dependencies were installed with elevated privileges.
 
 | Property | Result |
 |---|---|
@@ -27,13 +27,13 @@ Only regular files were analyzed. Compiled tools, scripts, and derived artifacts
 | Modules with recognized IFR forms | 8 |
 | Decoded IFR questions | 4,797, of which 4,386 belong to Setup |
 
-The hash identifies the received file; it does not cryptographically validate its MSI provenance or establish that it matches the currently installed contents. The update file is also not a dump of the server's active configuration.
+The hash identifies the image analyzed. It does not confirm MSI provenance or that the image matches the installed firmware. The update file contains no dump of the server's active configuration.
 
 ## Available and acquired tools
 
 7-Zip 26.02 was already installed and was used to recognize the volumes as `UEFIf` and decompress LZH and LZMA data. Python 3, GNU objdump, g++, and CMake available on Fedora were also used. Observed versions are listed in [environment.json](evidence/environment.json).
 
-Direct download from the terminal to GitHub failed because of DNS resolution. The public source for **Universal IFR Extractor LS v0.3.7** was retrieved through the GitHub connector and compiled locally as `analysis/tools/ifr-build/ifrextract`. This required no Qt, Rust, additional system packages, or privileges. Source files, license, and Git identifiers are preserved in tools/Universal-IFR-Extractor (`tools/Universal-IFR-Extractor/`, an artifact in the complete local archive) and [tool-sources.json](sources/tool-sources.json). Local source copies were saved with LF line endings; Git identifiers document the source blobs, and the SHA-256 manifest documents the local files. UEFITool did not need to be installed for this extraction.
+Direct download from the terminal to GitHub failed because of DNS resolution. The public source for Universal IFR Extractor LS v0.3.7 was retrieved through the GitHub connector and compiled locally as `analysis/tools/ifr-build/ifrextract`. This required no Qt, Rust, additional system packages, or privileges. Source files, license, and Git identifiers are preserved in tools/Universal-IFR-Extractor (`tools/Universal-IFR-Extractor/`, an artifact in the complete local archive) and [tool-sources.json](sources/tool-sources.json). Local source copies were saved with LF line endings; Git identifiers document the source blobs, and the SHA-256 manifest documents the local files. UEFITool did not need to be installed for this extraction.
 
 Three local scripts were prepared:
 
@@ -45,7 +45,7 @@ Three local scripts were prepared:
 
 The local decoder uses definitions from [EDK2 UefiInternalFormRepresentation.h](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Uefi/UefiInternalFormRepresentation.h), a copy of which is in `sources/`. It is not an emulator of the form browser and does not interpret every AMI/MSI private extension. Uninterpreted opcodes remain available in hexadecimal.
 
-Independent validation compares **31,921 Setup opcodes byte by byte** and the fields of **2,070 ONE_OF questions**: text, QuestionId, VarStoreId, and offset. The final result is preserved in [cross-validation.json](evidence/cross-validation.json). The eight modules with forms were also processed with IFR Extractor; those runs are recorded in [external-ifr-runs.json](evidence/external-ifr-runs.json).
+Independent validation compares 31,921 Setup opcodes byte by byte and the fields of 2,070 ONE_OF questions: text, QuestionId, VarStoreId, and offset. The final result is preserved in [cross-validation.json](evidence/cross-validation.json). The eight modules with forms were also processed with IFR Extractor; those runs are recorded in [external-ifr-runs.json](evidence/external-ifr-runs.json).
 
 ## Firmware layout
 
@@ -77,9 +77,9 @@ File names and their exact paths are listed in [modules-interest.json](evidence/
 
 ## Offset conventions
 
-The FFS offsets above refer to the 16 MiB file. The IFR offsets below refer to the **decompressed `Setup.efi` PE**. Variable offsets are relative to a varstore buffer. Disassembly addresses are PE RVAs, using preferred base 0 for the examined modules; in these PEs, code sections have matching RVAs and file offsets.
+The FFS offsets above refer to the 16 MiB file. The IFR offsets below refer to the decompressed `Setup.efi` PE. Variable offsets are relative to a varstore buffer. Disassembly addresses are PE RVAs, using preferred base 0 for the examined modules; in these PEs, code sections have matching RVAs and file offsets.
 
-**A variable offset is not a ROM offset.** Nor can the FFS offset and IFR offset be added to locate a question in the compressed image. Offsets are documented as evidence, not as instructions to write variables or apply patches.
+A variable offset is not a ROM offset. Nor can the FFS offset and IFR offset be added to locate a question in the compressed image. Offsets are documented as evidence, not as instructions to write variables or apply patches.
 
 ## Relevant forms and variables
 
@@ -92,7 +92,7 @@ The Setup form package starts at `0x46274`, has length `0x32503`, and contains F
 | `NBPlatformData` | `0x32` | `ec87d643-eba4-4bb5-a1e5-3f3e36b20da9` | `0x12` | `0x469A5` |
 | `SetupVolatileData` | `0x49` | `ec87d643-eba4-4bb5-a1e5-3f3e36b20da9` | `0x7D` | `0x46CEC` |
 
-`VARSTORE` declarations identify buffers and their name/GUID association; by themselves, they do not establish persistence attributes, write permissions, or current values. The defaults below are **IFR defaults**, not NVRAM readings. Browser extensions and callbacks may add constraints.
+`VARSTORE` declarations identify buffers and their name/GUID association; by themselves, they do not establish persistence attributes, write permissions, or current values. The defaults below are IFR defaults, not NVRAM readings. Browser extensions and callbacks may add constraints.
 
 | Option | QuestionId | Offset in Setup.efi | Field in `Setup` | Values and IFR default |
 |---|---|---|---|---|
@@ -128,9 +128,9 @@ The two Initiate Graphic Adapter questions expose the same byte through differen
 
 `SUPPRESS_IF` suppresses the display of elements in its scope. `GRAY_OUT_IF` displays them as non-editable when its expression is true. `DISABLE_IF` also appears in auxiliary forms that declare internal questions for these comparisons.
 
-The graphics link condition uses a byte with no descriptive label. Although it is consistent with an integrated graphics availability condition, **`NBPlatformData+3` is not assigned the established meaning “iGPU present” here**. Nor are access-level names assigned to SystemAccess values based only on their name.
+The graphics link condition uses a byte with no descriptive label. Although it is consistent with an integrated graphics availability condition, `NBPlatformData+3` is not assigned the established meaning “iGPU present” here. Nor are access-level names assigned to SystemAccess values based only on their name.
 
-The relevant forms are `0x2744` — generic Graphics Configuration — and `0x2A09` — MSI Integrated Graphics Configuration. The link to the latter is question `0xC91` at `0x6C61E`. The former has a link `0x3F6` at `0x538D8`. The absence of local suppression on a question does not guarantee that it appears in the final interface; links, extensions, and AMITSE policy also affect visibility.
+The relevant forms are `0x2744` (generic Graphics Configuration) and `0x2A09` (MSI Integrated Graphics Configuration). The link to the latter is question `0xC91` at `0x6C61E`. The former has a link `0x3F6` at `0x538D8`. The absence of local suppression on a question does not guarantee that it appears in the final interface; links, extensions, and AMITSE policy also affect visibility.
 
 Ejemplos binarios verificables:
 
@@ -168,7 +168,7 @@ In `AMITSE.efi`, the function at RVA `0x4A1A0` initializes EBP to zero. The foll
 
 The indirect call offsets correspond to `EFI_BOOT_SERVICES.LocateProtocol` (`+0x140`) and `Stall` (`+0xF8`) on x64. Reference definitions are preserved in [UefiSpec.h](sources/UefiSpec.h), and the GOP GUID is in [GraphicsOutput.h](sources/GraphicsOutput.h).
 
-No retry counter or timeout exit is visible in this loop. **If the MSI protocol is missing and GOP lookup continues to fail, the path repeats indefinitely.** This is a code property, not a measurement on the server. The value `0xA1` is a write present in the binary; it is not equated with the VGA LED or an observed POST code.
+No retry counter or timeout exit is visible in this loop. If the MSI protocol is missing and GOP lookup continues to fail, the path repeats indefinitely. This is a code property, not a measurement on the server. The value `0xA1` is a write present in the binary; it is not equated with the VGA LED or an observed POST code.
 
 The function is called from several locations in AMITSE, including RVAs `0x3FAA3`, `0xFC0A`, `0x12A1F`, `0x15764`, `0x7CCD7`, and `0x8052A`. Entry conditions and the actual boot path depend on runtime state. No complete proof was reconstructed that every boot without a GPU must reach this function.
 
@@ -203,7 +203,7 @@ The routine enumerates PCI devices, searches for display class `0x03`, and build
 - Keyboard read and repeat at `0x577`–`0x5CD`, comparing ScanCodes `0x0B` and `0x0C`, F1 and F2.
 - Entry to the prompt is conditioned on an earlier CMOS read at `0x458`–`0x467`.
 
-The routine establishes that an interactive GOP-related prompt exists. **It does not establish a configurable “Wait for F1” option or that removing all GPUs activates the prompt.** The full condition that sets the CMOS flag was not linked to the symptom. [Excerpt](evidence/MsiFastBoot-F1.txt).
+The routine establishes that an interactive GOP-related prompt exists. It does not establish a configurable “Wait for F1” option or that removing all GPUs activates the prompt. The full condition that sets the CMOS flag was not linked to the symptom. [Excerpt](evidence/MsiFastBoot-F1.txt).
 
 AMITSE also contains the string `Fatal Error...System Halted.` and several terminal loops consisting of `jmp` instructions to themselves, including RVAs `0x17DE3`, `0x69975`, and `0x69A81`. The examined loops check internal structures with no established graphics association; they are not attributed to missing VGA and are not presented as patch candidates.
 
@@ -221,15 +221,15 @@ The extracted artifacts yielded 118,517 ASCII/UTF-16LE strings of at least five 
 | Wait and F1 / F1 and Error in proximity | 0 | 0 |
 | Console or serial redirection | 0 | 0 |
 
-Exact patterns and results are in [negative-search.json](evidence/negative-search.json). Searching labels cannot rule out a policy implemented only as code, private data, or differently encoded text. Therefore, no Headless Mode, Halt On Error, or Wait for F1 offset is proposed.
+Exact patterns and results are in [negative-search.json](evidence/negative-search.json). The search covered visible labels; a policy implemented in code or private data would require a different analysis. No verifiable offset for Headless Mode, Halt On Error, or Wait for F1 was found.
 
 ## Comparison with public documentation
 
-MSI describes the VGA LED as indicating an undetected or failed GPU. The manual does not say that the LED identifies a specific halt instruction or that its state alone proves the OS did not boot. The user's report of no network response strengthens the suspicion of an earlier stall, but does not replace a boot trace. [MS-7C31 manual, printed page 13](https://download-2.msi.com/archive/mnu_exe/mb/M7C31v1.2.pdf).
+MSI describes the VGA LED as indicating an undetected or failed GPU. During the test without a GPU, the system also did not respond over the network. These observations point to a stop before the OS starts; a boot trace would locate it more precisely. [MS-7C31 manual, printed page 13](https://download-2.msi.com/archive/mnu_exe/mb/M7C31v1.2.pdf).
 
-MSI's official Intel 500 BIOS manual does document `VGA Card Detection`. That is a different product family: **this documentation does not establish that the option exists in E7C31IMS.110**. Its presence on other boards explains why it appears as a public suggestion, but it does not provide a setting applicable to this image. [MSI Intel 500 BIOS, page 15](https://download-2.msi.com/archive/mnu_exe/mb/Intel500BIOS.pdf).
+MSI’s Intel 500 BIOS manual documents `VGA Card Detection` for a different board family. I did not find that option in the decoded E7C31IMS.110 forms. [MSI Intel 500 BIOS, page 15](https://download-2.msi.com/archive/mnu_exe/mb/Intel500BIOS.pdf).
 
-The board's [support page](https://www.msi.com/Motherboard/B365M-PRO-VH/support) was also consulted. Its accessible rendering did not allow verification of a complete BIOS changelog. No claim is made that a later version adds headless support; a second image was neither downloaded nor analyzed for comparison.
+I checked the board's [support page](https://www.msi.com/Motherboard/B365M-PRO-VH/support), but its accessible view did not show a complete BIOS changelog. I did not analyze another image, so later headless support remains unverified.
 
 ## Feasibility of alternatives
 
@@ -244,9 +244,9 @@ The board's [support page](https://www.msi.com/Motherboard/B365M-PRO-VH/support)
 | Keep a compatible GPU and run without a monitor | Removes the condition of having no adapter at all, though it does not meet the strict zero-GPU goal; not tested in this task |
 | Use a processor with an iGPU | Could eliminate the need for a discrete GPU while retaining integrated graphics; the model and BIOS revision must be checked with MSI before any hardware change |
 | Another BIOS for this board | Can be considered a solution only after its behavior is verified or the manufacturer explicitly supports it; neither is established here |
-| Modify AMITSE, NVRAM, or modules | Outside the authorized scope and not performed; skipping a loop does not prove that later phases tolerate the absence of a console |
+| Modify AMITSE, NVRAM, or modules | Not performed. Skipping the loop does not establish that later phases tolerate an absent console |
 
-Given the current constraints, the practical conclusion is that **no evidence-backed change has been identified that can be applied to achieve the requested boot behavior**. The leading candidate for further investigation is the AMITSE–ClickBiosUi–GOP dependency. A follow-up limited to static analysis could compare a later official image and check whether that loop changed or an explicit missing-VGA policy was added. Establishing which path the system actually takes would require runtime evidence obtained in a separate, authorized effort.
+The available evidence does not support a configuration change that enables boot without a GPU. The main open point is the AMITSE–ClickBiosUi–GOP dependency. A static comparison with a later official image could show whether the loop changed or a VGA-absence policy was added. Identifying the path taken by the test system requires a boot trace.
 
 ## Reproduction and evidence index
 
@@ -284,5 +284,3 @@ Extractions are in `work/fv_*`, and original FFS entries are in `work/ffs/`. The
 | ClickBiosUi.disasm.txt (`evidence/ClickBiosUi.disasm.txt`, an artifact in the complete local archive) | Static disassembly of ClickBiosUi |
 
 The SHA256SUMS manifest (`SHA256SUMS`, an artifact in the complete local archive) includes the original and analysis files. Verify it from the working directory root with `sha256sum -c analysis/SHA256SUMS`; it corresponds to the delivered state and must be regenerated if artifacts are reproduced.
-
-The original retains the stated SHA-256. No patched firmware, NVRAM write commands, or flashing procedure are among the deliverables.

@@ -1,6 +1,6 @@
 # BDS dispatcher table
 
-Extracted from the original bytes and cross-checked against Ghidra. Indices are zero-based. Addresses are RVAs in Bds.efi, preferred base 0. Names come from the firmware's own ASCII table and do not, by themselves, prove behavior.
+I extracted the table from the original bytes and checked it against Ghidra. Indices start at zero; addresses are Bds.efi RVAs with preferred base 0. Labels come from the firmware ASCII table. Their behavior is examined in the BDS report.
 
 | Index | Pointer | Function RVA | Firmware label |
 |---:|---:|---:|---|
@@ -197,4 +197,3 @@ Terminator: `0x13d20`.
 | 1 | `0x13d08` | [`0x59A8`](evidence/Bds.efi/000059a8.c) FUN_000059a8 |
 | 2 | `0x13d10` | [`0x5A70`](evidence/Bds.efi/00005a70.c) FUN_00005a70 |
 | 3 | `0x13d18` | [`0x5B38`](evidence/Bds.efi/00005b38.c) FUN_00005b38 |
-

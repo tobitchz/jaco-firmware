@@ -1,16 +1,16 @@
-# Phase 4 — E7C31IMS.110 versus E7C31IMS.160
+# Phase 4: E7C31IMS.110 versus E7C31IMS.160
 
-MSI B365M PRO-VH, MS-7C31. Analysis date: 2026-11-26. Static analysis of local files only; no firmware execution, image modification, NVRAM access, or physical device operation.
+MSI B365M PRO-VH, MS-7C31. Analysis date: 2026-11-26. I compared the local BIOS files using static analysis.
 
 ## Conclusion and recommendation
 
-**A verified change exists in the handling of missing GOP:** AMITSE .160 adds an exit returning EFI_NOT_READY when LocateProtocol(GOP) fails and an internal state is not 4. This branch is absent in .110, which retries with A1/Stall.
+In .160, AMITSE can return `EFI_NOT_READY` when `LocateProtocol(GOP)` fails and the internal state is not 4. This branch is absent in .110, where the code retries with A1 and `Stall`.
 
-**A general headless boot solution is not demonstrated.** Version .160 retains the loop when the state is 4; the TSE service and both graphical and alternate Setup entries set that value. In addition, the graphics consumer for the thermal alert retains a GOP call without checking the acquisition return value. The conditional F1/F2 wait in MsiFastBootDxe remains **byte-for-byte identical** in the examined function, and ClickBiosUi remains the exact same PE.
+This change does not establish that .160 can boot without graphics. The loop remains when the state is 4, which is set by the TSE service and both Setup paths. The thermal alert's graphics consumer also calls GOP without checking whether acquisition succeeded. The conditional F1/F2 wait in `MsiFastBootDxe` is byte-for-byte identical in the function examined. `ClickBiosUi` did not change.
 
-**Recommendation:** updating to official version .160 is justified as security maintenance, given the published fixes. It should not be presented as a confirmed fix for the no-GPU hang or expected to add a selectable Headless mode. The AMITSE change merits technical interest and future validation, but may not help if the machine enters the Setup state or hangs earlier. This phase neither performs nor prescribes flashing.
+The published fixes support considering official version .160 for security maintenance. Its effect on the no-GPU hang depends on the state reached by AMITSE and on the system passing earlier stages. In this phase I compared files; the board test is documented in phase 5.
 
-The recommendation refers to a version obtained and verified through the official channel. Hashes and integrity of the local images were checked here; **authentication against the download object published by MSI was not completed**, due to the provenance limitation described below.
+The recommendation refers to version .160 from MSI's official channel. I checked the hashes and integrity of the local images. I could not compare them with MSI's download object because of the provenance issue described below.
 
 ## 1. Images, hashes, and provenance
 
@@ -19,7 +19,7 @@ The recommendation refers to a version obtained and verified through the officia
 | .110 | `7C31v11/E7C31IMS.110` | 16777216 bytes | `5118adcb111729bea81a195266be82b62a986205cbf2c0ccc3505afcfc567412` |
 | .160 | `7C31v16/7C31v160/E7C31IMS.160` | 16777216 bytes | `5a5d8fd3f437086a91e48efda93ccbf68155d3fe01023c9522d69007c2ac1afd` |
 
-The indexed official page lists 7C31v11 dated 2019-04-09 and 7C31v16 dated 2024-08-09. It lists a fix for CVE-2024-36877 in .160. The official index also lists a 2021 beta, 7C31v162; **that beta is not the file compared here**. [MSI support](https://jp.msi.com/Motherboard/B365M-PRO-VH/support), [regional mirror](https://it.msi.com/Motherboard/B365M-PRO-VH/support).
+The indexed official page lists 7C31v11 dated 2019-04-09 and 7C31v16 dated 2024-08-09. It lists a fix for CVE-2024-36877 in .160. The official index also lists a 2021 beta, 7C31v162; that beta is not the file compared here. [MSI support](https://jp.msi.com/Motherboard/B365M-PRO-VH/support), [regional mirror](https://it.msi.com/Motherboard/B365M-PRO-VH/support).
 
 The published hashes associated with the download entries differ from the hashes of the local raw files:
 
@@ -28,23 +28,23 @@ The published hashes associated with the download entries differ from the hashes
 | 7C31v11 | `76793d982024593463071bd85d693f905a293a93c25220a4d31d4bd525647c23` |
 | 7C31v16 | `3c7768805fd7d1a670285ef4f6a3082d7033dbc0f1187e1bdbce7a979e2fd49a` |
 
-This difference is not considered proof of modification: the object hashed by MSI was not obtained. Direct download of `7C31v16.zip` failed with `curl: Could not resolve host: download.msi.com`. The published object may be a package different from the 16 MiB raw image; **its exact scope was not verified**. The local hash is not presented as an authenticity signature either. BIOS entries were retrieved from indexed results on the MSI domain; direct page access returned dynamic HTML without those entries. [Provenance record and limitations](sources/official-provenance.json).
+The hash difference does not show that the local image was modified. I could not download `7C31v16.zip`; `curl` returned `Could not resolve host: download.msi.com`. MSI may hash a package rather than the 16 MiB raw image, and I could not inspect that package. The local hash is not an authenticity signature. I retrieved BIOS entries from indexed MSI results because direct page access returned dynamic HTML without them. [Provenance record and limitations](sources/official-provenance.json).
 
 The local notes accompanying .160, preserved unaltered and [copied as evidence](sources/7C31v1x160.txt), are internally dated 2024/08/02 and mention CVE-2024-36877 and LogoFAIL. MSI's security advisory confirms publication of an SMM Handler fix for that CVE. This supports the security rationale; it does not document headless operation. [Official MSI advisories](https://www.msi.com/support/security-advisory).
 
-**Temporal limitation:** comparing only versions .110 and .160 does not identify which intervening update introduced each difference. The new AMITSE branch is not specifically attributed to the August 2024 patch or LogoFAIL.
+Temporal limitation: comparing only versions .110 and .160 does not identify which intervening update introduced each difference. The new AMITSE branch is not specifically attributed to the August 2024 patch or LogoFAIL.
 
 ## 2. Tools, method, and coverage
 
 The phase 1 extractors, 7-Zip 26.02, previously compiled Universal IFR Extractor, and Ghidra 12.1.2 FLATPAK were reused. No dependencies were installed. Earlier scripts were read without modification; a wrapper changes only the input file and output directory during execution. [Wrapper and provenance](scripts/extract_versions.py), [tool and image hashes](evidence/extraction-provenance.json).
 
-Extraction and decoding of **both** images were repeated in separate `110/` and `160/` directories, without overwriting earlier results. All five volumes in each image have valid header checksums and completed 7-Zip extraction with exit code zero.
+Extraction and decoding of both images were repeated in separate `110/` and `160/` directories, without overwriting earlier results. All five volumes in each image have valid header checksums and completed 7-Zip extraction with exit code zero.
 
 The inventory compares full FFS GUIDs. Two GUIDs repeat across volumes; those entries are paired by GUID and volume without merging them. This resolves the `DE23ACEE` prefix issue: PchInitDxe and SaInitDxe are distinct modules. Every executable extracted from each image was associated exactly once with its FFS record. [Comparator](scripts/compare_inventory.py).
 
-New Ghidra projects `AMITSE160`, `Bds160`, and `Support160` were preserved. The examined export contains 322 functions from five modules and **29,031 instruction records checked against their original bytes**, with no decompilation errors in exported functions. Old addresses were not used as .160 BDS seeds. [Validation](evidence/validation.json), [exporter](scripts/ExportPhase4.java).
+New Ghidra projects `AMITSE160`, `Bds160`, and `Support160` were preserved. The examined export contains 322 functions from five modules and 29,031 instruction records checked against their original bytes, with no decompilation errors in exported functions. Old addresses were not used as .160 BDS seeds. [Validation](evidence/validation.json), [exporter](scripts/ExportPhase4.java).
 
-The AMITSE import log records four `Invalid GIF data` diagnostics from the automatic resource detector. They were preserved; those objects were not used to determine graphics flow and are not interpreted as evidence of a vulnerability. Selected decompilation and instruction comparison against the PE completed successfully; no claim is made that the import had no diagnostics of any kind.
+The AMITSE import log retains four `Invalid GIF data` diagnostics from the automatic resource detector. I analyzed graphics flow from instructions without treating those objects as evidence of a vulnerability. Selected decompilation and instruction checks against the PE completed successfully.
 
 Addresses below are RVAs in the corresponding PE, using preferred base zero for the cited modules. They are not offsets in the SPI image. Ghidra changes only its own analysis database; it does not export modified firmware. Changes in hashes or sizes are not automatically interpreted as behavioral changes.
 
@@ -85,7 +85,7 @@ Additions include TCMPEI, TCMDXE, AmiCspGlobalNvsDxe, SmmConfidentialMem, TpmNvm
 | PlatformInit | `59add62d-a1c0-44c5-a90f-a1168770468c` | 73912 → 77344 | TE differs |
 | PlatformInitPreMem | `eeee611d-f78f-4fb9-b868-55907f169280` | 69504 → 73056 | TE differs |
 
-The [full hashes for these modules and Setup](HASHES_MODULOS_GRAFICOS.md) allow their identities to be verified. Identical graphics PEs show that their instructions did not change; **they do not** show that their execution context is identical, because AMITSE, BDS, Setup, and other producers changed.
+The [full hashes for these modules and Setup](HASHES_MODULOS_GRAFICOS.md) allow their identities to be verified. Identical graphics PEs show that their instructions did not change; they do not show that their execution context is identical, because AMITSE, BDS, Setup, and other producers changed.
 
 ## 4. AMITSE: specific change for missing GOP
 
@@ -103,7 +103,7 @@ The requested GUIDs remain GOP `9042a9de-23dc-4a38-96fb-7aded080516a` and MSI UI
 
 ### Established fact, high confidence
 
-In .110, after LocateProtocol(GOP) returns nonzero, A1 is emitted, Stall(100000 µs) is requested, GOP is cleared, and execution returns to the loop. In .160, this check is inserted **before** A1/Stall:
+In .110, after LocateProtocol(GOP) returns nonzero, A1 is emitted, Stall(100000 µs) is requested, GOP is cleared, and execution returns to the loop. In .160, this check is inserted before A1/Stall:
 
 ```asm
 ; E7C31IMS.160, AMITSE
@@ -146,7 +146,7 @@ Sources: [C for .160](evidence/ghidra/AMITSE.efi/0004c598.c), [Assembly](evidenc
 
 ### Internal state and actual scope of the improvement
 
-**Facts, high confidence:**
+Facts, high confidence:
 
 - The .160 TSE service is at `0x9D20`; its published interface at `0x12B660` contains this pointer as its first entry. At `0xA771`, it writes 4 to `0x142540` before choosing graphical interface `0x41764` or alternate interface `0x152D4`.
 - The graphics routine writes 4 again at `0x4182F`, before calling acquisition at `0x41893`.
@@ -157,15 +157,15 @@ Sources: [C for .160](evidence/ghidra/AMITSE.efi/0004c598.c), [Assembly](evidenc
 
 The writes of 4 are local facts: if that value persists until the GOP lookup, the wait remains. The effects of all intermediate hooks and callbacks on the state have not been resolved, and its value on the server was not observed.
 
-**Another fact limiting a bypass:** `0x82F44`, a consumer comparable to .110's `0x80444`, calls acquisition at `0x8302C`, loads GOP, and eventually invokes its first method at `0x83058`. It does not check the acquisition EFI_STATUS or guard that call against GOP NULL. The path is conditioned on its argument and Setup/thermal alert state; it is not claimed to run whenever the GPU is removed. [Consumer Assembly](evidence/ghidra/AMITSE.efi/00082f44.asm).
+Another fact limiting a bypass: `0x82F44`, a consumer comparable to .110's `0x80444`, calls acquisition at `0x8302C`, loads GOP, and eventually invokes its first method at `0x83058`. It does not check the acquisition EFI_STATUS or guard that call against GOP NULL. The path is conditioned on its argument and Setup/thermal alert state; it is not claimed to run whenever the GPU is removed. [Consumer Assembly](evidence/ghidra/AMITSE.efi/00082f44.asm).
 
-**Inference, medium-high confidence:** the new exit may avoid a wait in contexts other than state 4, but does not guarantee all callers tolerate missing graphics resources. Setup paths explicitly retain the wait condition. **Open hypothesis:** the server's actual sequence uses a context that benefits from the new return and can reach BootOrder.
+Inference, medium-high confidence: the new exit may avoid a wait in contexts other than state 4, but does not guarantee all callers tolerate missing graphics resources. Setup paths explicitly retain the wait condition. Open hypothesis: the server's actual sequence uses a context that benefits from the new return and can reach BootOrder.
 
 ## 5. BDS, ClickBiosUi, and earlier hangs
 
 ### BDS
 
-The tables were located using labels and pointers in each PE, with terminators checked, rather than carrying over old offsets:
+I located the tables from labels and pointers in each PE and checked their terminators:
 
 | Item | .110 | .160 |
 |---|---:|---:|
@@ -186,13 +186,13 @@ The .160 dispatcher core retains the indirect CALL at `0x242A`, loads the next f
 
 ClickBiosUi, ClickBiosUiEx, GraphicsAlgorithm, GraphicsAlgorithmEx, and GraphicsConsole have identical full payloads. In particular, the previously reviewed GOP dependency at the ClickBiosUi entry remains, including its error paths; PE identity allows that evidence to be reused with high confidence. [ClickBiosUi GOP evidence](../evidence/ClickBiosUi-GOP-required.txt).
 
-MsiFastBootDxe's overall hash changes, but functions `0x31C`, `0x2E4`, and `0x2A8` are byte-for-byte identical: **920, 56, and 59 bytes**, respectively. The first retains the SimpleTextOut lookup and CMOS nibble condition `0xDA == 1`, followed by the F1/F2 prompt and wait with no local timeout. The helpers retain statically observed extended CMOS reads/writes. [C for .160](evidence/ghidra/MsiFastBootDxe.efi/0000031c.c), [byte comparison](evidence/validation.json). None of these operations was performed on hardware.
+MsiFastBootDxe's overall hash changes, but functions `0x31C`, `0x2E4`, and `0x2A8` are byte-for-byte identical: 920, 56, and 59 bytes, respectively. The first retains the SimpleTextOut lookup and CMOS nibble condition `0xDA == 1`, followed by the F1/F2 prompt and wait with no local timeout. The helpers retain statically observed extended CMOS reads/writes. [C for .160](evidence/ghidra/MsiFastBootDxe.efi/0000031c.c), [byte comparison](evidence/validation.json). None of these operations was performed on hardware.
 
 ### System Agent and PEI
 
 SaInitDxe retains a read guard `0xE0010000 == 0xFFFFFFFF` that skips the IntelGraphicsMem body and returns locally with success. The function moves from `0x1BC4` to `0x1B90`; the relevant .160 branch is at `0x1C42`. [New C](evidence/ghidra/SaInitDxe.efi/00001b90.c), [Assembly](evidence/ghidra/SaInitDxe.efi/00001b90.asm). Interpreting this as IGD absence under the ECAM mapping used is consistent with earlier analysis; it does not establish that all SA callbacks tolerate the absence of any GPU.
 
-NbPei, SiInit, SiInitPreMem, and platform modules change in size/hash. This phase does not fully reconstruct their graphs and hardware waits for .160. **Whether these modules remove a VGA-related hang before AMITSE is neither established nor ruled out.** Differences from recompilation, addresses, or configuration structure are not enough to attribute a new policy to them.
+NbPei, SiInit, SiInitPreMem, and platform modules change in size or hash. Their graphs and hardware waits in .160 still need to be reconstructed to determine whether a change affects a VGA-related stop before AMITSE.
 
 ## 6. IFR forms and configuration
 
@@ -202,9 +202,9 @@ NbPei, SiInit, SiInitPreMem, and platform modules change in size/hash. This phas
 | Setup questions | 4386 | 4455 |
 | HII string decoding errors | 0 | 0 |
 
-The independent Universal IFR Extractor matches all **32,395 Setup opcodes** in .160, with no byte differences. [Summary and cross-validation](evidence/ifr-summary.json).
+The independent Universal IFR Extractor matches all 32,395 Setup opcodes in .160, with no byte differences. [Summary and cross-validation](evidence/ifr-summary.json).
 
-QuestionIds, FormIds, and variable offsets are extensively renumbered. Exact comparison by identifiers yields many structural additions/removals; **these are not interpreted as thousands of new or removed options**. A logical view is also provided, matching by module, FormSet GUID, form title, question text, and variable, with an ordinal for duplicates. This is a heuristic match, identified as such, that preserves the original expressions for review. [Compared graphics IFR](IFR_GRAFICOS.md), exact comparison (`evidence/ifr-comparison.json`, an artifact in the complete local archive), logical view (`evidence/ifr-logical-comparison.json`, an artifact in the complete local archive).
+QuestionIds, FormIds, and variable offsets are extensively renumbered. Exact comparison by identifiers yields many structural additions/removals; these are not interpreted as thousands of new or removed options. A logical view is also provided, matching by module, FormSet GUID, form title, question text, and variable, with an ordinal for duplicates. This is a heuristic match, identified as such, that preserves the original expressions for review. [Compared graphics IFR](IFR_GRAFICOS.md), exact comparison (`evidence/ifr-comparison.json`, an artifact in the complete local archive), logical view (`evidence/ifr-logical-comparison.json`, an artifact in the complete local archive).
 
 ### Representative options and offsets
 
@@ -218,7 +218,7 @@ QuestionIds, FormIds, and variable offsets are extensively renumbered. Exact com
 | Above 4G memory/Crypto Currency mining | `0x1216 → 0x121F` | Sigue presente |
 | Re-Size BAR Support | Absent → `0x1220` | Disabled=0 / Enabled=1, two verified occurrences |
 
-The offsets above **are not interchangeable across versions**. This table documents schema changes; they are not used to write variables or provided as configuration instructions.
+The offsets above are not interchangeable across versions. This table documents schema changes; they are not used to write variables or provided as configuration instructions.
 
 ### Suppression/disable conditions
 
@@ -230,9 +230,9 @@ The offsets above **are not interchangeable across versions**. This table docume
 
 These are facts about the IFR tree and its operands. Determining whether an option is visible or editable in a specific session requires actual state and OEM browser behavior; it is not inferred only from the existence of a string. The JSON files preserve scopes, opcodes, values, options, defaults, and varstores for both versions.
 
-Searches across **all decoded HII modules** found no Headless, VGA Detection, Halt On Error, Wait for F1, or serial redirection prompts in either version, according to the recorded patterns. [Negative searches](evidence/ifr-negative-searches.json). This does not prove that internal policies or dynamically constructed forms are absent. In particular, the F1/F2 wait exists in code even though no equivalent configurable question was found.
+Searches across all decoded HII modules found no Headless, VGA Detection, Halt On Error, Wait for F1, or serial redirection prompts in either version, according to the recorded patterns. [Negative searches](evidence/ifr-negative-searches.json). This does not prove that internal policies or dynamically constructed forms are absent. In particular, the F1/F2 wait exists in code even though no equivalent configurable question was found.
 
-Re-Size BAR and Above 4G are not identified as solutions for missing graphics hardware. Enabling Internal Graphics also cannot create the iGPU that the i5-9400F in this project context does not have.
+Re-Size BAR and Above 4G are not identified as solutions for missing graphics hardware. Enabling Internal Graphics also cannot create the iGPU that the i5-9400F in my test system does not have.
 
 ## 7. Separating evidence and uncertainty
 
@@ -251,7 +251,7 @@ Re-Size BAR and Above 4G are not identified as solutions for missing graphics ha
 | Differences were introduced exactly in 2024 | Undetermined | Only the two endpoints were compared |
 | Updating has a security rationale independent of headless operation | Inference supported by manufacturer advisory / high | Not equivalent to an independent audit of CVE/LogoFAIL fixes |
 
-For the specific problem, the answer is: **there is a partial, verifiable improvement to the error path, but conditions remain that prevent claiming headless compatibility**. The most discriminating missing evidence would establish which state and phase the actual machine reaches. This phase preserves that uncertainty rather than replacing it with results from the prior phase's C model.
+AMITSE .160 adds an error exit for some states and retains the wait in Setup. The state and stage reached during the no-GPU boot remain to be determined.
 
 ## 8. Reproduction and preservation
 

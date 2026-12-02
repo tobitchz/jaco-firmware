@@ -1,6 +1,6 @@
 # Hashes of relevant modules
 
-Decompressed payloads, not hashes of the FFS container. Full hashes for both levels and all sections are in the inventory JSON files.
+The table contains hashes of decompressed payloads. Hashes of FFS containers and their sections are in the inventory JSON files.
 
 | Module | FFS GUID | Version | Bytes | Payload SHA-256 |
 |---|---|---|---:|---|

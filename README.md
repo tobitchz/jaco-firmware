@@ -1,16 +1,16 @@
 # Jaco Firmware
 
-Static reverse engineering of MSI AMI UEFI firmware for the B365M PRO-VH (MS-7C31), investigating boot failure without a dedicated GPU on a system with an Intel Core i5-9400F.
+I started this investigation to understand why my MSI B365M PRO-VH (MS-7C31), with an Intel Core i5-9400F, fails to boot without its dedicated GPU. The reports examine the board’s AMI UEFI firmware through static analysis.
 
 ## Analysis
 
-The investigation focuses on AMITSE, GOP, setup initialization and BDS through firmware extraction, GUID inventories, IFR analysis and Ghidra disassembly. Comparison of E7C31IMS.110 and E7C31IMS.160 identifies an additional EFI_NOT_READY return under certain conditions, while the setup retry behavior remains.
+The analysis follows AMITSE, GOP, Setup initialization and BDS. It combines firmware extraction, GUID inventories, IFR analysis and Ghidra disassembly. Comparing BIOS versions E7C31IMS.110 and E7C31IMS.160 revealed a new `EFI_NOT_READY` return in some conditions. The Setup retry behavior remains in both versions.
 
 ## Behavioral model
 
-The standalone C11 laboratory in `analysis/phase3/amitse-lab` reconstructs selected initialization semantics without embedding firmware bytes. `model.c` implements state transitions and protocol acquisition; `mock.c` provides deterministic protocol availability, mock services and virtual time; `main.c` selects scenarios, observer budgets and JSON output.
+The standalone C11 lab in `analysis/phase3/amitse-lab` models selected initialization behavior without embedding firmware bytes. `model.c` handles state changes and protocol acquisition. `mock.c` supplies predictable protocol availability, mock services and virtual time. `main.c` selects scenarios, sets an observer budget and prints JSON output.
 
-Function pointers represent protocol location, loading, installation, stalls and POST logging. The `original` model reproduces the observed retry behavior; `bounded` is an experimental alternative with limited attempts, error propagation and interface validation. Scenarios cover absent or delayed GOP, service failures, cached interfaces, warnings and null pointers. The observer budget is not an original firmware retry limit.
+Function pointers stand in for protocol lookup, loading and installation, delays, and POST logging. The `original` model follows the retry behavior seen in the firmware. The experimental `bounded` model limits attempts, propagates errors and validates interfaces. Scenarios cover missing or delayed GOP, service failures, cached interfaces, warnings and null pointers. The observer budget controls when the lab suspends a run. The original firmware loop has no visible retry limit.
 
 The model operates entirely in process memory and does not reproduce a complete hardware POST.
 
@@ -36,18 +36,18 @@ Results report status, attempt counts, state and virtual timing. GCC static anal
 
 ## Publication integrity
 
-This selected archive contains reports, source code, inventories, hashes and Ghidra exports. Original firmware images, executable modules and complete Ghidra databases are excluded.
+This archive contains selected reports, source code, inventories, hashes and Ghidra exports. It does not include the original firmware images, executable modules or full Ghidra databases.
 
 ```bash
 python3 scripts/audit_publication.py
 sha256sum --check --quiet SHA256SUMS
 ```
 
-Verify the published snapshot before regenerating laboratory results. See [publication notes](PUBLICATION.md), [third-party notices](THIRD_PARTY_NOTICES.md), [provenance](publication/PROVENANCE.json) and [selection](publication/SELECTION.json). Full historical evidence verification requires the private archive.
+Check the published snapshot before regenerating lab results. See the [publication notes](PUBLICATION.md), [third-party notices](THIRD_PARTY_NOTICES.md), [provenance record](publication/PROVENANCE.json) and [selection record](publication/SELECTION.json). Verifying all historical evidence requires the separate private archive.
 
 ## Status
 
-This is an ongoing reverse-engineering investigation. Functional headless boot has not been demonstrated. The bounded model is not a firmware patch; no patched image was produced or flashed as part of this research.
+The investigation is ongoing. I have not demonstrated a working headless boot. The bounded model tests error handling with simulated services; it does not modify firmware.
 
 ## Community review
 

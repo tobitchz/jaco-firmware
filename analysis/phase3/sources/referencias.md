@@ -1,6 +1,6 @@
 # Phase 3 primary sources
 
-Consulted on 2026-11-26. References and verification points were retained; external documentation was not copied in full.
+I consulted these sources on 2026-11-26 and recorded the references and verification points.
 
 | Source | Precise reference | Use / limitation |
 |---|---|---|

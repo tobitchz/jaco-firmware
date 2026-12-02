@@ -1,6 +1,6 @@
 # Reproducing the phase 4 analysis
 
-Run from `.`. Requires the local tools already used in earlier phases: Python 3, 7z, objdump, Java 21, Ghidra 12.1.2, and `analysis/tools/ifr-build/ifrextract`. No step installs dependencies or executes firmware PE/TE files.
+Run the commands from the project root. I used Python 3, 7z, objdump, Java 21, Ghidra 12.1.2, and `analysis/tools/ifr-build/ifrextract`, available from earlier phases. These commands analyze PE/TE files as data.
 
 ## Extraction and comparison
 
@@ -16,7 +16,7 @@ objdump -d -Mintel analysis/phase4/160/work/fv_00490000/B1DA0ADF/AMITSE.efi \
   > analysis/phase4/evidence/AMITSE160.disasm.txt
 ```
 
-Output directories are restricted to phase 4. The original phase 1 scripts are reused by loading them into an isolated namespace and overriding their globals; the wrapper documents the only substitution for the hardcoded input. Original hashes remain recorded.
+The scripts write to phase 4 directories. The wrapper loads phase 1 scripts into an isolated namespace and overrides their input and output globals. The wrapper documents this substitution; the original hashes remain recorded.
 
 ## New Ghidra projects
 
@@ -46,7 +46,7 @@ bash analysis/phase4/scripts/run_ghidra.sh analysis/phase4/ghidra-project Suppor
   -postScript ExportPhase4.java analysis/phase4/evidence/ghidra ALL
 ```
 
-The recorded session performed an initial import and a second AMITSE export with added seeds; its log is `evidence/headless-amitse160-final.stdout.txt`. The combined command above represents the final result; newer analyzer versions may automatically recognize different functions. An inferred name or function count is not considered proof of semantic equivalence.
+I first imported AMITSE, then repeated the export with additional seeds. The log is `evidence/headless-amitse160-final.stdout.txt`. The command above combines the final seeds. Other analyzer versions may recognize different functions; semantic equivalence requires reviewing instructions.
 
 ## Checks
 

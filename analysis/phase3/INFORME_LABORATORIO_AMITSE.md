@@ -4,13 +4,13 @@ Date: 2026-11-26. jaco-firmware project, MSI E7C31IMS.110. The [reproducible lab
 
 ## Result
 
-Two C models using simulated UEFI services were built: a reconstruction of the original acquisition flow and an experimental policy with bounded retries and error propagation. **38 scenario/model combinations and 223 checks passed.** Cases include permanently missing GOP, late availability, load/initialization failures, service errors, NULL pointers, and differences between warnings and EFI errors.
+The lab contains two C models with simulated UEFI services. One follows the original acquisition flow; the other tests a policy with limited retries and error propagation. Both passed 38 scenario/model combinations and 223 checks. Cases cover missing or delayed GOP, load and initialization failures, service errors, NULL pointers, and differences between warnings and EFI errors.
 
-The simulation reproduces two distinct behaviors: missing GOP causes retries with A1 and Stall; GOP availability without the MSI interface causes retries without a pause. The experimental policy returns an error and does not mark continuation when its present-interface contract is not met. **This does not demonstrate that real AMITSE can continue without a GPU, and it does not produce a firmware patch.**
+When GOP is missing, the model retries and records A1 and `Stall`. If GOP is available but the MSI interface is missing, it retries without a pause. The experimental policy returns an error and stops when required interfaces are missing. These results do not establish that AMITSE can run without a GPU. The model does not modify firmware.
 
 ## 1. Provenance and evidence review
 
-Exports from earlier Ghidra projects were reviewed, including metadata, Assembly, pseudocode, CFGs, and call graphs; the presence of projects `FirmwarePhase2`, `SupportPhase2`, `BdsArchitecture`, `EarlyDxe`, and `EarlyStages` was verified. The databases were preserved without reopening them for writing. The lab uses their existing exports and rechecks instructions against the original PE, avoiding sole reliance on decompiler pseudocode.
+I reviewed the earlier Ghidra exports, including metadata, Assembly, pseudocode, CFGs, and call graphs. I confirmed the projects `FirmwarePhase2`, `SupportPhase2`, `BdsArchitecture`, `EarlyDxe`, and `EarlyStages`, and preserved their databases without reopening them for writing. The lab uses those exports and checks instructions against the original PE, so it does not rely only on decompiler pseudocode.
 
 | Source | Identification |
 |---|---|
@@ -77,7 +77,7 @@ continuation_marker();                      // does not execute the real continu
 
 The complete C code keeps entry, retry, extension, and continuation state separate. It does not make the incorrect assumption that “any nonnegative status always ends the retry”: the initial MSI check uses sign, while GOP and MSI lookups inside the loop compare against zero.
 
-**Static fact, high confidence:** no retry counter or local timeout appears in this subflow. **Model result:** with permanently negative responses, the state remains in retry until the observer suspends the test. The observed finite iteration count is not presented as a measurement of real firmware.
+The subflow has no retry counter or local timeout (high confidence). In the model, permanently negative responses keep it retrying until the observer suspends the run. The iteration count depends on that external budget.
 
 ## 3. Simulated services and experiment control
 
@@ -85,11 +85,11 @@ The models receive a `Services` table with functions to locate protocols, load t
 
 `gop_after=3` means the third simulated lookup returns GOP; `ui_after_loads=3` makes the interface appear after the third applicable successful load attempt. These schedules depend on requests, not on a device or concurrently running driver. Errors may be permanent or transient depending on the scenario.
 
-Stall only increments `virtual_us`. If the Stall mock fails, the requested duration is recorded but the virtual clock does not advance. A1 events are JSON lines, not processor I/O. Scenarios are deterministic and use neither randomness nor real delays.
+Stall increments `virtual_us`. If the mock fails, it records the requested duration and leaves the clock unchanged. A1 events are saved as JSON lines. Scenarios are deterministic and use virtual time.
 
-The default budget of **12 external steps** allows observation of 11 retry iterations after entry. It does not measure CPU instructions. The original model's terminal state is `NOT_RETURNED` when the observer interrupts it, never an invented EFI_TIMEOUT.
+The default budget of 12 external steps allows observation of 11 retry iterations after entry. It does not measure CPU instructions. The original model's terminal state is `NOT_RETURNED` when the observer interrupts it, never an invented EFI_TIMEOUT.
 
-LocateProtocol warnings, injected service errors, and success with a NULL pointer are adversarial tests of response handling. They are not presented as outputs expected from a conforming LocateProtocol: success with NULL violates the valid-interface expectation. Their results characterize the model's comparisons and preconditions; they do not establish a reproducible failure in normal firmware operation.
+I injected warnings, service errors, and success with NULL pointers to examine the model’s comparisons and preconditions. A conforming LocateProtocol must supply a valid interface on success; the NULL case tests a response that violates that contract.
 
 ## 4. Bounded experimental policy
 
@@ -103,9 +103,9 @@ LocateProtocol warnings, injected service errors, and success with a NULL pointe
 - Returns EFI_TIMEOUT when transient attempts are exhausted; zero configured attempts returns EFI_INVALID_PARAMETER.
 - Keeps the optional extension attempt as a nonfatal operation. It does not emit A1 because its diagnostic is the lab's structured result.
 
-The transient/definitive classification and retry budget are lab choices, **not options discovered in Setup or an algorithm attributed to AMI**. This is not a headless implementation either: it explicitly fails when graphics resources are missing. Its contract checks for present pointers, not the full integrity of their method tables.
+I chose the transient and permanent error classifications and retry budget for the lab. The policy returns an error when graphics resources are missing. It checks pointer presence without fully validating method tables.
 
-The limit bounds the number of attempts **if each service returns**. It is not a real-time timeout that can interrupt a hung service. A mock that did not return would prevent the step from advancing; current tests use services that always return.
+The limit bounds attempts provided each service returns. A blocked service would prevent that step from advancing; all mocks used in the tests return.
 
 ## 5. Measured results
 
@@ -129,7 +129,7 @@ The [complete table](amitse-lab/RESULTADOS.md) contains 19 scenarios for two mod
 
 Tests also verify invariants: increasing the external budget adds retries to the original model but does not change the bounded policy's terminal result; changing its limit from one to six coherently changes the number of lookups and pauses. Two oracles validate normal and no-GOP event order against the reviewed instruction sequence. These are not hardware tests or execution of the original bytes.
 
-**Checks performed:**
+Checks performed:
 
 | Check | Result |
 |---|---|
@@ -144,7 +144,7 @@ No libraries were installed to resolve the link failure. The additional static c
 
 ## 6. Dependencies of the alternate text path
 
-**Facts, high confidence:** the TSE service at `0x9DA4` checks RAM byte `0x13955E` at `0xA802`. If set, `0xA810` calls `0x3F974`; the other branch at `0xA81C` calls `0x15064`. Initializer `0x3F480`, referenced by the `0xFFFF0005` group table, writes 1 to that byte at `0x3F489`. This byte has not been identified as a “Headless” NVRAM variable.
+Facts, high confidence: the TSE service at `0x9DA4` checks RAM byte `0x13955E` at `0xA802`. If set, `0xA810` calls `0x3F974`; the other branch at `0xA81C` calls `0x15064`. Initializer `0x3F480`, referenced by the `0xFFFF0005` group table, writes 1 to that byte at `0x3F489`. This byte has not been identified as a “Headless” NVRAM variable.
 
 Alternate function `0x15064` publishes an interface, initializes UI state, and uses objects/method tables and an interaction loop. Its export retains indirect calls to those object methods and grouped callbacks. A text-based main screen does not imply that those objects, protocols, or console devices can be absent. [Reviewed pseudocode](../phase2/evidence/AMITSE.efi/00015064.c).
 
@@ -155,13 +155,13 @@ The verified direct call graph contains:
                                                graphics acquisition
 ```
 
-`0x80444` may set `0x13955E` again, acquire graphics, and call QueryMode through GOP. CALL `0x80559` has no NULL guard covering the invocation. Its path depends, among other state, on the received argument and a Setup read; phase 2 linked Setup+`0x1362` to **CPU Over Temperature Alert**. This is therefore a verified potential dependency, **not a claim that every text-interface entry triggers a thermal alert or hangs**. [Consumer](../phase2/evidence/AMITSE.efi/00080444.c), [Assembly](../phase2/evidence/AMITSE.efi/00080444.asm).
+`0x80444` may set `0x13955E` again, acquire graphics, and call QueryMode through GOP. CALL `0x80559` has no NULL guard covering the invocation. Its path depends, among other state, on the received argument and a Setup read; phase 2 linked Setup+`0x1362` to CPU Over Temperature Alert. This is therefore a verified potential dependency, not a claim that every text-interface entry triggers a thermal alert or hangs. [Consumer](../phase2/evidence/AMITSE.efi/00080444.c), [Assembly](../phase2/evidence/AMITSE.efi/00080444.asm).
 
 Another consumer, on the GUI path, calls an MSI UI method at `0x3FFA9`. An EFI_SUCCESS return from acquisition does not by itself guarantee usable pointers: the lab's NULL and cached-UI cases illustrate this distinction. The lab records the unmet precondition; it does not trigger a NULL dereference or simulate that call as if it had succeeded.
 
-**Inference, medium-high confidence:** selecting the alternate branch is not enough to demonstrate operation without GOP. Dependencies involving the console, events, UI objects, alerts, and indirect callbacks must be resolved.
+Inference, medium-high confidence: selecting the alternate branch is not enough to demonstrate operation without GOP. Dependencies involving the console, events, UI objects, alerts, and indirect callbacks must be resolved.
 
-**Pending:** fully reconstruct console/object methods reachable from `0x15064`, their conditions, and specific protocols; validate which alerts are reachable with actual Setup state. The current lab does not implement a mock text console or claim to have executed that full path.
+Pending: fully reconstruct console/object methods reachable from `0x15064`, their conditions, and specific protocols; validate which alerts are reachable with actual Setup state. The current lab does not implement a mock text console or claim to have executed that full path.
 
 ## 7. Differences and limits compared with real firmware
 
@@ -179,9 +179,9 @@ Another consumer, on the GUI path, calls an MSI UI method at `0x3FFA9`. An EFI_S
 | Missing GPU | GOP unavailable in mock | A physically missing GPU and an unavailable protocol are not equivalent states on every platform |
 | Alternate path | Static dependency evidence | Text engine and callbacks are not executed |
 
-**Established facts:** the static flow has the documented branches and comparisons; the C code reproduces the defined scenarios; the original files retained their hashes. **Inference:** an explicit error policy prevents this model from continuing with missing resources. **Open hypothesis:** that policy might be integrated into a real boot architecture without breaking contracts; this is neither validated nor applied here.
+The static flow contains the documented branches and comparisons, and the C model reproduces the defined scenarios. Original files retained their hashes. The error policy prevents continuation with missing resources in the model; integrating it into an actual boot requires checking caller contracts.
 
-The lab's practical conclusion is limited: error handling and retry limits can be studied and compared without touching firmware, but returning an error does not ensure that real callers handle it. Moving toward real emulation would require executing original bytes with intercepted services and observing later dependencies, keeping that evidence separate from this model's results.
+The lab allows error handling and retry limits to be compared. Checking how real callers respond would require executing original bytes with intercepted services and observing later dependencies.
 
 ## 8. Reproduction and preservation
 

@@ -1,6 +1,6 @@
 # IFR questions related to graphics and POST
 
-Logical view: heuristic matching by module, FormSet GUID, form title, question text, and variable; ordinal is used for duplicates. `added_candidate`/`removed_candidate` alone does not prove semantic additions or removals. Suppression expressions are preserved in the JSON; they are not evaluated against real NVRAM. The exact comparison by identifiers is preserved separately in `ifr-comparison.json`.
+I matched questions by module, FormSet GUID, form title, text, and variable, using an ordinal for duplicates. The `added_candidate` and `removed_candidate` states mark possible additions or removals that need review. The JSON retains suppression expressions without evaluating them against the board’s NVRAM. The exact identifier comparison is in `ifr-comparison.json`.
 
 | Estado | Pregunta | QuestionId .110 → .160 | VarOffset .110 → .160 |
 |---|---|---|---|

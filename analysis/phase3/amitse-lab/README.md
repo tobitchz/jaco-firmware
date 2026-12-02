@@ -1,8 +1,8 @@
 # Reproducible AMITSE Graphics Acquisition Lab
 
-An independent C model that runs on the host, derived from static evidence from E7C31IMS.110. **It does not execute or emulate firmware instructions.** Its only services are in-memory mocks. It does not access devices, CMOS, NVRAM, efivarfs, or load PE files.
+I built this C model from static evidence in E7C31IMS.110. It runs on the host with in-memory mock services. It models selected behavior without executing firmware instructions or accessing devices, CMOS, NVRAM, efivarfs, or PE loaders.
 
-This lab adds work to `analysis/phase3/`; it preserves the [existing BDS report](../INFORME_FASE3_BDS.md), its projects, and its manifest. The [lab report](../INFORME_LABORATORIO_AMITSE.md) explains the correspondence, results, and limitations.
+The lab is in `analysis/phase3/amitse-lab/`. I retained the [BDS report](../INFORME_FASE3_BDS.md), its projects, and its manifest. The [lab report](../INFORME_LABORATORIO_AMITSE.md) explains how the model maps to the instructions and discusses its results and limits.
 
 ## Reproduce
 
@@ -17,9 +17,9 @@ python3 tests/render_results.py
 ./build/amitse-lab bounded gop_late 12 3 trace
 ```
 
-Interface: `original|bounded scenario [budget=12] [attempts=3] [trace]`. Output is JSON; with `trace`, JSONL events appear before the summary. Process exit code 0 means the experiment ran: the model's EFI_STATUS is in `result`. An original model interrupted by the observer shows `NOT_RETURNED`, not EFI_TIMEOUT.
+Interface: `original|bounded scenario [budget=12] [attempts=3] [trace]`. Output is JSON; `trace` prints JSONL events before the summary. Exit code 0 indicates that the experiment ran. The model’s EFI_STATUS is in `result`. If the observer interrupts the original model, the result is `NOT_RETURNED`.
 
-`make sanitize` is an optional ASan/UBSan check. On this Fedora system, linking failed because `libasan.so.8.0.0` and `libubsan.so.1.0.0` were unavailable; no dependencies were installed. The functional tests and GCC -fanalyzer completed successfully. [Attempt log](results/sanitizer-build.log).
+`make sanitize` runs an optional ASan/UBSan check. On the Fedora system used for this investigation, linking failed because `libasan.so.8.0.0` and `libubsan.so.1.0.0` were unavailable. I did not install them. The functional tests and GCC `-fanalyzer` completed successfully. [Attempt log](results/sanitizer-build.log).
 
 ## Files
 
@@ -38,4 +38,4 @@ Interface: `original|bounded scenario [budget=12] [attempts=3] [trace]`. Output 
 
 `make clean` removes only `build/` inside the lab. The scripts do not write to earlier phases or modify the Ghidra databases.
 
-Late-availability scenarios count GOP requests or attempts to load the interface: there are no threads, real timers, or asynchronous driver dispatch. The 100 ms pause only increments a virtual counter. Interface tokens only check presence/absence; they do not implement the full GOP or MSI methods.
+Late-availability scenarios count GOP requests or interface load attempts. The 100 ms pause advances a virtual counter; driver dispatch and timers are not modeled. Interface tokens indicate whether an interface is present. They do not implement GOP or private MSI methods.

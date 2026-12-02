@@ -1,6 +1,6 @@
 # Measured results from the C model
 
-External budget: 12 semantic steps; bounded policy: 3 attempts. Virtual time, with no real waits. “Suspended” is not a return or timeout from the original model.
+External budget: 12 semantic steps. The bounded policy allows 3 attempts. Time is virtual. “Suspended” means the observer stopped the run while the original model was still retrying.
 
 | Scenario | Model | Result | Attempts | A1 | Stall | Virtual µs | GOP/UI |
 |---|---|---|---:|---:|---:|---:|---|

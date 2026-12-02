@@ -1,6 +1,6 @@
 # Compared BDS tables
 
-RVA addresses within the respective PEs; not SPI offsets. Tables were located using their labels, terminator, and pointers; .110 addresses were not reused as if they belonged to .160.
+Addresses are RVAs within each PE. I located the tables by their labels, terminators, and pointers in each version.
 
 ## .110
 

@@ -1,6 +1,6 @@
 # FFS inventory comparison
 
-Files are paired by full GUID; PAD files are excluded from GUID matching. Full hashes, payload sizes, and sections are in `evidence/module-comparison.json`.
+I paired files by full GUID, excluding PAD. Full hashes, payload sizes, and sections are in `evidence/module-comparison.json`.
 
 | GUID | Name(s) | Status | FFS bytes .110 → .160 |
 |---|---|---|---|

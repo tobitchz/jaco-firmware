@@ -1,18 +1,18 @@
 # Scope of this distribution
 
-This is a selected copy for publishing and preserving the research. The complete working archive remains separate and intact.
+I prepared this selection of the research for publication. The complete working archive is kept separately.
 
-UTF-8 artifacts up to 2 MiB were copied, except extraction directories, binaries, vendored or compiled tools, Ghidra databases and profiles, caches, bulk string/question dumps, and manifests for the complete private archive. The GUID inventory and firmware hashes are preserved; the images are not distributed.
+Files up to 2 MiB were copied as UTF-8. Extraction directories, binaries, vendored or compiled tools, Ghidra databases and profiles, caches, large string and question dumps, and manifests for the private archive were left out. The GUID inventory and firmware hashes are included, but the firmware images are not.
 
-Workstation path prefixes were removed from the copies, the local username was replaced with a generic identifier, and line endings were normalized to LF. Links to omitted files were converted into explicit references to the complete archive. None of these edits were applied to the original phases.
+When preparing the published copies, I removed workstation path prefixes, replaced the local account name with a generic identifier, and normalized line endings to LF. References to omitted files identify the full archive. The reports have since received editorial revisions in both copies.
 
-`publication/PROVENANCE.json` records the SHA-256 of each copied source and its published representation; `publication/SELECTION.json` documents exclusions and omitted links. Provenance fields identify bytes; they are not a manufacturer authenticity signature.
+`publication/PROVENANCE.json` records the SHA-256 hashes of the source files and published copies at the time of selection. Editorial revisions are reflected in the current root `SHA256SUMS` manifest. `publication/SELECTION.json` lists what was excluded and which links were omitted. These records identify file contents; they do not certify that MSI produced or authenticated them.
 
-The reports are preserved as evidence from the session: historical verification commands require private files that are absent from this copy. The root manifest verifies only the selected distribution. Results from new laboratory runs may differ in serialization or logs without necessarily changing the behavior being checked.
+The reports preserve what was recorded during the investigation. Some historical verification commands need private files that are not in this copy, so the root manifest checks only this selected distribution. New lab runs may format their output or logs differently even when the behavior under study is unchanged.
 
 ## Uploading to GitHub
 
-The local repository is prepared, with no remote or publication configured. Create an empty repository in the desired account and run the following from this directory:
+To publish this folder to a new GitHub repository, create an empty repository and run these commands from this directory. Check the existing Git configuration before adding a remote:
 
 ```bash
 git status --short

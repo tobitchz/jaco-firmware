@@ -6,4 +6,4 @@
 - Universal IFR Extractor comes from [LongSoft/Universal-IFR-Extractor](https://github.com/LongSoft/Universal-IFR-Extractor). Its provenance is recorded in `analysis/sources/tool-sources.json`; its vendored code and binaries were excluded from this distribution.
 - Ghidra, 7-Zip, and the build tools are not distributed here. The reports identify the versions used.
 
-No general LICENSE file was added to this copy.
+I have not assigned a general license to this distribution.
